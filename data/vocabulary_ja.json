@@ -1,6 +1,6 @@
 {
-  "version": "0.1.0",
-  "note": "Từ vựng. Từ chỉ được mở khoá khi mọi chữ của nó đã học (unlock_lesson do scripts/validate_content.py --fix tự tính). accent để trống cho đến khi kiểm tra bằng từ điển trọng âm NHK/OJAD.",
+  "version": "2.0.0",
+  "note": "Từ vựng Hiragana & Katakana. unlock_lesson và kana_ids do scripts/validate_content.py --fix tự tính.",
   "words": [
     {
       "id": "w_ashi",
@@ -22,7 +22,8 @@
         "h_a",
         "h_shi"
       ],
-      "unlock_lesson": "L3"
+      "unlock_lesson": "L3",
+      "script": "hiragana"
     },
     {
       "id": "w_ika",
@@ -44,7 +45,8 @@
         "h_i",
         "h_ka"
       ],
-      "unlock_lesson": "L2"
+      "unlock_lesson": "L2",
+      "script": "hiragana"
     },
     {
       "id": "w_ushi",
@@ -66,7 +68,8 @@
         "h_u",
         "h_shi"
       ],
-      "unlock_lesson": "L3"
+      "unlock_lesson": "L3",
+      "script": "hiragana"
     },
     {
       "id": "w_eki",
@@ -88,7 +91,8 @@
         "h_e",
         "h_ki"
       ],
-      "unlock_lesson": "L2"
+      "unlock_lesson": "L2",
+      "script": "hiragana"
     },
     {
       "id": "w_okashi",
@@ -111,7 +115,8 @@
         "h_ka",
         "h_shi"
       ],
-      "unlock_lesson": "L3"
+      "unlock_lesson": "L3",
+      "script": "hiragana"
     },
     {
       "id": "w_kasa",
@@ -133,7 +138,8 @@
         "h_ka",
         "h_sa"
       ],
-      "unlock_lesson": "L3"
+      "unlock_lesson": "L3",
+      "script": "hiragana"
     },
     {
       "id": "w_ki",
@@ -154,7 +160,8 @@
       "kana_ids": [
         "h_ki"
       ],
-      "unlock_lesson": "L2"
+      "unlock_lesson": "L2",
+      "script": "hiragana"
     },
     {
       "id": "w_kutsu",
@@ -176,7 +183,8 @@
         "h_ku",
         "h_tsu"
       ],
-      "unlock_lesson": "L4"
+      "unlock_lesson": "L4",
+      "script": "hiragana"
     },
     {
       "id": "w_keito",
@@ -199,7 +207,8 @@
         "h_i",
         "h_to"
       ],
-      "unlock_lesson": "L4"
+      "unlock_lesson": "L4",
+      "script": "hiragana"
     },
     {
       "id": "w_koi",
@@ -221,7 +230,8 @@
         "h_ko",
         "h_i"
       ],
-      "unlock_lesson": "L2"
+      "unlock_lesson": "L2",
+      "script": "hiragana"
     },
     {
       "id": "w_sai",
@@ -243,7 +253,8 @@
         "h_sa",
         "h_i"
       ],
-      "unlock_lesson": "L3"
+      "unlock_lesson": "L3",
+      "script": "hiragana"
     },
     {
       "id": "w_shika",
@@ -265,7 +276,8 @@
         "h_shi",
         "h_ka"
       ],
-      "unlock_lesson": "L3"
+      "unlock_lesson": "L3",
+      "script": "hiragana"
     },
     {
       "id": "w_suika",
@@ -288,7 +300,8 @@
         "h_i",
         "h_ka"
       ],
-      "unlock_lesson": "L3"
+      "unlock_lesson": "L3",
+      "script": "hiragana"
     },
     {
       "id": "w_sekai",
@@ -311,7 +324,8 @@
         "h_ka",
         "h_i"
       ],
-      "unlock_lesson": "L3"
+      "unlock_lesson": "L3",
+      "script": "hiragana"
     },
     {
       "id": "w_soto",
@@ -333,7 +347,8 @@
         "h_so",
         "h_to"
       ],
-      "unlock_lesson": "L4"
+      "unlock_lesson": "L4",
+      "script": "hiragana"
     },
     {
       "id": "w_tako",
@@ -355,7 +370,8 @@
         "h_ta",
         "h_ko"
       ],
-      "unlock_lesson": "L4"
+      "unlock_lesson": "L4",
+      "script": "hiragana"
     },
     {
       "id": "w_chichi",
@@ -377,7 +393,8 @@
         "h_chi",
         "h_chi"
       ],
-      "unlock_lesson": "L4"
+      "unlock_lesson": "L4",
+      "script": "hiragana"
     },
     {
       "id": "w_tsuki",
@@ -399,7 +416,8 @@
         "h_tsu",
         "h_ki"
       ],
-      "unlock_lesson": "L4"
+      "unlock_lesson": "L4",
+      "script": "hiragana"
     },
     {
       "id": "w_te",
@@ -420,7 +438,8 @@
       "kana_ids": [
         "h_te"
       ],
-      "unlock_lesson": "L4"
+      "unlock_lesson": "L4",
+      "script": "hiragana"
     },
     {
       "id": "w_tokei",
@@ -443,7 +462,8 @@
         "h_ke",
         "h_i"
       ],
-      "unlock_lesson": "L4"
+      "unlock_lesson": "L4",
+      "script": "hiragana"
     },
     {
       "id": "w_ie",
@@ -465,7 +485,8 @@
         "h_i",
         "h_e"
       ],
-      "unlock_lesson": "L1"
+      "unlock_lesson": "L1",
+      "script": "hiragana"
     },
     {
       "id": "w_iie",
@@ -488,7 +509,8 @@
         "h_i",
         "h_e"
       ],
-      "unlock_lesson": "L1"
+      "unlock_lesson": "L1",
+      "script": "hiragana"
     },
     {
       "id": "w_ai",
@@ -510,7 +532,8 @@
         "h_a",
         "h_i"
       ],
-      "unlock_lesson": "L1"
+      "unlock_lesson": "L1",
+      "script": "hiragana"
     },
     {
       "id": "w_aka",
@@ -532,7 +555,8 @@
         "h_a",
         "h_ka"
       ],
-      "unlock_lesson": "L2"
+      "unlock_lesson": "L2",
+      "script": "hiragana"
     },
     {
       "id": "w_ao",
@@ -554,7 +578,8 @@
         "h_a",
         "h_o"
       ],
-      "unlock_lesson": "L1"
+      "unlock_lesson": "L1",
+      "script": "hiragana"
     },
     {
       "id": "w_asa",
@@ -576,7 +601,8 @@
         "h_a",
         "h_sa"
       ],
-      "unlock_lesson": "L3"
+      "unlock_lesson": "L3",
+      "script": "hiragana"
     },
     {
       "id": "w_isu",
@@ -598,7 +624,8 @@
         "h_i",
         "h_su"
       ],
-      "unlock_lesson": "L3"
+      "unlock_lesson": "L3",
+      "script": "hiragana"
     },
     {
       "id": "w_uta",
@@ -620,7 +647,8 @@
         "h_u",
         "h_ta"
       ],
-      "unlock_lesson": "L4"
+      "unlock_lesson": "L4",
+      "script": "hiragana"
     },
     {
       "id": "w_kao",
@@ -642,7 +670,8 @@
         "h_ka",
         "h_o"
       ],
-      "unlock_lesson": "L2"
+      "unlock_lesson": "L2",
+      "script": "hiragana"
     },
     {
       "id": "w_kuchi",
@@ -664,7 +693,8 @@
         "h_ku",
         "h_chi"
       ],
-      "unlock_lesson": "L4"
+      "unlock_lesson": "L4",
+      "script": "hiragana"
     },
     {
       "id": "w_shio",
@@ -686,7 +716,8 @@
         "h_shi",
         "h_o"
       ],
-      "unlock_lesson": "L3"
+      "unlock_lesson": "L3",
+      "script": "hiragana"
     },
     {
       "id": "w_sushi",
@@ -708,7 +739,8 @@
         "h_su",
         "h_shi"
       ],
-      "unlock_lesson": "L3"
+      "unlock_lesson": "L3",
+      "script": "hiragana"
     },
     {
       "id": "w_taiko",
@@ -731,7 +763,8 @@
         "h_i",
         "h_ko"
       ],
-      "unlock_lesson": "L4"
+      "unlock_lesson": "L4",
+      "script": "hiragana"
     },
     {
       "id": "w_ashita",
@@ -754,7 +787,8 @@
         "h_shi",
         "h_ta"
       ],
-      "unlock_lesson": "L4"
+      "unlock_lesson": "L4",
+      "script": "hiragana"
     },
     {
       "id": "w_oishii",
@@ -778,7 +812,8 @@
         "h_shi",
         "h_i"
       ],
-      "unlock_lesson": "L3"
+      "unlock_lesson": "L3",
+      "script": "hiragana"
     },
     {
       "id": "w_suki",
@@ -800,7 +835,8 @@
         "h_su",
         "h_ki"
       ],
-      "unlock_lesson": "L3"
+      "unlock_lesson": "L3",
+      "script": "hiragana"
     },
     {
       "id": "w_ike",
@@ -822,7 +858,8 @@
         "h_i",
         "h_ke"
       ],
-      "unlock_lesson": "L2"
+      "unlock_lesson": "L2",
+      "script": "hiragana"
     },
     {
       "id": "w_koe",
@@ -844,7 +881,8 @@
         "h_ko",
         "h_e"
       ],
-      "unlock_lesson": "L2"
+      "unlock_lesson": "L2",
+      "script": "hiragana"
     },
     {
       "id": "w_ue",
@@ -866,7 +904,8 @@
         "h_u",
         "h_e"
       ],
-      "unlock_lesson": "L1"
+      "unlock_lesson": "L1",
+      "script": "hiragana"
     },
     {
       "id": "w_shita",
@@ -888,7 +927,8 @@
         "h_shi",
         "h_ta"
       ],
-      "unlock_lesson": "L4"
+      "unlock_lesson": "L4",
+      "script": "hiragana"
     },
     {
       "id": "w_kusa",
@@ -910,7 +950,8 @@
         "h_ku",
         "h_sa"
       ],
-      "unlock_lesson": "L3"
+      "unlock_lesson": "L3",
+      "script": "hiragana"
     },
     {
       "id": "w_take",
@@ -932,7 +973,8 @@
         "h_ta",
         "h_ke"
       ],
-      "unlock_lesson": "L4"
+      "unlock_lesson": "L4",
+      "script": "hiragana"
     },
     {
       "id": "w_shikaku",
@@ -955,7 +997,4143 @@
         "h_ka",
         "h_ku"
       ],
-      "unlock_lesson": "L3"
+      "unlock_lesson": "L3",
+      "script": "hiragana"
+    },
+    {
+      "id": "w_nashi",
+      "word": "なし",
+      "kanji": "梨",
+      "script": "hiragana",
+      "romaji": "nashi",
+      "vi": "quả lê",
+      "emoji": "🍐",
+      "category": "do_an",
+      "needs_custom_art": false,
+      "accent": null,
+      "note_vi": null,
+      "tts_text": null,
+      "audio": {
+        "normal": "assets/audio/ja/words/nashi.mp3",
+        "slow": "assets/audio/ja/words/nashi_slow.mp3"
+      },
+      "kana_ids": [
+        "h_na",
+        "h_shi"
+      ],
+      "unlock_lesson": "L5"
+    },
+    {
+      "id": "w_niji",
+      "word": "にじ",
+      "kanji": "虹",
+      "script": "hiragana",
+      "romaji": "niji",
+      "vi": "cầu vồng",
+      "emoji": "🌈",
+      "category": "thien_nhien",
+      "needs_custom_art": false,
+      "accent": null,
+      "note_vi": null,
+      "tts_text": null,
+      "audio": {
+        "normal": "assets/audio/ja/words/niji.mp3",
+        "slow": "assets/audio/ja/words/niji_slow.mp3"
+      },
+      "kana_ids": [
+        "h_ni",
+        "h_ji"
+      ],
+      "unlock_lesson": "L12"
+    },
+    {
+      "id": "w_nuigurumi",
+      "word": "ぬいぐるみ",
+      "kanji": "縫い包み",
+      "script": "hiragana",
+      "romaji": "nuigurumi",
+      "vi": "thú nhồi bông",
+      "emoji": "🧸",
+      "category": "do_vat",
+      "needs_custom_art": false,
+      "accent": null,
+      "note_vi": null,
+      "tts_text": null,
+      "audio": {
+        "normal": "assets/audio/ja/words/nuigurumi.mp3",
+        "slow": "assets/audio/ja/words/nuigurumi_slow.mp3"
+      },
+      "kana_ids": [
+        "h_nu",
+        "h_i",
+        "h_gu",
+        "h_ru",
+        "h_mi"
+      ],
+      "unlock_lesson": "L11"
+    },
+    {
+      "id": "w_neko",
+      "word": "ねこ",
+      "kanji": "猫",
+      "script": "hiragana",
+      "romaji": "neko",
+      "vi": "con mèo",
+      "emoji": "🐱",
+      "category": "dong_vat",
+      "needs_custom_art": false,
+      "accent": null,
+      "note_vi": null,
+      "tts_text": null,
+      "audio": {
+        "normal": "assets/audio/ja/words/neko.mp3",
+        "slow": "assets/audio/ja/words/neko_slow.mp3"
+      },
+      "kana_ids": [
+        "h_ne",
+        "h_ko"
+      ],
+      "unlock_lesson": "L5"
+    },
+    {
+      "id": "w_nori",
+      "word": "のり",
+      "kanji": "海苔",
+      "script": "hiragana",
+      "romaji": "nori",
+      "vi": "rong biển",
+      "emoji": "🍙",
+      "category": "do_an",
+      "needs_custom_art": false,
+      "accent": null,
+      "note_vi": null,
+      "tts_text": null,
+      "audio": {
+        "normal": "assets/audio/ja/words/nori.mp3",
+        "slow": "assets/audio/ja/words/nori_slow.mp3"
+      },
+      "kana_ids": [
+        "h_no",
+        "h_ri"
+      ],
+      "unlock_lesson": "L9"
+    },
+    {
+      "id": "w_inu",
+      "word": "いぬ",
+      "kanji": "犬",
+      "script": "hiragana",
+      "romaji": "inu",
+      "vi": "con chó",
+      "emoji": "🐶",
+      "category": "dong_vat",
+      "needs_custom_art": false,
+      "accent": null,
+      "note_vi": null,
+      "tts_text": null,
+      "audio": {
+        "normal": "assets/audio/ja/words/inu.mp3",
+        "slow": "assets/audio/ja/words/inu_slow.mp3"
+      },
+      "kana_ids": [
+        "h_i",
+        "h_nu"
+      ],
+      "unlock_lesson": "L5"
+    },
+    {
+      "id": "w_sakana",
+      "word": "さかな",
+      "kanji": "魚",
+      "script": "hiragana",
+      "romaji": "sakana",
+      "vi": "con cá",
+      "emoji": "🐟",
+      "category": "dong_vat",
+      "needs_custom_art": false,
+      "accent": null,
+      "note_vi": null,
+      "tts_text": null,
+      "audio": {
+        "normal": "assets/audio/ja/words/sakana.mp3",
+        "slow": "assets/audio/ja/words/sakana_slow.mp3"
+      },
+      "kana_ids": [
+        "h_sa",
+        "h_ka",
+        "h_na"
+      ],
+      "unlock_lesson": "L5"
+    },
+    {
+      "id": "w_natsu",
+      "word": "なつ",
+      "kanji": "夏",
+      "script": "hiragana",
+      "romaji": "natsu",
+      "vi": "mùa hè",
+      "emoji": "☀️",
+      "category": "thoi_gian",
+      "needs_custom_art": false,
+      "accent": null,
+      "note_vi": null,
+      "tts_text": null,
+      "audio": {
+        "normal": "assets/audio/ja/words/natsu.mp3",
+        "slow": "assets/audio/ja/words/natsu_slow.mp3"
+      },
+      "kana_ids": [
+        "h_na",
+        "h_tsu"
+      ],
+      "unlock_lesson": "L5"
+    },
+    {
+      "id": "w_kani",
+      "word": "かに",
+      "kanji": "蟹",
+      "script": "hiragana",
+      "romaji": "kani",
+      "vi": "con cua",
+      "emoji": "🦀",
+      "category": "dong_vat",
+      "needs_custom_art": false,
+      "accent": null,
+      "note_vi": null,
+      "tts_text": null,
+      "audio": {
+        "normal": "assets/audio/ja/words/kani.mp3",
+        "slow": "assets/audio/ja/words/kani_slow.mp3"
+      },
+      "kana_ids": [
+        "h_ka",
+        "h_ni"
+      ],
+      "unlock_lesson": "L5"
+    },
+    {
+      "id": "w_hana",
+      "word": "はな",
+      "kanji": "花",
+      "script": "hiragana",
+      "romaji": "hana",
+      "vi": "bông hoa",
+      "emoji": "🌸",
+      "category": "thien_nhien",
+      "needs_custom_art": false,
+      "accent": null,
+      "note_vi": null,
+      "tts_text": null,
+      "audio": {
+        "normal": "assets/audio/ja/words/hana.mp3",
+        "slow": "assets/audio/ja/words/hana_slow.mp3"
+      },
+      "kana_ids": [
+        "h_ha",
+        "h_na"
+      ],
+      "unlock_lesson": "L6"
+    },
+    {
+      "id": "w_hikouki",
+      "word": "ひこうき",
+      "kanji": "飛行機",
+      "script": "hiragana",
+      "romaji": "hikouki",
+      "vi": "máy bay",
+      "emoji": "✈️",
+      "category": "phuong_tien",
+      "needs_custom_art": false,
+      "accent": null,
+      "note_vi": null,
+      "tts_text": null,
+      "audio": {
+        "normal": "assets/audio/ja/words/hikouki.mp3",
+        "slow": "assets/audio/ja/words/hikouki_slow.mp3"
+      },
+      "kana_ids": [
+        "h_hi",
+        "h_ko",
+        "h_u",
+        "h_ki"
+      ],
+      "unlock_lesson": "L6"
+    },
+    {
+      "id": "w_fune",
+      "word": "ふね",
+      "kanji": "船",
+      "script": "hiragana",
+      "romaji": "fune",
+      "vi": "con thuyền",
+      "emoji": "⛵",
+      "category": "phuong_tien",
+      "needs_custom_art": false,
+      "accent": null,
+      "note_vi": null,
+      "tts_text": null,
+      "audio": {
+        "normal": "assets/audio/ja/words/fune.mp3",
+        "slow": "assets/audio/ja/words/fune_slow.mp3"
+      },
+      "kana_ids": [
+        "h_fu",
+        "h_ne"
+      ],
+      "unlock_lesson": "L6"
+    },
+    {
+      "id": "w_hebi",
+      "word": "へび",
+      "kanji": "蛇",
+      "script": "hiragana",
+      "romaji": "hebi",
+      "vi": "con rắn",
+      "emoji": "🐍",
+      "category": "dong_vat",
+      "needs_custom_art": false,
+      "accent": null,
+      "note_vi": null,
+      "tts_text": null,
+      "audio": {
+        "normal": "assets/audio/ja/words/hebi.mp3",
+        "slow": "assets/audio/ja/words/hebi_slow.mp3"
+      },
+      "kana_ids": [
+        "h_he",
+        "h_bi"
+      ],
+      "unlock_lesson": "L14"
+    },
+    {
+      "id": "w_hoshi",
+      "word": "ほし",
+      "kanji": "星",
+      "script": "hiragana",
+      "romaji": "hoshi",
+      "vi": "ngôi sao",
+      "emoji": "⭐",
+      "category": "thien_nhien",
+      "needs_custom_art": false,
+      "accent": null,
+      "note_vi": null,
+      "tts_text": null,
+      "audio": {
+        "normal": "assets/audio/ja/words/hoshi.mp3",
+        "slow": "assets/audio/ja/words/hoshi_slow.mp3"
+      },
+      "kana_ids": [
+        "h_ho",
+        "h_shi"
+      ],
+      "unlock_lesson": "L6"
+    },
+    {
+      "id": "w_hako",
+      "word": "はこ",
+      "kanji": "箱",
+      "script": "hiragana",
+      "romaji": "hako",
+      "vi": "cái hộp",
+      "emoji": "📦",
+      "category": "do_vat",
+      "needs_custom_art": false,
+      "accent": null,
+      "note_vi": null,
+      "tts_text": null,
+      "audio": {
+        "normal": "assets/audio/ja/words/hako.mp3",
+        "slow": "assets/audio/ja/words/hako_slow.mp3"
+      },
+      "kana_ids": [
+        "h_ha",
+        "h_ko"
+      ],
+      "unlock_lesson": "L6"
+    },
+    {
+      "id": "w_hashi",
+      "word": "はし",
+      "kanji": "箸",
+      "script": "hiragana",
+      "romaji": "hashi",
+      "vi": "đôi đũa",
+      "emoji": "🥢",
+      "category": "do_vat",
+      "needs_custom_art": false,
+      "accent": null,
+      "note_vi": null,
+      "tts_text": null,
+      "audio": {
+        "normal": "assets/audio/ja/words/hashi.mp3",
+        "slow": "assets/audio/ja/words/hashi_slow.mp3"
+      },
+      "kana_ids": [
+        "h_ha",
+        "h_shi"
+      ],
+      "unlock_lesson": "L6"
+    },
+    {
+      "id": "w_hito",
+      "word": "ひと",
+      "kanji": "人",
+      "script": "hiragana",
+      "romaji": "hito",
+      "vi": "con người",
+      "emoji": "🧑",
+      "category": "con_nguoi",
+      "needs_custom_art": false,
+      "accent": null,
+      "note_vi": null,
+      "tts_text": null,
+      "audio": {
+        "normal": "assets/audio/ja/words/hito.mp3",
+        "slow": "assets/audio/ja/words/hito_slow.mp3"
+      },
+      "kana_ids": [
+        "h_hi",
+        "h_to"
+      ],
+      "unlock_lesson": "L6"
+    },
+    {
+      "id": "w_makura",
+      "word": "まくら",
+      "kanji": "枕",
+      "script": "hiragana",
+      "romaji": "makura",
+      "vi": "cái gối",
+      "emoji": "🛏️",
+      "category": "do_vat",
+      "needs_custom_art": false,
+      "accent": null,
+      "note_vi": null,
+      "tts_text": null,
+      "audio": {
+        "normal": "assets/audio/ja/words/makura.mp3",
+        "slow": "assets/audio/ja/words/makura_slow.mp3"
+      },
+      "kana_ids": [
+        "h_ma",
+        "h_ku",
+        "h_ra"
+      ],
+      "unlock_lesson": "L9"
+    },
+    {
+      "id": "w_mikan",
+      "word": "みかん",
+      "kanji": "蜜柑",
+      "script": "hiragana",
+      "romaji": "mikan",
+      "vi": "quả quýt",
+      "emoji": "🍊",
+      "category": "do_an",
+      "needs_custom_art": false,
+      "accent": null,
+      "note_vi": null,
+      "tts_text": null,
+      "audio": {
+        "normal": "assets/audio/ja/words/mikan.mp3",
+        "slow": "assets/audio/ja/words/mikan_slow.mp3"
+      },
+      "kana_ids": [
+        "h_mi",
+        "h_ka",
+        "h_n"
+      ],
+      "unlock_lesson": "L10"
+    },
+    {
+      "id": "w_mushi",
+      "word": "むし",
+      "kanji": "虫",
+      "script": "hiragana",
+      "romaji": "mushi",
+      "vi": "con bọ / sâu",
+      "emoji": "🐛",
+      "category": "dong_vat",
+      "needs_custom_art": false,
+      "accent": null,
+      "note_vi": null,
+      "tts_text": null,
+      "audio": {
+        "normal": "assets/audio/ja/words/mushi.mp3",
+        "slow": "assets/audio/ja/words/mushi_slow.mp3"
+      },
+      "kana_ids": [
+        "h_mu",
+        "h_shi"
+      ],
+      "unlock_lesson": "L7"
+    },
+    {
+      "id": "w_me",
+      "word": "め",
+      "kanji": "目",
+      "script": "hiragana",
+      "romaji": "me",
+      "vi": "con mắt",
+      "emoji": "👀",
+      "category": "co_the",
+      "needs_custom_art": false,
+      "accent": null,
+      "note_vi": null,
+      "tts_text": null,
+      "audio": {
+        "normal": "assets/audio/ja/words/me.mp3",
+        "slow": "assets/audio/ja/words/me_slow.mp3"
+      },
+      "kana_ids": [
+        "h_me"
+      ],
+      "unlock_lesson": "L7"
+    },
+    {
+      "id": "w_momo",
+      "word": "もも",
+      "kanji": "桃",
+      "script": "hiragana",
+      "romaji": "momo",
+      "vi": "quả đào",
+      "emoji": "🍑",
+      "category": "do_an",
+      "needs_custom_art": false,
+      "accent": null,
+      "note_vi": null,
+      "tts_text": null,
+      "audio": {
+        "normal": "assets/audio/ja/words/momo.mp3",
+        "slow": "assets/audio/ja/words/momo_slow.mp3"
+      },
+      "kana_ids": [
+        "h_mo",
+        "h_mo"
+      ],
+      "unlock_lesson": "L7"
+    },
+    {
+      "id": "w_kuma",
+      "word": "くま",
+      "kanji": "熊",
+      "script": "hiragana",
+      "romaji": "kuma",
+      "vi": "con gấu",
+      "emoji": "🐻",
+      "category": "dong_vat",
+      "needs_custom_art": false,
+      "accent": null,
+      "note_vi": null,
+      "tts_text": null,
+      "audio": {
+        "normal": "assets/audio/ja/words/kuma.mp3",
+        "slow": "assets/audio/ja/words/kuma_slow.mp3"
+      },
+      "kana_ids": [
+        "h_ku",
+        "h_ma"
+      ],
+      "unlock_lesson": "L7"
+    },
+    {
+      "id": "w_mimi",
+      "word": "みみ",
+      "kanji": "耳",
+      "script": "hiragana",
+      "romaji": "mimi",
+      "vi": "cái tai",
+      "emoji": "👂",
+      "category": "co_the",
+      "needs_custom_art": false,
+      "accent": null,
+      "note_vi": null,
+      "tts_text": null,
+      "audio": {
+        "normal": "assets/audio/ja/words/mimi.mp3",
+        "slow": "assets/audio/ja/words/mimi_slow.mp3"
+      },
+      "kana_ids": [
+        "h_mi",
+        "h_mi"
+      ],
+      "unlock_lesson": "L7"
+    },
+    {
+      "id": "w_ame",
+      "word": "あめ",
+      "kanji": "雨",
+      "script": "hiragana",
+      "romaji": "ame",
+      "vi": "cơn mưa",
+      "emoji": "🌧️",
+      "category": "thien_nhien",
+      "needs_custom_art": false,
+      "accent": null,
+      "note_vi": null,
+      "tts_text": null,
+      "audio": {
+        "normal": "assets/audio/ja/words/ame.mp3",
+        "slow": "assets/audio/ja/words/ame_slow.mp3"
+      },
+      "kana_ids": [
+        "h_a",
+        "h_me"
+      ],
+      "unlock_lesson": "L7"
+    },
+    {
+      "id": "w_yama",
+      "word": "やま",
+      "kanji": "山",
+      "script": "hiragana",
+      "romaji": "yama",
+      "vi": "ngọn núi",
+      "emoji": "⛰️",
+      "category": "thien_nhien",
+      "needs_custom_art": false,
+      "accent": null,
+      "note_vi": null,
+      "tts_text": null,
+      "audio": {
+        "normal": "assets/audio/ja/words/yama.mp3",
+        "slow": "assets/audio/ja/words/yama_slow.mp3"
+      },
+      "kana_ids": [
+        "h_ya",
+        "h_ma"
+      ],
+      "unlock_lesson": "L8"
+    },
+    {
+      "id": "w_yuki",
+      "word": "ゆき",
+      "kanji": "雪",
+      "script": "hiragana",
+      "romaji": "yuki",
+      "vi": "tuyết",
+      "emoji": "❄️",
+      "category": "thien_nhien",
+      "needs_custom_art": false,
+      "accent": null,
+      "note_vi": null,
+      "tts_text": null,
+      "audio": {
+        "normal": "assets/audio/ja/words/yuki.mp3",
+        "slow": "assets/audio/ja/words/yuki_slow.mp3"
+      },
+      "kana_ids": [
+        "h_yu",
+        "h_ki"
+      ],
+      "unlock_lesson": "L8"
+    },
+    {
+      "id": "w_yoru",
+      "word": "よる",
+      "kanji": "夜",
+      "script": "hiragana",
+      "romaji": "yoru",
+      "vi": "ban đêm",
+      "emoji": "🌃",
+      "category": "thoi_gian",
+      "needs_custom_art": false,
+      "accent": null,
+      "note_vi": null,
+      "tts_text": null,
+      "audio": {
+        "normal": "assets/audio/ja/words/yoru.mp3",
+        "slow": "assets/audio/ja/words/yoru_slow.mp3"
+      },
+      "kana_ids": [
+        "h_yo",
+        "h_ru"
+      ],
+      "unlock_lesson": "L9"
+    },
+    {
+      "id": "w_yasai",
+      "word": "やさい",
+      "kanji": "野菜",
+      "script": "hiragana",
+      "romaji": "yasai",
+      "vi": "rau củ",
+      "emoji": "🥬",
+      "category": "do_an",
+      "needs_custom_art": false,
+      "accent": null,
+      "note_vi": null,
+      "tts_text": null,
+      "audio": {
+        "normal": "assets/audio/ja/words/yasai.mp3",
+        "slow": "assets/audio/ja/words/yasai_slow.mp3"
+      },
+      "kana_ids": [
+        "h_ya",
+        "h_sa",
+        "h_i"
+      ],
+      "unlock_lesson": "L8"
+    },
+    {
+      "id": "w_yume",
+      "word": "ゆめ",
+      "kanji": "夢",
+      "script": "hiragana",
+      "romaji": "yume",
+      "vi": "giấc mơ",
+      "emoji": "💭",
+      "category": "cam_xuc",
+      "needs_custom_art": false,
+      "accent": null,
+      "note_vi": null,
+      "tts_text": null,
+      "audio": {
+        "normal": "assets/audio/ja/words/yume.mp3",
+        "slow": "assets/audio/ja/words/yume_slow.mp3"
+      },
+      "kana_ids": [
+        "h_yu",
+        "h_me"
+      ],
+      "unlock_lesson": "L8"
+    },
+    {
+      "id": "w_yoko",
+      "word": "よこ",
+      "kanji": "横",
+      "script": "hiragana",
+      "romaji": "yoko",
+      "vi": "bên cạnh",
+      "emoji": "↔️",
+      "category": "vi_tri",
+      "needs_custom_art": false,
+      "accent": null,
+      "note_vi": null,
+      "tts_text": null,
+      "audio": {
+        "normal": "assets/audio/ja/words/yoko.mp3",
+        "slow": "assets/audio/ja/words/yoko_slow.mp3"
+      },
+      "kana_ids": [
+        "h_yo",
+        "h_ko"
+      ],
+      "unlock_lesson": "L8"
+    },
+    {
+      "id": "w_rakuda",
+      "word": "らくだ",
+      "kanji": "駱駝",
+      "script": "hiragana",
+      "romaji": "rakuda",
+      "vi": "con lạc đà",
+      "emoji": "🐪",
+      "category": "dong_vat",
+      "needs_custom_art": false,
+      "accent": null,
+      "note_vi": null,
+      "tts_text": null,
+      "audio": {
+        "normal": "assets/audio/ja/words/rakuda.mp3",
+        "slow": "assets/audio/ja/words/rakuda_slow.mp3"
+      },
+      "kana_ids": [
+        "h_ra",
+        "h_ku",
+        "h_da"
+      ],
+      "unlock_lesson": "L13"
+    },
+    {
+      "id": "w_ringo",
+      "word": "りんご",
+      "kanji": "林檎",
+      "script": "hiragana",
+      "romaji": "ringo",
+      "vi": "quả táo",
+      "emoji": "🍎",
+      "category": "do_an",
+      "needs_custom_art": false,
+      "accent": null,
+      "note_vi": null,
+      "tts_text": null,
+      "audio": {
+        "normal": "assets/audio/ja/words/ringo.mp3",
+        "slow": "assets/audio/ja/words/ringo_slow.mp3"
+      },
+      "kana_ids": [
+        "h_ri",
+        "h_n",
+        "h_go"
+      ],
+      "unlock_lesson": "L11"
+    },
+    {
+      "id": "w_iruka",
+      "word": "いるか",
+      "kanji": "海豚",
+      "script": "hiragana",
+      "romaji": "iruka",
+      "vi": "cá heo",
+      "emoji": "🐬",
+      "category": "dong_vat",
+      "needs_custom_art": false,
+      "accent": null,
+      "note_vi": null,
+      "tts_text": null,
+      "audio": {
+        "normal": "assets/audio/ja/words/iruka.mp3",
+        "slow": "assets/audio/ja/words/iruka_slow.mp3"
+      },
+      "kana_ids": [
+        "h_i",
+        "h_ru",
+        "h_ka"
+      ],
+      "unlock_lesson": "L9"
+    },
+    {
+      "id": "w_reizouko",
+      "word": "れいぞうこ",
+      "kanji": "冷蔵庫",
+      "script": "hiragana",
+      "romaji": "reizouko",
+      "vi": "tủ lạnh",
+      "emoji": "🧊",
+      "category": "do_vat",
+      "needs_custom_art": false,
+      "accent": null,
+      "note_vi": null,
+      "tts_text": null,
+      "audio": {
+        "normal": "assets/audio/ja/words/reizouko.mp3",
+        "slow": "assets/audio/ja/words/reizouko_slow.mp3"
+      },
+      "kana_ids": [
+        "h_re",
+        "h_i",
+        "h_zo",
+        "h_u",
+        "h_ko"
+      ],
+      "unlock_lesson": "L12"
+    },
+    {
+      "id": "w_rousoku",
+      "word": "ろうそく",
+      "kanji": "蝋燭",
+      "script": "hiragana",
+      "romaji": "rousoku",
+      "vi": "ngọn nến",
+      "emoji": "🕯️",
+      "category": "do_vat",
+      "needs_custom_art": false,
+      "accent": null,
+      "note_vi": null,
+      "tts_text": null,
+      "audio": {
+        "normal": "assets/audio/ja/words/rousoku.mp3",
+        "slow": "assets/audio/ja/words/rousoku_slow.mp3"
+      },
+      "kana_ids": [
+        "h_ro",
+        "h_u",
+        "h_so",
+        "h_ku"
+      ],
+      "unlock_lesson": "L9"
+    },
+    {
+      "id": "w_kuruma",
+      "word": "くるま",
+      "kanji": "車",
+      "script": "hiragana",
+      "romaji": "kuruma",
+      "vi": "xe ô tô",
+      "emoji": "🚗",
+      "category": "phuong_tien",
+      "needs_custom_art": false,
+      "accent": null,
+      "note_vi": null,
+      "tts_text": null,
+      "audio": {
+        "normal": "assets/audio/ja/words/kuruma.mp3",
+        "slow": "assets/audio/ja/words/kuruma_slow.mp3"
+      },
+      "kana_ids": [
+        "h_ku",
+        "h_ru",
+        "h_ma"
+      ],
+      "unlock_lesson": "L9"
+    },
+    {
+      "id": "w_sora",
+      "word": "そら",
+      "kanji": "空",
+      "script": "hiragana",
+      "romaji": "sora",
+      "vi": "bầu trời",
+      "emoji": "🌤️",
+      "category": "thien_nhien",
+      "needs_custom_art": false,
+      "accent": null,
+      "note_vi": null,
+      "tts_text": null,
+      "audio": {
+        "normal": "assets/audio/ja/words/sora.mp3",
+        "slow": "assets/audio/ja/words/sora_slow.mp3"
+      },
+      "kana_ids": [
+        "h_so",
+        "h_ra"
+      ],
+      "unlock_lesson": "L9"
+    },
+    {
+      "id": "w_tora",
+      "word": "とら",
+      "kanji": "虎",
+      "script": "hiragana",
+      "romaji": "tora",
+      "vi": "con hổ",
+      "emoji": "🐯",
+      "category": "dong_vat",
+      "needs_custom_art": false,
+      "accent": null,
+      "note_vi": null,
+      "tts_text": null,
+      "audio": {
+        "normal": "assets/audio/ja/words/tora.mp3",
+        "slow": "assets/audio/ja/words/tora_slow.mp3"
+      },
+      "kana_ids": [
+        "h_to",
+        "h_ra"
+      ],
+      "unlock_lesson": "L9"
+    },
+    {
+      "id": "w_wani",
+      "word": "わに",
+      "kanji": "鰐",
+      "script": "hiragana",
+      "romaji": "wani",
+      "vi": "cá sấu",
+      "emoji": "🐊",
+      "category": "dong_vat",
+      "needs_custom_art": false,
+      "accent": null,
+      "note_vi": null,
+      "tts_text": null,
+      "audio": {
+        "normal": "assets/audio/ja/words/wani.mp3",
+        "slow": "assets/audio/ja/words/wani_slow.mp3"
+      },
+      "kana_ids": [
+        "h_wa",
+        "h_ni"
+      ],
+      "unlock_lesson": "L10"
+    },
+    {
+      "id": "w_honwoyomu",
+      "word": "ほんをよむ",
+      "kanji": "本を読む",
+      "script": "hiragana",
+      "romaji": "honwoyomu",
+      "vi": "đọc sách",
+      "emoji": "📖",
+      "category": "hanh_dong",
+      "needs_custom_art": false,
+      "accent": null,
+      "note_vi": null,
+      "tts_text": null,
+      "audio": {
+        "normal": "assets/audio/ja/words/honwoyomu.mp3",
+        "slow": "assets/audio/ja/words/honwoyomu_slow.mp3"
+      },
+      "kana_ids": [
+        "h_ho",
+        "h_n",
+        "h_wo",
+        "h_yo",
+        "h_mu"
+      ],
+      "unlock_lesson": "L10"
+    },
+    {
+      "id": "w_hon",
+      "word": "ほん",
+      "kanji": "本",
+      "script": "hiragana",
+      "romaji": "hon",
+      "vi": "quyển sách",
+      "emoji": "📕",
+      "category": "truong_hoc",
+      "needs_custom_art": false,
+      "accent": null,
+      "note_vi": null,
+      "tts_text": null,
+      "audio": {
+        "normal": "assets/audio/ja/words/hon.mp3",
+        "slow": "assets/audio/ja/words/hon_slow.mp3"
+      },
+      "kana_ids": [
+        "h_ho",
+        "h_n"
+      ],
+      "unlock_lesson": "L10"
+    },
+    {
+      "id": "w_wan",
+      "word": "わん",
+      "kanji": "ワン",
+      "script": "hiragana",
+      "romaji": "wan",
+      "vi": "gâu gâu (tiếng chó)",
+      "emoji": "🐕",
+      "category": "am_thanh",
+      "needs_custom_art": false,
+      "accent": null,
+      "note_vi": null,
+      "tts_text": null,
+      "audio": {
+        "normal": "assets/audio/ja/words/wan.mp3",
+        "slow": "assets/audio/ja/words/wan_slow.mp3"
+      },
+      "kana_ids": [
+        "h_wa",
+        "h_n"
+      ],
+      "unlock_lesson": "L10"
+    },
+    {
+      "id": "w_kirin",
+      "word": "きりん",
+      "kanji": "麒麟",
+      "script": "hiragana",
+      "romaji": "kirin",
+      "vi": "hươu cao cổ",
+      "emoji": "🦒",
+      "category": "dong_vat",
+      "needs_custom_art": false,
+      "accent": null,
+      "note_vi": null,
+      "tts_text": null,
+      "audio": {
+        "normal": "assets/audio/ja/words/kirin.mp3",
+        "slow": "assets/audio/ja/words/kirin_slow.mp3"
+      },
+      "kana_ids": [
+        "h_ki",
+        "h_ri",
+        "h_n"
+      ],
+      "unlock_lesson": "L10"
+    },
+    {
+      "id": "w_raion",
+      "word": "らいおん",
+      "kanji": "ライオン",
+      "script": "hiragana",
+      "romaji": "raion",
+      "vi": "sư tử",
+      "emoji": "🦁",
+      "category": "dong_vat",
+      "needs_custom_art": false,
+      "accent": null,
+      "note_vi": null,
+      "tts_text": null,
+      "audio": {
+        "normal": "assets/audio/ja/words/raion.mp3",
+        "slow": "assets/audio/ja/words/raion_slow.mp3"
+      },
+      "kana_ids": [
+        "h_ra",
+        "h_i",
+        "h_o",
+        "h_n"
+      ],
+      "unlock_lesson": "L10"
+    },
+    {
+      "id": "w_gaka",
+      "word": "がか",
+      "kanji": "画家",
+      "script": "hiragana",
+      "romaji": "gaka",
+      "vi": "họa sĩ",
+      "emoji": "🎨",
+      "category": "con_nguoi",
+      "needs_custom_art": false,
+      "accent": null,
+      "note_vi": null,
+      "tts_text": null,
+      "audio": {
+        "normal": "assets/audio/ja/words/gaka.mp3",
+        "slow": "assets/audio/ja/words/gaka_slow.mp3"
+      },
+      "kana_ids": [
+        "h_ga",
+        "h_ka"
+      ],
+      "unlock_lesson": "L11"
+    },
+    {
+      "id": "w_usagi",
+      "word": "うさぎ",
+      "kanji": "兎",
+      "script": "hiragana",
+      "romaji": "usagi",
+      "vi": "con thỏ",
+      "emoji": "🐰",
+      "category": "dong_vat",
+      "needs_custom_art": false,
+      "accent": null,
+      "note_vi": null,
+      "tts_text": null,
+      "audio": {
+        "normal": "assets/audio/ja/words/usagi.mp3",
+        "slow": "assets/audio/ja/words/usagi_slow.mp3"
+      },
+      "kana_ids": [
+        "h_u",
+        "h_sa",
+        "h_gi"
+      ],
+      "unlock_lesson": "L11"
+    },
+    {
+      "id": "w_gumi",
+      "word": "ぐみ",
+      "kanji": "グミ",
+      "script": "hiragana",
+      "romaji": "gumi",
+      "vi": "kẹo dẻo",
+      "emoji": "🍬",
+      "category": "do_an",
+      "needs_custom_art": false,
+      "accent": null,
+      "note_vi": null,
+      "tts_text": null,
+      "audio": {
+        "normal": "assets/audio/ja/words/gumi.mp3",
+        "slow": "assets/audio/ja/words/gumi_slow.mp3"
+      },
+      "kana_ids": [
+        "h_gu",
+        "h_mi"
+      ],
+      "unlock_lesson": "L11"
+    },
+    {
+      "id": "w_kage",
+      "word": "かげ",
+      "kanji": "影",
+      "script": "hiragana",
+      "romaji": "kage",
+      "vi": "cái bóng",
+      "emoji": "👤",
+      "category": "thien_nhien",
+      "needs_custom_art": false,
+      "accent": null,
+      "note_vi": null,
+      "tts_text": null,
+      "audio": {
+        "normal": "assets/audio/ja/words/kage.mp3",
+        "slow": "assets/audio/ja/words/kage_slow.mp3"
+      },
+      "kana_ids": [
+        "h_ka",
+        "h_ge"
+      ],
+      "unlock_lesson": "L11"
+    },
+    {
+      "id": "w_tamago",
+      "word": "たまご",
+      "kanji": "卵",
+      "script": "hiragana",
+      "romaji": "tamago",
+      "vi": "quả trứng",
+      "emoji": "🥚",
+      "category": "do_an",
+      "needs_custom_art": false,
+      "accent": null,
+      "note_vi": null,
+      "tts_text": null,
+      "audio": {
+        "normal": "assets/audio/ja/words/tamago.mp3",
+        "slow": "assets/audio/ja/words/tamago_slow.mp3"
+      },
+      "kana_ids": [
+        "h_ta",
+        "h_ma",
+        "h_go"
+      ],
+      "unlock_lesson": "L11"
+    },
+    {
+      "id": "w_kagi",
+      "word": "かぎ",
+      "kanji": "鍵",
+      "script": "hiragana",
+      "romaji": "kagi",
+      "vi": "chìa khóa",
+      "emoji": "🔑",
+      "category": "do_vat",
+      "needs_custom_art": false,
+      "accent": null,
+      "note_vi": null,
+      "tts_text": null,
+      "audio": {
+        "normal": "assets/audio/ja/words/kagi.mp3",
+        "slow": "assets/audio/ja/words/kagi_slow.mp3"
+      },
+      "kana_ids": [
+        "h_ka",
+        "h_gi"
+      ],
+      "unlock_lesson": "L11"
+    },
+    {
+      "id": "w_kaeru",
+      "word": "かえる",
+      "kanji": "蛙",
+      "script": "hiragana",
+      "romaji": "kaeru",
+      "vi": "con ếch",
+      "emoji": "🐸",
+      "category": "dong_vat",
+      "needs_custom_art": false,
+      "accent": null,
+      "note_vi": null,
+      "tts_text": null,
+      "audio": {
+        "normal": "assets/audio/ja/words/kaeru.mp3",
+        "slow": "assets/audio/ja/words/kaeru_slow.mp3"
+      },
+      "kana_ids": [
+        "h_ka",
+        "h_e",
+        "h_ru"
+      ],
+      "unlock_lesson": "L9"
+    },
+    {
+      "id": "w_zarigani",
+      "word": "ざりがに",
+      "kanji": "ザリガニ",
+      "script": "hiragana",
+      "romaji": "zarigani",
+      "vi": "tôm hùm đất",
+      "emoji": "🦞",
+      "category": "dong_vat",
+      "needs_custom_art": false,
+      "accent": null,
+      "note_vi": null,
+      "tts_text": null,
+      "audio": {
+        "normal": "assets/audio/ja/words/zarigani.mp3",
+        "slow": "assets/audio/ja/words/zarigani_slow.mp3"
+      },
+      "kana_ids": [
+        "h_za",
+        "h_ri",
+        "h_ga",
+        "h_ni"
+      ],
+      "unlock_lesson": "L12"
+    },
+    {
+      "id": "w_kujira",
+      "word": "くじら",
+      "kanji": "鯨",
+      "script": "hiragana",
+      "romaji": "kujira",
+      "vi": "cá voi",
+      "emoji": "🐳",
+      "category": "dong_vat",
+      "needs_custom_art": false,
+      "accent": null,
+      "note_vi": null,
+      "tts_text": null,
+      "audio": {
+        "normal": "assets/audio/ja/words/kujira.mp3",
+        "slow": "assets/audio/ja/words/kujira_slow.mp3"
+      },
+      "kana_ids": [
+        "h_ku",
+        "h_ji",
+        "h_ra"
+      ],
+      "unlock_lesson": "L12"
+    },
+    {
+      "id": "w_nezumi",
+      "word": "ねずみ",
+      "kanji": "鼠",
+      "script": "hiragana",
+      "romaji": "nezumi",
+      "vi": "con chuột",
+      "emoji": "🐭",
+      "category": "dong_vat",
+      "needs_custom_art": false,
+      "accent": null,
+      "note_vi": null,
+      "tts_text": null,
+      "audio": {
+        "normal": "assets/audio/ja/words/nezumi.mp3",
+        "slow": "assets/audio/ja/words/nezumi_slow.mp3"
+      },
+      "kana_ids": [
+        "h_ne",
+        "h_zu",
+        "h_mi"
+      ],
+      "unlock_lesson": "L12"
+    },
+    {
+      "id": "w_kaze",
+      "word": "かぜ",
+      "kanji": "風",
+      "script": "hiragana",
+      "romaji": "kaze",
+      "vi": "cơn gió",
+      "emoji": "🌬️",
+      "category": "thien_nhien",
+      "needs_custom_art": false,
+      "accent": null,
+      "note_vi": null,
+      "tts_text": null,
+      "audio": {
+        "normal": "assets/audio/ja/words/kaze.mp3",
+        "slow": "assets/audio/ja/words/kaze_slow.mp3"
+      },
+      "kana_ids": [
+        "h_ka",
+        "h_ze"
+      ],
+      "unlock_lesson": "L12"
+    },
+    {
+      "id": "w_zou",
+      "word": "ぞう",
+      "kanji": "象",
+      "script": "hiragana",
+      "romaji": "zou",
+      "vi": "con voi",
+      "emoji": "🐘",
+      "category": "dong_vat",
+      "needs_custom_art": false,
+      "accent": null,
+      "note_vi": null,
+      "tts_text": null,
+      "audio": {
+        "normal": "assets/audio/ja/words/zou.mp3",
+        "slow": "assets/audio/ja/words/zou_slow.mp3"
+      },
+      "kana_ids": [
+        "h_zo",
+        "h_u"
+      ],
+      "unlock_lesson": "L12"
+    },
+    {
+      "id": "w_mizu",
+      "word": "みず",
+      "kanji": "水",
+      "script": "hiragana",
+      "romaji": "mizu",
+      "vi": "nước",
+      "emoji": "💧",
+      "category": "thien_nhien",
+      "needs_custom_art": false,
+      "accent": null,
+      "note_vi": null,
+      "tts_text": null,
+      "audio": {
+        "normal": "assets/audio/ja/words/mizu.mp3",
+        "slow": "assets/audio/ja/words/mizu_slow.mp3"
+      },
+      "kana_ids": [
+        "h_mi",
+        "h_zu"
+      ],
+      "unlock_lesson": "L12"
+    },
+    {
+      "id": "w_chizu",
+      "word": "ちず",
+      "kanji": "地図",
+      "script": "hiragana",
+      "romaji": "chizu",
+      "vi": "bản đồ",
+      "emoji": "🗺️",
+      "category": "do_vat",
+      "needs_custom_art": false,
+      "accent": null,
+      "note_vi": null,
+      "tts_text": null,
+      "audio": {
+        "normal": "assets/audio/ja/words/chizu.mp3",
+        "slow": "assets/audio/ja/words/chizu_slow.mp3"
+      },
+      "kana_ids": [
+        "h_chi",
+        "h_zu"
+      ],
+      "unlock_lesson": "L12"
+    },
+    {
+      "id": "w_kudamono",
+      "word": "くだもの",
+      "kanji": "果物",
+      "script": "hiragana",
+      "romaji": "kudamono",
+      "vi": "trái cây",
+      "emoji": "🍇",
+      "category": "do_an",
+      "needs_custom_art": false,
+      "accent": null,
+      "note_vi": null,
+      "tts_text": null,
+      "audio": {
+        "normal": "assets/audio/ja/words/kudamono.mp3",
+        "slow": "assets/audio/ja/words/kudamono_slow.mp3"
+      },
+      "kana_ids": [
+        "h_ku",
+        "h_da",
+        "h_mo",
+        "h_no"
+      ],
+      "unlock_lesson": "L13"
+    },
+    {
+      "id": "w_chijimi",
+      "word": "ちぢみ",
+      "kanji": "縮み",
+      "script": "hiragana",
+      "romaji": "chijimi",
+      "vi": "bánh xèo",
+      "emoji": "🥞",
+      "category": "do_an",
+      "needs_custom_art": false,
+      "accent": null,
+      "note_vi": null,
+      "tts_text": null,
+      "audio": {
+        "normal": "assets/audio/ja/words/chijimi.mp3",
+        "slow": "assets/audio/ja/words/chijimi_slow.mp3"
+      },
+      "kana_ids": [
+        "h_chi",
+        "h_di",
+        "h_mi"
+      ],
+      "unlock_lesson": "L13"
+    },
+    {
+      "id": "w_mikazuki",
+      "word": "みかづき",
+      "kanji": "三日月",
+      "script": "hiragana",
+      "romaji": "mikazuki",
+      "vi": "trăng lưỡi liềm",
+      "emoji": "🌙",
+      "category": "thien_nhien",
+      "needs_custom_art": false,
+      "accent": null,
+      "note_vi": null,
+      "tts_text": null,
+      "audio": {
+        "normal": "assets/audio/ja/words/mikazuki.mp3",
+        "slow": "assets/audio/ja/words/mikazuki_slow.mp3"
+      },
+      "kana_ids": [
+        "h_mi",
+        "h_ka",
+        "h_du",
+        "h_ki"
+      ],
+      "unlock_lesson": "L13"
+    },
+    {
+      "id": "w_denwa",
+      "word": "でんわ",
+      "kanji": "電話",
+      "script": "hiragana",
+      "romaji": "denwa",
+      "vi": "điện thoại",
+      "emoji": "☎️",
+      "category": "do_vat",
+      "needs_custom_art": false,
+      "accent": null,
+      "note_vi": null,
+      "tts_text": null,
+      "audio": {
+        "normal": "assets/audio/ja/words/denwa.mp3",
+        "slow": "assets/audio/ja/words/denwa_slow.mp3"
+      },
+      "kana_ids": [
+        "h_de",
+        "h_n",
+        "h_wa"
+      ],
+      "unlock_lesson": "L13"
+    },
+    {
+      "id": "w_budou",
+      "word": "ぶどう",
+      "kanji": "葡萄",
+      "script": "hiragana",
+      "romaji": "budou",
+      "vi": "chùm nho",
+      "emoji": "🍇",
+      "category": "do_an",
+      "needs_custom_art": false,
+      "accent": null,
+      "note_vi": null,
+      "tts_text": null,
+      "audio": {
+        "normal": "assets/audio/ja/words/budou.mp3",
+        "slow": "assets/audio/ja/words/budou_slow.mp3"
+      },
+      "kana_ids": [
+        "h_bu",
+        "h_do",
+        "h_u"
+      ],
+      "unlock_lesson": "L14"
+    },
+    {
+      "id": "w_tomodachi",
+      "word": "ともだち",
+      "kanji": "友達",
+      "script": "hiragana",
+      "romaji": "tomodachi",
+      "vi": "bạn bè",
+      "emoji": "👫",
+      "category": "con_nguoi",
+      "needs_custom_art": false,
+      "accent": null,
+      "note_vi": null,
+      "tts_text": null,
+      "audio": {
+        "normal": "assets/audio/ja/words/tomodachi.mp3",
+        "slow": "assets/audio/ja/words/tomodachi_slow.mp3"
+      },
+      "kana_ids": [
+        "h_to",
+        "h_mo",
+        "h_da",
+        "h_chi"
+      ],
+      "unlock_lesson": "L13"
+    },
+    {
+      "id": "w_kodomo",
+      "word": "こども",
+      "kanji": "子供",
+      "script": "hiragana",
+      "romaji": "kodomo",
+      "vi": "trẻ em",
+      "emoji": "🧒",
+      "category": "con_nguoi",
+      "needs_custom_art": false,
+      "accent": null,
+      "note_vi": null,
+      "tts_text": null,
+      "audio": {
+        "normal": "assets/audio/ja/words/kodomo.mp3",
+        "slow": "assets/audio/ja/words/kodomo_slow.mp3"
+      },
+      "kana_ids": [
+        "h_ko",
+        "h_do",
+        "h_mo"
+      ],
+      "unlock_lesson": "L13"
+    },
+    {
+      "id": "w_kaban",
+      "word": "かばん",
+      "kanji": "鞄",
+      "script": "hiragana",
+      "romaji": "kaban",
+      "vi": "cặp sách",
+      "emoji": "🎒",
+      "category": "do_vat",
+      "needs_custom_art": false,
+      "accent": null,
+      "note_vi": null,
+      "tts_text": null,
+      "audio": {
+        "normal": "assets/audio/ja/words/kaban.mp3",
+        "slow": "assets/audio/ja/words/kaban_slow.mp3"
+      },
+      "kana_ids": [
+        "h_ka",
+        "h_ba",
+        "h_n"
+      ],
+      "unlock_lesson": "L14"
+    },
+    {
+      "id": "w_ebi",
+      "word": "えび",
+      "kanji": "海老",
+      "script": "hiragana",
+      "romaji": "ebi",
+      "vi": "con tôm",
+      "emoji": "🦐",
+      "category": "dong_vat",
+      "needs_custom_art": false,
+      "accent": null,
+      "note_vi": null,
+      "tts_text": null,
+      "audio": {
+        "normal": "assets/audio/ja/words/ebi.mp3",
+        "slow": "assets/audio/ja/words/ebi_slow.mp3"
+      },
+      "kana_ids": [
+        "h_e",
+        "h_bi"
+      ],
+      "unlock_lesson": "L14"
+    },
+    {
+      "id": "w_buta",
+      "word": "ぶた",
+      "kanji": "豚",
+      "script": "hiragana",
+      "romaji": "buta",
+      "vi": "con lợn",
+      "emoji": "🐷",
+      "category": "dong_vat",
+      "needs_custom_art": false,
+      "accent": null,
+      "note_vi": null,
+      "tts_text": null,
+      "audio": {
+        "normal": "assets/audio/ja/words/buta.mp3",
+        "slow": "assets/audio/ja/words/buta_slow.mp3"
+      },
+      "kana_ids": [
+        "h_bu",
+        "h_ta"
+      ],
+      "unlock_lesson": "L14"
+    },
+    {
+      "id": "w_nabe",
+      "word": "なべ",
+      "kanji": "鍋",
+      "script": "hiragana",
+      "romaji": "nabe",
+      "vi": "cái nồi",
+      "emoji": "🍲",
+      "category": "do_vat",
+      "needs_custom_art": false,
+      "accent": null,
+      "note_vi": null,
+      "tts_text": null,
+      "audio": {
+        "normal": "assets/audio/ja/words/nabe.mp3",
+        "slow": "assets/audio/ja/words/nabe_slow.mp3"
+      },
+      "kana_ids": [
+        "h_na",
+        "h_be"
+      ],
+      "unlock_lesson": "L14"
+    },
+    {
+      "id": "w_boushi",
+      "word": "ぼうし",
+      "kanji": "帽子",
+      "script": "hiragana",
+      "romaji": "boushi",
+      "vi": "cái mũ",
+      "emoji": "👒",
+      "category": "do_vat",
+      "needs_custom_art": false,
+      "accent": null,
+      "note_vi": null,
+      "tts_text": null,
+      "audio": {
+        "normal": "assets/audio/ja/words/boushi.mp3",
+        "slow": "assets/audio/ja/words/boushi_slow.mp3"
+      },
+      "kana_ids": [
+        "h_bo",
+        "h_u",
+        "h_shi"
+      ],
+      "unlock_lesson": "L14"
+    },
+    {
+      "id": "w_banana",
+      "word": "ばなな",
+      "kanji": "バナナ",
+      "script": "hiragana",
+      "romaji": "banana",
+      "vi": "quả chuối",
+      "emoji": "🍌",
+      "category": "do_an",
+      "needs_custom_art": false,
+      "accent": null,
+      "note_vi": null,
+      "tts_text": null,
+      "audio": {
+        "normal": "assets/audio/ja/words/banana.mp3",
+        "slow": "assets/audio/ja/words/banana_slow.mp3"
+      },
+      "kana_ids": [
+        "h_ba",
+        "h_na",
+        "h_na"
+      ],
+      "unlock_lesson": "L14"
+    },
+    {
+      "id": "w_hanabi",
+      "word": "はなび",
+      "kanji": "花火",
+      "script": "hiragana",
+      "romaji": "hanabi",
+      "vi": "pháo hoa",
+      "emoji": "🎆",
+      "category": "thien_nhien",
+      "needs_custom_art": false,
+      "accent": null,
+      "note_vi": null,
+      "tts_text": null,
+      "audio": {
+        "normal": "assets/audio/ja/words/hanabi.mp3",
+        "slow": "assets/audio/ja/words/hanabi_slow.mp3"
+      },
+      "kana_ids": [
+        "h_ha",
+        "h_na",
+        "h_bi"
+      ],
+      "unlock_lesson": "L14"
+    },
+    {
+      "id": "w_papa",
+      "word": "ぱぱ",
+      "kanji": "パパ",
+      "script": "hiragana",
+      "romaji": "papa",
+      "vi": "bố",
+      "emoji": "👨",
+      "category": "gia_dinh",
+      "needs_custom_art": false,
+      "accent": null,
+      "note_vi": null,
+      "tts_text": null,
+      "audio": {
+        "normal": "assets/audio/ja/words/papa.mp3",
+        "slow": "assets/audio/ja/words/papa_slow.mp3"
+      },
+      "kana_ids": [
+        "h_pa",
+        "h_pa"
+      ],
+      "unlock_lesson": "L15"
+    },
+    {
+      "id": "w_enpitsu",
+      "word": "えんぴつ",
+      "kanji": "鉛筆",
+      "script": "hiragana",
+      "romaji": "enpitsu",
+      "vi": "bút chì",
+      "emoji": "✏️",
+      "category": "truong_hoc",
+      "needs_custom_art": false,
+      "accent": null,
+      "note_vi": null,
+      "tts_text": null,
+      "audio": {
+        "normal": "assets/audio/ja/words/enpitsu.mp3",
+        "slow": "assets/audio/ja/words/enpitsu_slow.mp3"
+      },
+      "kana_ids": [
+        "h_e",
+        "h_n",
+        "h_pi",
+        "h_tsu"
+      ],
+      "unlock_lesson": "L15"
+    },
+    {
+      "id": "w_tenpura",
+      "word": "てんぷら",
+      "kanji": "天ぷら",
+      "script": "hiragana",
+      "romaji": "tenpura",
+      "vi": "món tempura",
+      "emoji": "🍤",
+      "category": "do_an",
+      "needs_custom_art": false,
+      "accent": null,
+      "note_vi": null,
+      "tts_text": null,
+      "audio": {
+        "normal": "assets/audio/ja/words/tenpura.mp3",
+        "slow": "assets/audio/ja/words/tenpura_slow.mp3"
+      },
+      "kana_ids": [
+        "h_te",
+        "h_n",
+        "h_pu",
+        "h_ra"
+      ],
+      "unlock_lesson": "L15"
+    },
+    {
+      "id": "w_pen",
+      "word": "ぺん",
+      "kanji": "ペン",
+      "script": "hiragana",
+      "romaji": "pen",
+      "vi": "cây bút",
+      "emoji": "🖊️",
+      "category": "truong_hoc",
+      "needs_custom_art": false,
+      "accent": null,
+      "note_vi": null,
+      "tts_text": null,
+      "audio": {
+        "normal": "assets/audio/ja/words/pen.mp3",
+        "slow": "assets/audio/ja/words/pen_slow.mp3"
+      },
+      "kana_ids": [
+        "h_pe",
+        "h_n"
+      ],
+      "unlock_lesson": "L15"
+    },
+    {
+      "id": "w_tanpopo",
+      "word": "たんぽぽ",
+      "kanji": "蒲公英",
+      "script": "hiragana",
+      "romaji": "tanpopo",
+      "vi": "hoa bồ công anh",
+      "emoji": "🌼",
+      "category": "thien_nhien",
+      "needs_custom_art": false,
+      "accent": null,
+      "note_vi": null,
+      "tts_text": null,
+      "audio": {
+        "normal": "assets/audio/ja/words/tanpopo.mp3",
+        "slow": "assets/audio/ja/words/tanpopo_slow.mp3"
+      },
+      "kana_ids": [
+        "h_ta",
+        "h_n",
+        "h_po",
+        "h_po"
+      ],
+      "unlock_lesson": "L15"
+    },
+    {
+      "id": "w_panda",
+      "word": "ぱんだ",
+      "kanji": "パンダ",
+      "script": "hiragana",
+      "romaji": "panda",
+      "vi": "gấu trúc",
+      "emoji": "🐼",
+      "category": "dong_vat",
+      "needs_custom_art": false,
+      "accent": null,
+      "note_vi": null,
+      "tts_text": null,
+      "audio": {
+        "normal": "assets/audio/ja/words/panda.mp3",
+        "slow": "assets/audio/ja/words/panda_slow.mp3"
+      },
+      "kana_ids": [
+        "h_pa",
+        "h_n",
+        "h_da"
+      ],
+      "unlock_lesson": "L15"
+    },
+    {
+      "id": "w_pan",
+      "word": "ぱん",
+      "kanji": "パン",
+      "script": "hiragana",
+      "romaji": "pan",
+      "vi": "bánh mì",
+      "emoji": "🍞",
+      "category": "do_an",
+      "needs_custom_art": false,
+      "accent": null,
+      "note_vi": null,
+      "tts_text": null,
+      "audio": {
+        "normal": "assets/audio/ja/words/pan.mp3",
+        "slow": "assets/audio/ja/words/pan_slow.mp3"
+      },
+      "kana_ids": [
+        "h_pa",
+        "h_n"
+      ],
+      "unlock_lesson": "L15"
+    },
+    {
+      "id": "wk_aisu",
+      "word": "アイス",
+      "kanji": "",
+      "script": "katakana",
+      "romaji": "aisu",
+      "vi": "kem",
+      "emoji": "🍨",
+      "category": "do_an",
+      "needs_custom_art": false,
+      "accent": null,
+      "note_vi": null,
+      "tts_text": null,
+      "audio": {
+        "normal": "assets/audio/ja/words/wk_aisu.mp3",
+        "slow": "assets/audio/ja/words/wk_aisu_slow.mp3"
+      },
+      "kana_ids": [
+        "k_a",
+        "k_i",
+        "k_su"
+      ],
+      "unlock_lesson": "K3"
+    },
+    {
+      "id": "wk_ai",
+      "word": "アイ",
+      "kanji": "",
+      "script": "katakana",
+      "romaji": "ai",
+      "vi": "tình yêu / chữ I",
+      "emoji": "💕",
+      "category": "cam_xuc",
+      "needs_custom_art": false,
+      "accent": null,
+      "note_vi": null,
+      "tts_text": null,
+      "audio": {
+        "normal": "assets/audio/ja/words/wk_ai.mp3",
+        "slow": "assets/audio/ja/words/wk_ai_slow.mp3"
+      },
+      "kana_ids": [
+        "k_a",
+        "k_i"
+      ],
+      "unlock_lesson": "K1"
+    },
+    {
+      "id": "wk_ao",
+      "word": "アオ",
+      "kanji": "",
+      "script": "katakana",
+      "romaji": "ao",
+      "vi": "màu xanh dương",
+      "emoji": "🔵",
+      "category": "mau_sac",
+      "needs_custom_art": false,
+      "accent": null,
+      "note_vi": null,
+      "tts_text": null,
+      "audio": {
+        "normal": "assets/audio/ja/words/wk_ao.mp3",
+        "slow": "assets/audio/ja/words/wk_ao_slow.mp3"
+      },
+      "kana_ids": [
+        "k_a",
+        "k_o"
+      ],
+      "unlock_lesson": "K1"
+    },
+    {
+      "id": "wk_ika",
+      "word": "イカ",
+      "kanji": "",
+      "script": "katakana",
+      "romaji": "ika",
+      "vi": "con mực ống",
+      "emoji": "🦑",
+      "category": "dong_vat",
+      "needs_custom_art": false,
+      "accent": null,
+      "note_vi": null,
+      "tts_text": null,
+      "audio": {
+        "normal": "assets/audio/ja/words/wk_ika.mp3",
+        "slow": "assets/audio/ja/words/wk_ika_slow.mp3"
+      },
+      "kana_ids": [
+        "k_i",
+        "k_ka"
+      ],
+      "unlock_lesson": "K2"
+    },
+    {
+      "id": "wk_kiui",
+      "word": "キウイ",
+      "kanji": "",
+      "script": "katakana",
+      "romaji": "kiui",
+      "vi": "quả kiwi",
+      "emoji": "🥝",
+      "category": "do_an",
+      "needs_custom_art": false,
+      "accent": null,
+      "note_vi": null,
+      "tts_text": null,
+      "audio": {
+        "normal": "assets/audio/ja/words/wk_kiui.mp3",
+        "slow": "assets/audio/ja/words/wk_kiui_slow.mp3"
+      },
+      "kana_ids": [
+        "k_ki",
+        "k_u",
+        "k_i"
+      ],
+      "unlock_lesson": "K2"
+    },
+    {
+      "id": "wk_kokoa",
+      "word": "ココア",
+      "kanji": "",
+      "script": "katakana",
+      "romaji": "kokoa",
+      "vi": "ca cao nóng",
+      "emoji": "☕",
+      "category": "do_an",
+      "needs_custom_art": false,
+      "accent": null,
+      "note_vi": null,
+      "tts_text": null,
+      "audio": {
+        "normal": "assets/audio/ja/words/wk_kokoa.mp3",
+        "slow": "assets/audio/ja/words/wk_kokoa_slow.mp3"
+      },
+      "kana_ids": [
+        "k_ko",
+        "k_ko",
+        "k_a"
+      ],
+      "unlock_lesson": "K2"
+    },
+    {
+      "id": "wk_kaki",
+      "word": "カキ",
+      "kanji": "",
+      "script": "katakana",
+      "romaji": "kaki",
+      "vi": "quả hồng",
+      "emoji": "🍅",
+      "category": "do_an",
+      "needs_custom_art": false,
+      "accent": null,
+      "note_vi": null,
+      "tts_text": null,
+      "audio": {
+        "normal": "assets/audio/ja/words/wk_kaki.mp3",
+        "slow": "assets/audio/ja/words/wk_kaki_slow.mp3"
+      },
+      "kana_ids": [
+        "k_ka",
+        "k_ki"
+      ],
+      "unlock_lesson": "K2"
+    },
+    {
+      "id": "wk_eki",
+      "word": "エキ",
+      "kanji": "",
+      "script": "katakana",
+      "romaji": "eki",
+      "vi": "nhà ga",
+      "emoji": "🚉",
+      "category": "dia_diem",
+      "needs_custom_art": false,
+      "accent": null,
+      "note_vi": null,
+      "tts_text": null,
+      "audio": {
+        "normal": "assets/audio/ja/words/wk_eki.mp3",
+        "slow": "assets/audio/ja/words/wk_eki_slow.mp3"
+      },
+      "kana_ids": [
+        "k_e",
+        "k_ki"
+      ],
+      "unlock_lesson": "K2"
+    },
+    {
+      "id": "wk_aka",
+      "word": "アカ",
+      "kanji": "",
+      "script": "katakana",
+      "romaji": "aka",
+      "vi": "màu đỏ",
+      "emoji": "🔴",
+      "category": "mau_sac",
+      "needs_custom_art": false,
+      "accent": null,
+      "note_vi": null,
+      "tts_text": null,
+      "audio": {
+        "normal": "assets/audio/ja/words/wk_aka.mp3",
+        "slow": "assets/audio/ja/words/wk_aka_slow.mp3"
+      },
+      "kana_ids": [
+        "k_a",
+        "k_ka"
+      ],
+      "unlock_lesson": "K2"
+    },
+    {
+      "id": "wk_kasa",
+      "word": "カサ",
+      "kanji": "",
+      "script": "katakana",
+      "romaji": "kasa",
+      "vi": "cái ô",
+      "emoji": "☂️",
+      "category": "do_vat",
+      "needs_custom_art": false,
+      "accent": null,
+      "note_vi": null,
+      "tts_text": null,
+      "audio": {
+        "normal": "assets/audio/ja/words/wk_kasa.mp3",
+        "slow": "assets/audio/ja/words/wk_kasa_slow.mp3"
+      },
+      "kana_ids": [
+        "k_ka",
+        "k_sa"
+      ],
+      "unlock_lesson": "K3"
+    },
+    {
+      "id": "wk_isu",
+      "word": "イス",
+      "kanji": "",
+      "script": "katakana",
+      "romaji": "isu",
+      "vi": "cái ghế",
+      "emoji": "🪑",
+      "category": "do_vat",
+      "needs_custom_art": false,
+      "accent": null,
+      "note_vi": null,
+      "tts_text": null,
+      "audio": {
+        "normal": "assets/audio/ja/words/wk_isu.mp3",
+        "slow": "assets/audio/ja/words/wk_isu_slow.mp3"
+      },
+      "kana_ids": [
+        "k_i",
+        "k_su"
+      ],
+      "unlock_lesson": "K3"
+    },
+    {
+      "id": "wk_suika",
+      "word": "スイカ",
+      "kanji": "",
+      "script": "katakana",
+      "romaji": "suika",
+      "vi": "dưa hấu",
+      "emoji": "🍉",
+      "category": "do_an",
+      "needs_custom_art": false,
+      "accent": null,
+      "note_vi": null,
+      "tts_text": null,
+      "audio": {
+        "normal": "assets/audio/ja/words/wk_suika.mp3",
+        "slow": "assets/audio/ja/words/wk_suika_slow.mp3"
+      },
+      "kana_ids": [
+        "k_su",
+        "k_i",
+        "k_ka"
+      ],
+      "unlock_lesson": "K3"
+    },
+    {
+      "id": "wk_sushi",
+      "word": "スシ",
+      "kanji": "",
+      "script": "katakana",
+      "romaji": "sushi",
+      "vi": "sushi",
+      "emoji": "🍣",
+      "category": "do_an",
+      "needs_custom_art": false,
+      "accent": null,
+      "note_vi": null,
+      "tts_text": null,
+      "audio": {
+        "normal": "assets/audio/ja/words/wk_sushi.mp3",
+        "slow": "assets/audio/ja/words/wk_sushi_slow.mp3"
+      },
+      "kana_ids": [
+        "k_su",
+        "k_shi"
+      ],
+      "unlock_lesson": "K3"
+    },
+    {
+      "id": "wk_seetaa",
+      "word": "セーター",
+      "kanji": "",
+      "script": "katakana",
+      "romaji": "seetaa",
+      "vi": "áo len",
+      "emoji": "🧥",
+      "category": "do_vat",
+      "needs_custom_art": false,
+      "accent": null,
+      "note_vi": null,
+      "tts_text": null,
+      "audio": {
+        "normal": "assets/audio/ja/words/wk_seetaa.mp3",
+        "slow": "assets/audio/ja/words/wk_seetaa_slow.mp3"
+      },
+      "kana_ids": [
+        "k_se",
+        "k_ta"
+      ],
+      "unlock_lesson": "K4"
+    },
+    {
+      "id": "wk_sooda",
+      "word": "ソーダ",
+      "kanji": "",
+      "script": "katakana",
+      "romaji": "sooda",
+      "vi": "nước soda",
+      "emoji": "🥤",
+      "category": "do_an",
+      "needs_custom_art": false,
+      "accent": null,
+      "note_vi": null,
+      "tts_text": null,
+      "audio": {
+        "normal": "assets/audio/ja/words/wk_sooda.mp3",
+        "slow": "assets/audio/ja/words/wk_sooda_slow.mp3"
+      },
+      "kana_ids": [
+        "k_so",
+        "k_da"
+      ],
+      "unlock_lesson": "K13"
+    },
+    {
+      "id": "wk_keeki",
+      "word": "ケーキ",
+      "kanji": "",
+      "script": "katakana",
+      "romaji": "keeki",
+      "vi": "bánh kem",
+      "emoji": "🎂",
+      "category": "do_an",
+      "needs_custom_art": false,
+      "accent": null,
+      "note_vi": null,
+      "tts_text": null,
+      "audio": {
+        "normal": "assets/audio/ja/words/wk_keeki.mp3",
+        "slow": "assets/audio/ja/words/wk_keeki_slow.mp3"
+      },
+      "kana_ids": [
+        "k_ke",
+        "k_ki"
+      ],
+      "unlock_lesson": "K2"
+    },
+    {
+      "id": "wk_sukii",
+      "word": "スキー",
+      "kanji": "",
+      "script": "katakana",
+      "romaji": "sukii",
+      "vi": "trượt tuyết",
+      "emoji": "⛷️",
+      "category": "the_thao",
+      "needs_custom_art": false,
+      "accent": null,
+      "note_vi": null,
+      "tts_text": null,
+      "audio": {
+        "normal": "assets/audio/ja/words/wk_sukii.mp3",
+        "slow": "assets/audio/ja/words/wk_sukii_slow.mp3"
+      },
+      "kana_ids": [
+        "k_su",
+        "k_ki"
+      ],
+      "unlock_lesson": "K3"
+    },
+    {
+      "id": "wk_takushii",
+      "word": "タクシー",
+      "kanji": "",
+      "script": "katakana",
+      "romaji": "takushii",
+      "vi": "xe taxi",
+      "emoji": "🚕",
+      "category": "phuong_tien",
+      "needs_custom_art": false,
+      "accent": null,
+      "note_vi": null,
+      "tts_text": null,
+      "audio": {
+        "normal": "assets/audio/ja/words/wk_takushii.mp3",
+        "slow": "assets/audio/ja/words/wk_takushii_slow.mp3"
+      },
+      "kana_ids": [
+        "k_ta",
+        "k_ku",
+        "k_shi"
+      ],
+      "unlock_lesson": "K4"
+    },
+    {
+      "id": "wk_chizu",
+      "word": "チズ",
+      "kanji": "",
+      "script": "katakana",
+      "romaji": "chizu",
+      "vi": "bản đồ",
+      "emoji": "🗺️",
+      "category": "do_vat",
+      "needs_custom_art": false,
+      "accent": null,
+      "note_vi": null,
+      "tts_text": null,
+      "audio": {
+        "normal": "assets/audio/ja/words/wk_chizu.mp3",
+        "slow": "assets/audio/ja/words/wk_chizu_slow.mp3"
+      },
+      "kana_ids": [
+        "k_chi",
+        "k_zu"
+      ],
+      "unlock_lesson": "K12"
+    },
+    {
+      "id": "wk_tsurii",
+      "word": "ツリー",
+      "kanji": "",
+      "script": "katakana",
+      "romaji": "tsurii",
+      "vi": "cây thông",
+      "emoji": "🎄",
+      "category": "thien_nhien",
+      "needs_custom_art": false,
+      "accent": null,
+      "note_vi": null,
+      "tts_text": null,
+      "audio": {
+        "normal": "assets/audio/ja/words/wk_tsurii.mp3",
+        "slow": "assets/audio/ja/words/wk_tsurii_slow.mp3"
+      },
+      "kana_ids": [
+        "k_tsu",
+        "k_ri"
+      ],
+      "unlock_lesson": "K9"
+    },
+    {
+      "id": "wk_tesuto",
+      "word": "テスト",
+      "kanji": "",
+      "script": "katakana",
+      "romaji": "tesuto",
+      "vi": "bài kiểm tra",
+      "emoji": "📝",
+      "category": "truong_hoc",
+      "needs_custom_art": false,
+      "accent": null,
+      "note_vi": null,
+      "tts_text": null,
+      "audio": {
+        "normal": "assets/audio/ja/words/wk_tesuto.mp3",
+        "slow": "assets/audio/ja/words/wk_tesuto_slow.mp3"
+      },
+      "kana_ids": [
+        "k_te",
+        "k_su",
+        "k_to"
+      ],
+      "unlock_lesson": "K4"
+    },
+    {
+      "id": "wk_tomato",
+      "word": "トマト",
+      "kanji": "",
+      "script": "katakana",
+      "romaji": "tomato",
+      "vi": "cà chua",
+      "emoji": "🍅",
+      "category": "do_an",
+      "needs_custom_art": false,
+      "accent": null,
+      "note_vi": null,
+      "tts_text": null,
+      "audio": {
+        "normal": "assets/audio/ja/words/wk_tomato.mp3",
+        "slow": "assets/audio/ja/words/wk_tomato_slow.mp3"
+      },
+      "kana_ids": [
+        "k_to",
+        "k_ma",
+        "k_to"
+      ],
+      "unlock_lesson": "K7"
+    },
+    {
+      "id": "wk_tako",
+      "word": "タコ",
+      "kanji": "",
+      "script": "katakana",
+      "romaji": "tako",
+      "vi": "bạch tuộc",
+      "emoji": "🐙",
+      "category": "dong_vat",
+      "needs_custom_art": false,
+      "accent": null,
+      "note_vi": null,
+      "tts_text": null,
+      "audio": {
+        "normal": "assets/audio/ja/words/wk_tako.mp3",
+        "slow": "assets/audio/ja/words/wk_tako_slow.mp3"
+      },
+      "kana_ids": [
+        "k_ta",
+        "k_ko"
+      ],
+      "unlock_lesson": "K4"
+    },
+    {
+      "id": "wk_kooto",
+      "word": "コート",
+      "kanji": "",
+      "script": "katakana",
+      "romaji": "kooto",
+      "vi": "áo khoác",
+      "emoji": "🧥",
+      "category": "do_vat",
+      "needs_custom_art": false,
+      "accent": null,
+      "note_vi": null,
+      "tts_text": null,
+      "audio": {
+        "normal": "assets/audio/ja/words/wk_kooto.mp3",
+        "slow": "assets/audio/ja/words/wk_kooto_slow.mp3"
+      },
+      "kana_ids": [
+        "k_ko",
+        "k_to"
+      ],
+      "unlock_lesson": "K4"
+    },
+    {
+      "id": "wk_sutaa",
+      "word": "スター",
+      "kanji": "",
+      "script": "katakana",
+      "romaji": "sutaa",
+      "vi": "ngôi sao",
+      "emoji": "⭐",
+      "category": "thien_nhien",
+      "needs_custom_art": false,
+      "accent": null,
+      "note_vi": null,
+      "tts_text": null,
+      "audio": {
+        "normal": "assets/audio/ja/words/wk_sutaa.mp3",
+        "slow": "assets/audio/ja/words/wk_sutaa_slow.mp3"
+      },
+      "kana_ids": [
+        "k_su",
+        "k_ta"
+      ],
+      "unlock_lesson": "K4"
+    },
+    {
+      "id": "wk_naifu",
+      "word": "ナイフ",
+      "kanji": "",
+      "script": "katakana",
+      "romaji": "naifu",
+      "vi": "con dao ăn",
+      "emoji": "🔪",
+      "category": "do_vat",
+      "needs_custom_art": false,
+      "accent": null,
+      "note_vi": null,
+      "tts_text": null,
+      "audio": {
+        "normal": "assets/audio/ja/words/wk_naifu.mp3",
+        "slow": "assets/audio/ja/words/wk_naifu_slow.mp3"
+      },
+      "kana_ids": [
+        "k_na",
+        "k_i",
+        "k_fu"
+      ],
+      "unlock_lesson": "K6"
+    },
+    {
+      "id": "wk_nitto",
+      "word": "ニット",
+      "kanji": "",
+      "script": "katakana",
+      "romaji": "nitto",
+      "vi": "áo len dệt",
+      "emoji": "🧶",
+      "category": "do_vat",
+      "needs_custom_art": false,
+      "accent": null,
+      "note_vi": null,
+      "tts_text": null,
+      "audio": {
+        "normal": "assets/audio/ja/words/wk_nitto.mp3",
+        "slow": "assets/audio/ja/words/wk_nitto_slow.mp3"
+      },
+      "kana_ids": [
+        "k_ni",
+        "k_to"
+      ],
+      "unlock_lesson": "K5"
+    },
+    {
+      "id": "wk_nuudoru",
+      "word": "ヌードル",
+      "kanji": "",
+      "script": "katakana",
+      "romaji": "nuudoru",
+      "vi": "mì sợi",
+      "emoji": "🍜",
+      "category": "do_an",
+      "needs_custom_art": false,
+      "accent": null,
+      "note_vi": null,
+      "tts_text": null,
+      "audio": {
+        "normal": "assets/audio/ja/words/wk_nuudoru.mp3",
+        "slow": "assets/audio/ja/words/wk_nuudoru_slow.mp3"
+      },
+      "kana_ids": [
+        "k_nu",
+        "k_do",
+        "k_ru"
+      ],
+      "unlock_lesson": "K13"
+    },
+    {
+      "id": "wk_neko",
+      "word": "ネコ",
+      "kanji": "",
+      "script": "katakana",
+      "romaji": "neko",
+      "vi": "con mèo",
+      "emoji": "🐱",
+      "category": "dong_vat",
+      "needs_custom_art": false,
+      "accent": null,
+      "note_vi": null,
+      "tts_text": null,
+      "audio": {
+        "normal": "assets/audio/ja/words/wk_neko.mp3",
+        "slow": "assets/audio/ja/words/wk_neko_slow.mp3"
+      },
+      "kana_ids": [
+        "k_ne",
+        "k_ko"
+      ],
+      "unlock_lesson": "K5"
+    },
+    {
+      "id": "wk_nooto",
+      "word": "ノート",
+      "kanji": "",
+      "script": "katakana",
+      "romaji": "nooto",
+      "vi": "quyển vở",
+      "emoji": "📓",
+      "category": "truong_hoc",
+      "needs_custom_art": false,
+      "accent": null,
+      "note_vi": null,
+      "tts_text": null,
+      "audio": {
+        "normal": "assets/audio/ja/words/wk_nooto.mp3",
+        "slow": "assets/audio/ja/words/wk_nooto_slow.mp3"
+      },
+      "kana_ids": [
+        "k_no",
+        "k_to"
+      ],
+      "unlock_lesson": "K5"
+    },
+    {
+      "id": "wk_kanu",
+      "word": "カヌー",
+      "kanji": "",
+      "script": "katakana",
+      "romaji": "kanuu",
+      "vi": "xuồng ca-nô",
+      "emoji": "🛶",
+      "category": "phuong_tien",
+      "needs_custom_art": false,
+      "accent": null,
+      "note_vi": null,
+      "tts_text": null,
+      "audio": {
+        "normal": "assets/audio/ja/words/wk_kanuu.mp3",
+        "slow": "assets/audio/ja/words/wk_kanuu_slow.mp3"
+      },
+      "kana_ids": [
+        "k_ka",
+        "k_nu"
+      ],
+      "unlock_lesson": "K5"
+    },
+    {
+      "id": "wk_tenisu",
+      "word": "テニス",
+      "kanji": "",
+      "script": "katakana",
+      "romaji": "tenisu",
+      "vi": "quần vợt",
+      "emoji": "🎾",
+      "category": "the_thao",
+      "needs_custom_art": false,
+      "accent": null,
+      "note_vi": null,
+      "tts_text": null,
+      "audio": {
+        "normal": "assets/audio/ja/words/wk_tenisu.mp3",
+        "slow": "assets/audio/ja/words/wk_tenisu_slow.mp3"
+      },
+      "kana_ids": [
+        "k_te",
+        "k_ni",
+        "k_su"
+      ],
+      "unlock_lesson": "K5"
+    },
+    {
+      "id": "wk_hamu",
+      "word": "ハム",
+      "kanji": "",
+      "script": "katakana",
+      "romaji": "hamu",
+      "vi": "thịt nguội",
+      "emoji": "🍖",
+      "category": "do_an",
+      "needs_custom_art": false,
+      "accent": null,
+      "note_vi": null,
+      "tts_text": null,
+      "audio": {
+        "normal": "assets/audio/ja/words/wk_hamu.mp3",
+        "slow": "assets/audio/ja/words/wk_hamu_slow.mp3"
+      },
+      "kana_ids": [
+        "k_ha",
+        "k_mu"
+      ],
+      "unlock_lesson": "K7"
+    },
+    {
+      "id": "wk_hiitaa",
+      "word": "ヒーター",
+      "kanji": "",
+      "script": "katakana",
+      "romaji": "hiitaa",
+      "vi": "máy sưởi",
+      "emoji": "🔥",
+      "category": "do_vat",
+      "needs_custom_art": false,
+      "accent": null,
+      "note_vi": null,
+      "tts_text": null,
+      "audio": {
+        "normal": "assets/audio/ja/words/wk_hiitaa.mp3",
+        "slow": "assets/audio/ja/words/wk_hiitaa_slow.mp3"
+      },
+      "kana_ids": [
+        "k_hi",
+        "k_ta"
+      ],
+      "unlock_lesson": "K6"
+    },
+    {
+      "id": "wk_furuutsu",
+      "word": "フルーツ",
+      "kanji": "",
+      "script": "katakana",
+      "romaji": "furuutsu",
+      "vi": "trái cây",
+      "emoji": "🍓",
+      "category": "do_an",
+      "needs_custom_art": false,
+      "accent": null,
+      "note_vi": null,
+      "tts_text": null,
+      "audio": {
+        "normal": "assets/audio/ja/words/wk_furuutsu.mp3",
+        "slow": "assets/audio/ja/words/wk_furuutsu_slow.mp3"
+      },
+      "kana_ids": [
+        "k_fu",
+        "k_ru",
+        "k_tsu"
+      ],
+      "unlock_lesson": "K9"
+    },
+    {
+      "id": "wk_herikoputaa",
+      "word": "ヘリコプター",
+      "kanji": "",
+      "script": "katakana",
+      "romaji": "herikoputaa",
+      "vi": "trực thăng",
+      "emoji": "🚁",
+      "category": "phuong_tien",
+      "needs_custom_art": false,
+      "accent": null,
+      "note_vi": null,
+      "tts_text": null,
+      "audio": {
+        "normal": "assets/audio/ja/words/wk_herikoputaa.mp3",
+        "slow": "assets/audio/ja/words/wk_herikoputaa_slow.mp3"
+      },
+      "kana_ids": [
+        "k_he",
+        "k_ri",
+        "k_ko",
+        "k_pu",
+        "k_ta"
+      ],
+      "unlock_lesson": "K15"
+    },
+    {
+      "id": "wk_hoteru",
+      "word": "ホテル",
+      "kanji": "",
+      "script": "katakana",
+      "romaji": "hoteru",
+      "vi": "khách sạn",
+      "emoji": "🏨",
+      "category": "dia_diem",
+      "needs_custom_art": false,
+      "accent": null,
+      "note_vi": null,
+      "tts_text": null,
+      "audio": {
+        "normal": "assets/audio/ja/words/wk_hoteru.mp3",
+        "slow": "assets/audio/ja/words/wk_hoteru_slow.mp3"
+      },
+      "kana_ids": [
+        "k_ho",
+        "k_te",
+        "k_ru"
+      ],
+      "unlock_lesson": "K9"
+    },
+    {
+      "id": "wk_koohii",
+      "word": "コーヒー",
+      "kanji": "",
+      "script": "katakana",
+      "romaji": "koohii",
+      "vi": "cà phê",
+      "emoji": "☕",
+      "category": "do_an",
+      "needs_custom_art": false,
+      "accent": null,
+      "note_vi": null,
+      "tts_text": null,
+      "audio": {
+        "normal": "assets/audio/ja/words/wk_koohii.mp3",
+        "slow": "assets/audio/ja/words/wk_koohii_slow.mp3"
+      },
+      "kana_ids": [
+        "k_ko",
+        "k_hi"
+      ],
+      "unlock_lesson": "K6"
+    },
+    {
+      "id": "wk_masuku",
+      "word": "マスク",
+      "kanji": "",
+      "script": "katakana",
+      "romaji": "masuku",
+      "vi": "khẩu trang",
+      "emoji": "😷",
+      "category": "do_vat",
+      "needs_custom_art": false,
+      "accent": null,
+      "note_vi": null,
+      "tts_text": null,
+      "audio": {
+        "normal": "assets/audio/ja/words/wk_masuku.mp3",
+        "slow": "assets/audio/ja/words/wk_masuku_slow.mp3"
+      },
+      "kana_ids": [
+        "k_ma",
+        "k_su",
+        "k_ku"
+      ],
+      "unlock_lesson": "K7"
+    },
+    {
+      "id": "wk_miruku",
+      "word": "ミルク",
+      "kanji": "",
+      "script": "katakana",
+      "romaji": "miruku",
+      "vi": "sữa tươi",
+      "emoji": "🥛",
+      "category": "do_an",
+      "needs_custom_art": false,
+      "accent": null,
+      "note_vi": null,
+      "tts_text": null,
+      "audio": {
+        "normal": "assets/audio/ja/words/wk_miruku.mp3",
+        "slow": "assets/audio/ja/words/wk_miruku_slow.mp3"
+      },
+      "kana_ids": [
+        "k_mi",
+        "k_ru",
+        "k_ku"
+      ],
+      "unlock_lesson": "K9"
+    },
+    {
+      "id": "wk_mushi",
+      "word": "ムシ",
+      "kanji": "",
+      "script": "katakana",
+      "romaji": "mushi",
+      "vi": "con bọ",
+      "emoji": "🐛",
+      "category": "dong_vat",
+      "needs_custom_art": false,
+      "accent": null,
+      "note_vi": null,
+      "tts_text": null,
+      "audio": {
+        "normal": "assets/audio/ja/words/wk_mushi.mp3",
+        "slow": "assets/audio/ja/words/wk_mushi_slow.mp3"
+      },
+      "kana_ids": [
+        "k_mu",
+        "k_shi"
+      ],
+      "unlock_lesson": "K7"
+    },
+    {
+      "id": "wk_meron",
+      "word": "メロン",
+      "kanji": "",
+      "script": "katakana",
+      "romaji": "meron",
+      "vi": "dưa lưới",
+      "emoji": "🍈",
+      "category": "do_an",
+      "needs_custom_art": false,
+      "accent": null,
+      "note_vi": null,
+      "tts_text": null,
+      "audio": {
+        "normal": "assets/audio/ja/words/wk_meron.mp3",
+        "slow": "assets/audio/ja/words/wk_meron_slow.mp3"
+      },
+      "kana_ids": [
+        "k_me",
+        "k_ro",
+        "k_n"
+      ],
+      "unlock_lesson": "K10"
+    },
+    {
+      "id": "wk_monoreeru",
+      "word": "モノレール",
+      "kanji": "",
+      "script": "katakana",
+      "romaji": "monoreeru",
+      "vi": "tàu điện một ray",
+      "emoji": "🚝",
+      "category": "phuong_tien",
+      "needs_custom_art": false,
+      "accent": null,
+      "note_vi": null,
+      "tts_text": null,
+      "audio": {
+        "normal": "assets/audio/ja/words/wk_monoreeru.mp3",
+        "slow": "assets/audio/ja/words/wk_monoreeru_slow.mp3"
+      },
+      "kana_ids": [
+        "k_mo",
+        "k_no",
+        "k_re",
+        "k_ru"
+      ],
+      "unlock_lesson": "K9"
+    },
+    {
+      "id": "wk_kamera",
+      "word": "カメラ",
+      "kanji": "",
+      "script": "katakana",
+      "romaji": "kamera",
+      "vi": "máy ảnh",
+      "emoji": "📷",
+      "category": "do_vat",
+      "needs_custom_art": false,
+      "accent": null,
+      "note_vi": null,
+      "tts_text": null,
+      "audio": {
+        "normal": "assets/audio/ja/words/wk_kamera.mp3",
+        "slow": "assets/audio/ja/words/wk_kamera_slow.mp3"
+      },
+      "kana_ids": [
+        "k_ka",
+        "k_me",
+        "k_ra"
+      ],
+      "unlock_lesson": "K9"
+    },
+    {
+      "id": "wk_kuma",
+      "word": "クマ",
+      "kanji": "",
+      "script": "katakana",
+      "romaji": "kuma",
+      "vi": "con gấu",
+      "emoji": "🐻",
+      "category": "dong_vat",
+      "needs_custom_art": false,
+      "accent": null,
+      "note_vi": null,
+      "tts_text": null,
+      "audio": {
+        "normal": "assets/audio/ja/words/wk_kuma.mp3",
+        "slow": "assets/audio/ja/words/wk_kuma_slow.mp3"
+      },
+      "kana_ids": [
+        "k_ku",
+        "k_ma"
+      ],
+      "unlock_lesson": "K7"
+    },
+    {
+      "id": "wk_yashi",
+      "word": "ヤシ",
+      "kanji": "",
+      "script": "katakana",
+      "romaji": "yashi",
+      "vi": "cây dừa",
+      "emoji": "🌴",
+      "category": "thien_nhien",
+      "needs_custom_art": false,
+      "accent": null,
+      "note_vi": null,
+      "tts_text": null,
+      "audio": {
+        "normal": "assets/audio/ja/words/wk_yashi.mp3",
+        "slow": "assets/audio/ja/words/wk_yashi_slow.mp3"
+      },
+      "kana_ids": [
+        "k_ya",
+        "k_shi"
+      ],
+      "unlock_lesson": "K8"
+    },
+    {
+      "id": "wk_yunikoon",
+      "word": "ユニコーン",
+      "kanji": "",
+      "script": "katakana",
+      "romaji": "yunikoon",
+      "vi": "kỳ lân",
+      "emoji": "🦄",
+      "category": "dong_vat",
+      "needs_custom_art": false,
+      "accent": null,
+      "note_vi": null,
+      "tts_text": null,
+      "audio": {
+        "normal": "assets/audio/ja/words/wk_yunikoon.mp3",
+        "slow": "assets/audio/ja/words/wk_yunikoon_slow.mp3"
+      },
+      "kana_ids": [
+        "k_yu",
+        "k_ni",
+        "k_ko",
+        "k_n"
+      ],
+      "unlock_lesson": "K10"
+    },
+    {
+      "id": "wk_yotto",
+      "word": "ヨット",
+      "kanji": "",
+      "script": "katakana",
+      "romaji": "yotto",
+      "vi": "thuyền buồm",
+      "emoji": "⛵",
+      "category": "phuong_tien",
+      "needs_custom_art": false,
+      "accent": null,
+      "note_vi": null,
+      "tts_text": null,
+      "audio": {
+        "normal": "assets/audio/ja/words/wk_yotto.mp3",
+        "slow": "assets/audio/ja/words/wk_yotto_slow.mp3"
+      },
+      "kana_ids": [
+        "k_yo",
+        "k_to"
+      ],
+      "unlock_lesson": "K8"
+    },
+    {
+      "id": "wk_taiya",
+      "word": "タイヤ",
+      "kanji": "",
+      "script": "katakana",
+      "romaji": "taiya",
+      "vi": "lốp xe",
+      "emoji": "🛞",
+      "category": "do_vat",
+      "needs_custom_art": false,
+      "accent": null,
+      "note_vi": null,
+      "tts_text": null,
+      "audio": {
+        "normal": "assets/audio/ja/words/wk_taiya.mp3",
+        "slow": "assets/audio/ja/words/wk_taiya_slow.mp3"
+      },
+      "kana_ids": [
+        "k_ta",
+        "k_i",
+        "k_ya"
+      ],
+      "unlock_lesson": "K8"
+    },
+    {
+      "id": "wk_raion",
+      "word": "ライオン",
+      "kanji": "",
+      "script": "katakana",
+      "romaji": "raion",
+      "vi": "sư tử",
+      "emoji": "🦁",
+      "category": "dong_vat",
+      "needs_custom_art": false,
+      "accent": null,
+      "note_vi": null,
+      "tts_text": null,
+      "audio": {
+        "normal": "assets/audio/ja/words/wk_raion.mp3",
+        "slow": "assets/audio/ja/words/wk_raion_slow.mp3"
+      },
+      "kana_ids": [
+        "k_ra",
+        "k_i",
+        "k_o",
+        "k_n"
+      ],
+      "unlock_lesson": "K10"
+    },
+    {
+      "id": "wk_ringo",
+      "word": "リンゴ",
+      "kanji": "",
+      "script": "katakana",
+      "romaji": "ringo",
+      "vi": "quả táo",
+      "emoji": "🍎",
+      "category": "do_an",
+      "needs_custom_art": false,
+      "accent": null,
+      "note_vi": null,
+      "tts_text": null,
+      "audio": {
+        "normal": "assets/audio/ja/words/wk_ringo.mp3",
+        "slow": "assets/audio/ja/words/wk_ringo_slow.mp3"
+      },
+      "kana_ids": [
+        "k_ri",
+        "k_n",
+        "k_go"
+      ],
+      "unlock_lesson": "K11"
+    },
+    {
+      "id": "wk_ruuru",
+      "word": "ルール",
+      "kanji": "",
+      "script": "katakana",
+      "romaji": "ruuru",
+      "vi": "quy tắc",
+      "emoji": "📏",
+      "category": "truong_hoc",
+      "needs_custom_art": false,
+      "accent": null,
+      "note_vi": null,
+      "tts_text": null,
+      "audio": {
+        "normal": "assets/audio/ja/words/wk_ruuru.mp3",
+        "slow": "assets/audio/ja/words/wk_ruuru_slow.mp3"
+      },
+      "kana_ids": [
+        "k_ru",
+        "k_ru"
+      ],
+      "unlock_lesson": "K9"
+    },
+    {
+      "id": "wk_remon",
+      "word": "レモン",
+      "kanji": "",
+      "script": "katakana",
+      "romaji": "remon",
+      "vi": "quả chanh vàng",
+      "emoji": "🍋",
+      "category": "do_an",
+      "needs_custom_art": false,
+      "accent": null,
+      "note_vi": null,
+      "tts_text": null,
+      "audio": {
+        "normal": "assets/audio/ja/words/wk_remon.mp3",
+        "slow": "assets/audio/ja/words/wk_remon_slow.mp3"
+      },
+      "kana_ids": [
+        "k_re",
+        "k_mo",
+        "k_n"
+      ],
+      "unlock_lesson": "K10"
+    },
+    {
+      "id": "wk_robotto",
+      "word": "ロボット",
+      "kanji": "",
+      "script": "katakana",
+      "romaji": "robotto",
+      "vi": "người máy",
+      "emoji": "🤖",
+      "category": "do_vat",
+      "needs_custom_art": false,
+      "accent": null,
+      "note_vi": null,
+      "tts_text": null,
+      "audio": {
+        "normal": "assets/audio/ja/words/wk_robotto.mp3",
+        "slow": "assets/audio/ja/words/wk_robotto_slow.mp3"
+      },
+      "kana_ids": [
+        "k_ro",
+        "k_bo",
+        "k_to"
+      ],
+      "unlock_lesson": "K14"
+    },
+    {
+      "id": "wk_kirin",
+      "word": "キリン",
+      "kanji": "",
+      "script": "katakana",
+      "romaji": "kirin",
+      "vi": "hươu cao cổ",
+      "emoji": "🦒",
+      "category": "dong_vat",
+      "needs_custom_art": false,
+      "accent": null,
+      "note_vi": null,
+      "tts_text": null,
+      "audio": {
+        "normal": "assets/audio/ja/words/wk_kirin.mp3",
+        "slow": "assets/audio/ja/words/wk_kirin_slow.mp3"
+      },
+      "kana_ids": [
+        "k_ki",
+        "k_ri",
+        "k_n"
+      ],
+      "unlock_lesson": "K10"
+    },
+    {
+      "id": "wk_koara",
+      "word": "コアラ",
+      "kanji": "",
+      "script": "katakana",
+      "romaji": "koara",
+      "vi": "gấu túi koala",
+      "emoji": "🐨",
+      "category": "dong_vat",
+      "needs_custom_art": false,
+      "accent": null,
+      "note_vi": null,
+      "tts_text": null,
+      "audio": {
+        "normal": "assets/audio/ja/words/wk_koara.mp3",
+        "slow": "assets/audio/ja/words/wk_koara_slow.mp3"
+      },
+      "kana_ids": [
+        "k_ko",
+        "k_a",
+        "k_ra"
+      ],
+      "unlock_lesson": "K9"
+    },
+    {
+      "id": "wk_sarada",
+      "word": "サラダ",
+      "kanji": "",
+      "script": "katakana",
+      "romaji": "sarada",
+      "vi": "món salad",
+      "emoji": "🥗",
+      "category": "do_an",
+      "needs_custom_art": false,
+      "accent": null,
+      "note_vi": null,
+      "tts_text": null,
+      "audio": {
+        "normal": "assets/audio/ja/words/wk_sarada.mp3",
+        "slow": "assets/audio/ja/words/wk_sarada_slow.mp3"
+      },
+      "kana_ids": [
+        "k_sa",
+        "k_ra",
+        "k_da"
+      ],
+      "unlock_lesson": "K13"
+    },
+    {
+      "id": "wk_shimauma",
+      "word": "シマウマ",
+      "kanji": "",
+      "script": "katakana",
+      "romaji": "shimauma",
+      "vi": "ngựa vằn",
+      "emoji": "🦓",
+      "category": "dong_vat",
+      "needs_custom_art": false,
+      "accent": null,
+      "note_vi": null,
+      "tts_text": null,
+      "audio": {
+        "normal": "assets/audio/ja/words/wk_shimauma.mp3",
+        "slow": "assets/audio/ja/words/wk_shimauma_slow.mp3"
+      },
+      "kana_ids": [
+        "k_shi",
+        "k_ma",
+        "k_u",
+        "k_ma"
+      ],
+      "unlock_lesson": "K7"
+    },
+    {
+      "id": "wk_himawari",
+      "word": "ヒマワリ",
+      "kanji": "",
+      "script": "katakana",
+      "romaji": "himawari",
+      "vi": "hoa hướng dương",
+      "emoji": "🌻",
+      "category": "thien_nhien",
+      "needs_custom_art": false,
+      "accent": null,
+      "note_vi": null,
+      "tts_text": null,
+      "audio": {
+        "normal": "assets/audio/ja/words/wk_himawari.mp3",
+        "slow": "assets/audio/ja/words/wk_himawari_slow.mp3"
+      },
+      "kana_ids": [
+        "k_hi",
+        "k_ma",
+        "k_wa",
+        "k_ri"
+      ],
+      "unlock_lesson": "K10"
+    },
+    {
+      "id": "wk_wani",
+      "word": "ワニ",
+      "kanji": "",
+      "script": "katakana",
+      "romaji": "wani",
+      "vi": "cá sấu",
+      "emoji": "🐊",
+      "category": "dong_vat",
+      "needs_custom_art": false,
+      "accent": null,
+      "note_vi": null,
+      "tts_text": null,
+      "audio": {
+        "normal": "assets/audio/ja/words/wk_wani.mp3",
+        "slow": "assets/audio/ja/words/wk_wani_slow.mp3"
+      },
+      "kana_ids": [
+        "k_wa",
+        "k_ni"
+      ],
+      "unlock_lesson": "K10"
+    },
+    {
+      "id": "wk_mikan",
+      "word": "ミカン",
+      "kanji": "",
+      "script": "katakana",
+      "romaji": "mikan",
+      "vi": "quả quýt",
+      "emoji": "🍊",
+      "category": "do_an",
+      "needs_custom_art": false,
+      "accent": null,
+      "note_vi": null,
+      "tts_text": null,
+      "audio": {
+        "normal": "assets/audio/ja/words/wk_mikan.mp3",
+        "slow": "assets/audio/ja/words/wk_mikan_slow.mp3"
+      },
+      "kana_ids": [
+        "k_mi",
+        "k_ka",
+        "k_n"
+      ],
+      "unlock_lesson": "K10"
+    },
+    {
+      "id": "wk_orenji",
+      "word": "オレンジ",
+      "kanji": "",
+      "script": "katakana",
+      "romaji": "orenji",
+      "vi": "quả cam",
+      "emoji": "🍊",
+      "category": "do_an",
+      "needs_custom_art": false,
+      "accent": null,
+      "note_vi": null,
+      "tts_text": null,
+      "audio": {
+        "normal": "assets/audio/ja/words/wk_orenji.mp3",
+        "slow": "assets/audio/ja/words/wk_orenji_slow.mp3"
+      },
+      "kana_ids": [
+        "k_o",
+        "k_re",
+        "k_n",
+        "k_ji"
+      ],
+      "unlock_lesson": "K12"
+    },
+    {
+      "id": "wk_epuron",
+      "word": "エプロン",
+      "kanji": "",
+      "script": "katakana",
+      "romaji": "epuron",
+      "vi": "tạp dề",
+      "emoji": "🧑‍🍳",
+      "category": "do_vat",
+      "needs_custom_art": false,
+      "accent": null,
+      "note_vi": null,
+      "tts_text": null,
+      "audio": {
+        "normal": "assets/audio/ja/words/wk_epuron.mp3",
+        "slow": "assets/audio/ja/words/wk_epuron_slow.mp3"
+      },
+      "kana_ids": [
+        "k_e",
+        "k_pu",
+        "k_ro",
+        "k_n"
+      ],
+      "unlock_lesson": "K15"
+    },
+    {
+      "id": "wk_garasu",
+      "word": "ガラス",
+      "kanji": "",
+      "script": "katakana",
+      "romaji": "garasu",
+      "vi": "thủy tinh / kính",
+      "emoji": "🪟",
+      "category": "do_vat",
+      "needs_custom_art": false,
+      "accent": null,
+      "note_vi": null,
+      "tts_text": null,
+      "audio": {
+        "normal": "assets/audio/ja/words/wk_garasu.mp3",
+        "slow": "assets/audio/ja/words/wk_garasu_slow.mp3"
+      },
+      "kana_ids": [
+        "k_ga",
+        "k_ra",
+        "k_su"
+      ],
+      "unlock_lesson": "K11"
+    },
+    {
+      "id": "wk_gitaa",
+      "word": "ギター",
+      "kanji": "",
+      "script": "katakana",
+      "romaji": "gitaa",
+      "vi": "đàn ghi-ta",
+      "emoji": "🎸",
+      "category": "am_nhac",
+      "needs_custom_art": false,
+      "accent": null,
+      "note_vi": null,
+      "tts_text": null,
+      "audio": {
+        "normal": "assets/audio/ja/words/wk_gitaa.mp3",
+        "slow": "assets/audio/ja/words/wk_gitaa_slow.mp3"
+      },
+      "kana_ids": [
+        "k_gi",
+        "k_ta"
+      ],
+      "unlock_lesson": "K11"
+    },
+    {
+      "id": "wk_gumi",
+      "word": "グミ",
+      "kanji": "",
+      "script": "katakana",
+      "romaji": "gumi",
+      "vi": "kẹo dẻo",
+      "emoji": "🍬",
+      "category": "do_an",
+      "needs_custom_art": false,
+      "accent": null,
+      "note_vi": null,
+      "tts_text": null,
+      "audio": {
+        "normal": "assets/audio/ja/words/wk_gumi.mp3",
+        "slow": "assets/audio/ja/words/wk_gumi_slow.mp3"
+      },
+      "kana_ids": [
+        "k_gu",
+        "k_mi"
+      ],
+      "unlock_lesson": "K11"
+    },
+    {
+      "id": "wk_geemu",
+      "word": "ゲーム",
+      "kanji": "",
+      "script": "katakana",
+      "romaji": "geemu",
+      "vi": "trò chơi điện tử",
+      "emoji": "🎮",
+      "category": "do_vat",
+      "needs_custom_art": false,
+      "accent": null,
+      "note_vi": null,
+      "tts_text": null,
+      "audio": {
+        "normal": "assets/audio/ja/words/wk_geemu.mp3",
+        "slow": "assets/audio/ja/words/wk_geemu_slow.mp3"
+      },
+      "kana_ids": [
+        "k_ge",
+        "k_mu"
+      ],
+      "unlock_lesson": "K11"
+    },
+    {
+      "id": "wk_gorira",
+      "word": "ゴリラ",
+      "kanji": "",
+      "script": "katakana",
+      "romaji": "gorira",
+      "vi": "khỉ đột",
+      "emoji": "🦍",
+      "category": "dong_vat",
+      "needs_custom_art": false,
+      "accent": null,
+      "note_vi": null,
+      "tts_text": null,
+      "audio": {
+        "normal": "assets/audio/ja/words/wk_gorira.mp3",
+        "slow": "assets/audio/ja/words/wk_gorira_slow.mp3"
+      },
+      "kana_ids": [
+        "k_go",
+        "k_ri",
+        "k_ra"
+      ],
+      "unlock_lesson": "K11"
+    },
+    {
+      "id": "wk_usagi",
+      "word": "ウサギ",
+      "kanji": "",
+      "script": "katakana",
+      "romaji": "usagi",
+      "vi": "con thỏ",
+      "emoji": "🐰",
+      "category": "dong_vat",
+      "needs_custom_art": false,
+      "accent": null,
+      "note_vi": null,
+      "tts_text": null,
+      "audio": {
+        "normal": "assets/audio/ja/words/wk_usagi.mp3",
+        "slow": "assets/audio/ja/words/wk_usagi_slow.mp3"
+      },
+      "kana_ids": [
+        "k_u",
+        "k_sa",
+        "k_gi"
+      ],
+      "unlock_lesson": "K11"
+    },
+    {
+      "id": "wk_yagi",
+      "word": "ヤギ",
+      "kanji": "",
+      "script": "katakana",
+      "romaji": "yagi",
+      "vi": "con dê",
+      "emoji": "🐐",
+      "category": "dong_vat",
+      "needs_custom_art": false,
+      "accent": null,
+      "note_vi": null,
+      "tts_text": null,
+      "audio": {
+        "normal": "assets/audio/ja/words/wk_yagi.mp3",
+        "slow": "assets/audio/ja/words/wk_yagi_slow.mp3"
+      },
+      "kana_ids": [
+        "k_ya",
+        "k_gi"
+      ],
+      "unlock_lesson": "K11"
+    },
+    {
+      "id": "wk_zarigani",
+      "word": "ザリガニ",
+      "kanji": "",
+      "script": "katakana",
+      "romaji": "zarigani",
+      "vi": "tôm hùm đất",
+      "emoji": "🦞",
+      "category": "dong_vat",
+      "needs_custom_art": false,
+      "accent": null,
+      "note_vi": null,
+      "tts_text": null,
+      "audio": {
+        "normal": "assets/audio/ja/words/wk_zarigani.mp3",
+        "slow": "assets/audio/ja/words/wk_zarigani_slow.mp3"
+      },
+      "kana_ids": [
+        "k_za",
+        "k_ri",
+        "k_ga",
+        "k_ni"
+      ],
+      "unlock_lesson": "K12"
+    },
+    {
+      "id": "wk_jiinzu",
+      "word": "ジーンズ",
+      "kanji": "",
+      "script": "katakana",
+      "romaji": "jiinzu",
+      "vi": "quần bò (jeans)",
+      "emoji": "👖",
+      "category": "do_vat",
+      "needs_custom_art": false,
+      "accent": null,
+      "note_vi": null,
+      "tts_text": null,
+      "audio": {
+        "normal": "assets/audio/ja/words/wk_jiinzu.mp3",
+        "slow": "assets/audio/ja/words/wk_jiinzu_slow.mp3"
+      },
+      "kana_ids": [
+        "k_ji",
+        "k_n",
+        "k_zu"
+      ],
+      "unlock_lesson": "K12"
+    },
+    {
+      "id": "wk_zubon",
+      "word": "ズボン",
+      "kanji": "",
+      "script": "katakana",
+      "romaji": "zubon",
+      "vi": "quần dài",
+      "emoji": "👖",
+      "category": "do_vat",
+      "needs_custom_art": false,
+      "accent": null,
+      "note_vi": null,
+      "tts_text": null,
+      "audio": {
+        "normal": "assets/audio/ja/words/wk_zubon.mp3",
+        "slow": "assets/audio/ja/words/wk_zubon_slow.mp3"
+      },
+      "kana_ids": [
+        "k_zu",
+        "k_bo",
+        "k_n"
+      ],
+      "unlock_lesson": "K14"
+    },
+    {
+      "id": "wk_zerii",
+      "word": "ゼリー",
+      "kanji": "",
+      "script": "katakana",
+      "romaji": "zerii",
+      "vi": "thạch rau câu",
+      "emoji": "🍮",
+      "category": "do_an",
+      "needs_custom_art": false,
+      "accent": null,
+      "note_vi": null,
+      "tts_text": null,
+      "audio": {
+        "normal": "assets/audio/ja/words/wk_zerii.mp3",
+        "slow": "assets/audio/ja/words/wk_zerii_slow.mp3"
+      },
+      "kana_ids": [
+        "k_ze",
+        "k_ri"
+      ],
+      "unlock_lesson": "K12"
+    },
+    {
+      "id": "wk_zou",
+      "word": "ゾウ",
+      "kanji": "",
+      "script": "katakana",
+      "romaji": "zou",
+      "vi": "con voi",
+      "emoji": "🐘",
+      "category": "dong_vat",
+      "needs_custom_art": false,
+      "accent": null,
+      "note_vi": null,
+      "tts_text": null,
+      "audio": {
+        "normal": "assets/audio/ja/words/wk_zou.mp3",
+        "slow": "assets/audio/ja/words/wk_zou_slow.mp3"
+      },
+      "kana_ids": [
+        "k_zo",
+        "k_u"
+      ],
+      "unlock_lesson": "K12"
+    },
+    {
+      "id": "wk_chiizu",
+      "word": "チーズ",
+      "kanji": "",
+      "script": "katakana",
+      "romaji": "chiizu",
+      "vi": "phô mai",
+      "emoji": "🧀",
+      "category": "do_an",
+      "needs_custom_art": false,
+      "accent": null,
+      "note_vi": null,
+      "tts_text": null,
+      "audio": {
+        "normal": "assets/audio/ja/words/wk_chiizu.mp3",
+        "slow": "assets/audio/ja/words/wk_chiizu_slow.mp3"
+      },
+      "kana_ids": [
+        "k_chi",
+        "k_zu"
+      ],
+      "unlock_lesson": "K12"
+    },
+    {
+      "id": "wk_dansu",
+      "word": "ダンス",
+      "kanji": "",
+      "script": "katakana",
+      "romaji": "dansu",
+      "vi": "nhảy múa",
+      "emoji": "💃",
+      "category": "hanh_dong",
+      "needs_custom_art": false,
+      "accent": null,
+      "note_vi": null,
+      "tts_text": null,
+      "audio": {
+        "normal": "assets/audio/ja/words/wk_dansu.mp3",
+        "slow": "assets/audio/ja/words/wk_dansu_slow.mp3"
+      },
+      "kana_ids": [
+        "k_da",
+        "k_n",
+        "k_su"
+      ],
+      "unlock_lesson": "K13"
+    },
+    {
+      "id": "wk_chijimi",
+      "word": "チヂミ",
+      "kanji": "",
+      "script": "katakana",
+      "romaji": "chijimi",
+      "vi": "bánh xèo",
+      "emoji": "🥞",
+      "category": "do_an",
+      "needs_custom_art": false,
+      "accent": null,
+      "note_vi": null,
+      "tts_text": null,
+      "audio": {
+        "normal": "assets/audio/ja/words/wk_chijimi.mp3",
+        "slow": "assets/audio/ja/words/wk_chijimi_slow.mp3"
+      },
+      "kana_ids": [
+        "k_chi",
+        "k_di",
+        "k_mi"
+      ],
+      "unlock_lesson": "K13"
+    },
+    {
+      "id": "wk_mikazuki",
+      "word": "ミカヅキ",
+      "kanji": "",
+      "script": "katakana",
+      "romaji": "mikazuki",
+      "vi": "trăng lưỡi liềm",
+      "emoji": "🌙",
+      "category": "thien_nhien",
+      "needs_custom_art": false,
+      "accent": null,
+      "note_vi": null,
+      "tts_text": null,
+      "audio": {
+        "normal": "assets/audio/ja/words/wk_mikazuki.mp3",
+        "slow": "assets/audio/ja/words/wk_mikazuki_slow.mp3"
+      },
+      "kana_ids": [
+        "k_mi",
+        "k_ka",
+        "k_du",
+        "k_ki"
+      ],
+      "unlock_lesson": "K13"
+    },
+    {
+      "id": "wk_dezaato",
+      "word": "デザート",
+      "kanji": "",
+      "script": "katakana",
+      "romaji": "dezaato",
+      "vi": "món tráng miệng",
+      "emoji": "🍰",
+      "category": "do_an",
+      "needs_custom_art": false,
+      "accent": null,
+      "note_vi": null,
+      "tts_text": null,
+      "audio": {
+        "normal": "assets/audio/ja/words/wk_dezaato.mp3",
+        "slow": "assets/audio/ja/words/wk_dezaato_slow.mp3"
+      },
+      "kana_ids": [
+        "k_de",
+        "k_za",
+        "k_to"
+      ],
+      "unlock_lesson": "K13"
+    },
+    {
+      "id": "wk_doa",
+      "word": "ドア",
+      "kanji": "",
+      "script": "katakana",
+      "romaji": "doa",
+      "vi": "cánh cửa",
+      "emoji": "🚪",
+      "category": "do_vat",
+      "needs_custom_art": false,
+      "accent": null,
+      "note_vi": null,
+      "tts_text": null,
+      "audio": {
+        "normal": "assets/audio/ja/words/wk_doa.mp3",
+        "slow": "assets/audio/ja/words/wk_doa_slow.mp3"
+      },
+      "kana_ids": [
+        "k_do",
+        "k_a"
+      ],
+      "unlock_lesson": "K13"
+    },
+    {
+      "id": "wk_doramu",
+      "word": "ドラム",
+      "kanji": "",
+      "script": "katakana",
+      "romaji": "doramu",
+      "vi": "cái trống",
+      "emoji": "🥁",
+      "category": "am_nhac",
+      "needs_custom_art": false,
+      "accent": null,
+      "note_vi": null,
+      "tts_text": null,
+      "audio": {
+        "normal": "assets/audio/ja/words/wk_doramu.mp3",
+        "slow": "assets/audio/ja/words/wk_doramu_slow.mp3"
+      },
+      "kana_ids": [
+        "k_do",
+        "k_ra",
+        "k_mu"
+      ],
+      "unlock_lesson": "K13"
+    },
+    {
+      "id": "wk_banana",
+      "word": "バナナ",
+      "kanji": "",
+      "script": "katakana",
+      "romaji": "banana",
+      "vi": "quả chuối",
+      "emoji": "🍌",
+      "category": "do_an",
+      "needs_custom_art": false,
+      "accent": null,
+      "note_vi": null,
+      "tts_text": null,
+      "audio": {
+        "normal": "assets/audio/ja/words/wk_banana.mp3",
+        "slow": "assets/audio/ja/words/wk_banana_slow.mp3"
+      },
+      "kana_ids": [
+        "k_ba",
+        "k_na",
+        "k_na"
+      ],
+      "unlock_lesson": "K14"
+    },
+    {
+      "id": "wk_biichi",
+      "word": "ビーチ",
+      "kanji": "",
+      "script": "katakana",
+      "romaji": "biichi",
+      "vi": "bãi biển",
+      "emoji": "🏖️",
+      "category": "dia_diem",
+      "needs_custom_art": false,
+      "accent": null,
+      "note_vi": null,
+      "tts_text": null,
+      "audio": {
+        "normal": "assets/audio/ja/words/wk_biichi.mp3",
+        "slow": "assets/audio/ja/words/wk_biichi_slow.mp3"
+      },
+      "kana_ids": [
+        "k_bi",
+        "k_chi"
+      ],
+      "unlock_lesson": "K14"
+    },
+    {
+      "id": "wk_budou",
+      "word": "ブドウ",
+      "kanji": "",
+      "script": "katakana",
+      "romaji": "budou",
+      "vi": "quả nho",
+      "emoji": "🍇",
+      "category": "do_an",
+      "needs_custom_art": false,
+      "accent": null,
+      "note_vi": null,
+      "tts_text": null,
+      "audio": {
+        "normal": "assets/audio/ja/words/wk_budou.mp3",
+        "slow": "assets/audio/ja/words/wk_budou_slow.mp3"
+      },
+      "kana_ids": [
+        "k_bu",
+        "k_do",
+        "k_u"
+      ],
+      "unlock_lesson": "K14"
+    },
+    {
+      "id": "wk_beddo",
+      "word": "ベッド",
+      "kanji": "",
+      "script": "katakana",
+      "romaji": "beddo",
+      "vi": "cái giường",
+      "emoji": "🛏️",
+      "category": "do_vat",
+      "needs_custom_art": false,
+      "accent": null,
+      "note_vi": null,
+      "tts_text": null,
+      "audio": {
+        "normal": "assets/audio/ja/words/wk_beddo.mp3",
+        "slow": "assets/audio/ja/words/wk_beddo_slow.mp3"
+      },
+      "kana_ids": [
+        "k_be",
+        "k_do"
+      ],
+      "unlock_lesson": "K14"
+    },
+    {
+      "id": "wk_booru",
+      "word": "ボール",
+      "kanji": "",
+      "script": "katakana",
+      "romaji": "booru",
+      "vi": "quả bóng",
+      "emoji": "⚽",
+      "category": "the_thao",
+      "needs_custom_art": false,
+      "accent": null,
+      "note_vi": null,
+      "tts_text": null,
+      "audio": {
+        "normal": "assets/audio/ja/words/wk_booru.mp3",
+        "slow": "assets/audio/ja/words/wk_booru_slow.mp3"
+      },
+      "kana_ids": [
+        "k_bo",
+        "k_ru"
+      ],
+      "unlock_lesson": "K14"
+    },
+    {
+      "id": "wk_basu",
+      "word": "バス",
+      "kanji": "",
+      "script": "katakana",
+      "romaji": "basu",
+      "vi": "xe buýt",
+      "emoji": "🚌",
+      "category": "phuong_tien",
+      "needs_custom_art": false,
+      "accent": null,
+      "note_vi": null,
+      "tts_text": null,
+      "audio": {
+        "normal": "assets/audio/ja/words/wk_basu.mp3",
+        "slow": "assets/audio/ja/words/wk_basu_slow.mp3"
+      },
+      "kana_ids": [
+        "k_ba",
+        "k_su"
+      ],
+      "unlock_lesson": "K14"
+    },
+    {
+      "id": "wk_rubii",
+      "word": "ルビー",
+      "kanji": "",
+      "script": "katakana",
+      "romaji": "rubii",
+      "vi": "đá hồng ngọc",
+      "emoji": "💎",
+      "category": "do_vat",
+      "needs_custom_art": false,
+      "accent": null,
+      "note_vi": null,
+      "tts_text": null,
+      "audio": {
+        "normal": "assets/audio/ja/words/wk_rubii.mp3",
+        "slow": "assets/audio/ja/words/wk_rubii_slow.mp3"
+      },
+      "kana_ids": [
+        "k_ru",
+        "k_bi"
+      ],
+      "unlock_lesson": "K14"
+    },
+    {
+      "id": "wk_panda",
+      "word": "パンダ",
+      "kanji": "",
+      "script": "katakana",
+      "romaji": "panda",
+      "vi": "gấu trúc",
+      "emoji": "🐼",
+      "category": "dong_vat",
+      "needs_custom_art": false,
+      "accent": null,
+      "note_vi": null,
+      "tts_text": null,
+      "audio": {
+        "normal": "assets/audio/ja/words/wk_panda.mp3",
+        "slow": "assets/audio/ja/words/wk_panda_slow.mp3"
+      },
+      "kana_ids": [
+        "k_pa",
+        "k_n",
+        "k_da"
+      ],
+      "unlock_lesson": "K15"
+    },
+    {
+      "id": "wk_piano",
+      "word": "ピアノ",
+      "kanji": "",
+      "script": "katakana",
+      "romaji": "piano",
+      "vi": "đàn piano",
+      "emoji": "🎹",
+      "category": "am_nhac",
+      "needs_custom_art": false,
+      "accent": null,
+      "note_vi": null,
+      "tts_text": null,
+      "audio": {
+        "normal": "assets/audio/ja/words/wk_piano.mp3",
+        "slow": "assets/audio/ja/words/wk_piano_slow.mp3"
+      },
+      "kana_ids": [
+        "k_pi",
+        "k_a",
+        "k_no"
+      ],
+      "unlock_lesson": "K15"
+    },
+    {
+      "id": "wk_puuru",
+      "word": "プール",
+      "kanji": "",
+      "script": "katakana",
+      "romaji": "puuru",
+      "vi": "hồ bơi",
+      "emoji": "🏊",
+      "category": "dia_diem",
+      "needs_custom_art": false,
+      "accent": null,
+      "note_vi": null,
+      "tts_text": null,
+      "audio": {
+        "normal": "assets/audio/ja/words/wk_puuru.mp3",
+        "slow": "assets/audio/ja/words/wk_puuru_slow.mp3"
+      },
+      "kana_ids": [
+        "k_pu",
+        "k_ru"
+      ],
+      "unlock_lesson": "K15"
+    },
+    {
+      "id": "wk_pen",
+      "word": "ペン",
+      "kanji": "",
+      "script": "katakana",
+      "romaji": "pen",
+      "vi": "cây bút",
+      "emoji": "🖊️",
+      "category": "truong_hoc",
+      "needs_custom_art": false,
+      "accent": null,
+      "note_vi": null,
+      "tts_text": null,
+      "audio": {
+        "normal": "assets/audio/ja/words/wk_pen.mp3",
+        "slow": "assets/audio/ja/words/wk_pen_slow.mp3"
+      },
+      "kana_ids": [
+        "k_pe",
+        "k_n"
+      ],
+      "unlock_lesson": "K15"
+    },
+    {
+      "id": "wk_posuto",
+      "word": "ポスト",
+      "kanji": "",
+      "script": "katakana",
+      "romaji": "posuto",
+      "vi": "hòm thư",
+      "emoji": "📮",
+      "category": "do_vat",
+      "needs_custom_art": false,
+      "accent": null,
+      "note_vi": null,
+      "tts_text": null,
+      "audio": {
+        "normal": "assets/audio/ja/words/wk_posuto.mp3",
+        "slow": "assets/audio/ja/words/wk_posuto_slow.mp3"
+      },
+      "kana_ids": [
+        "k_po",
+        "k_su",
+        "k_to"
+      ],
+      "unlock_lesson": "K15"
+    },
+    {
+      "id": "wk_pan",
+      "word": "パン",
+      "kanji": "",
+      "script": "katakana",
+      "romaji": "pan",
+      "vi": "bánh mì",
+      "emoji": "🍞",
+      "category": "do_an",
+      "needs_custom_art": false,
+      "accent": null,
+      "note_vi": null,
+      "tts_text": null,
+      "audio": {
+        "normal": "assets/audio/ja/words/wk_pan.mp3",
+        "slow": "assets/audio/ja/words/wk_pan_slow.mp3"
+      },
+      "kana_ids": [
+        "k_pa",
+        "k_n"
+      ],
+      "unlock_lesson": "K15"
     }
   ]
 }

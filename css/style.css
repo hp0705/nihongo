@@ -6,6 +6,7 @@
 
 :root {
   --font-kana: 'Zen Maru Gothic', 'M PLUS Rounded 1c', 'Hiragino Maru Gothic ProN', 'Yu Gothic', sans-serif;
+  --font-write: 'Klee One', 'Zen Maru Gothic', 'Hiragino Kaku Gothic ProN', sans-serif;
   --font-system: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
 
   /* Bảng màu rực rỡ, tích cực */
@@ -52,7 +53,7 @@ body {
 
 #app {
   width: 100%;
-  max-width: 900px;
+  max-width: 980px;
   margin: 0 auto;
   min-height: 100vh;
   position: relative;
@@ -1900,4 +1901,1163 @@ input:checked + .toggle-slider:before {
     transition-duration: 0s !important;
     transition-delay: 0s !important;
   }
+}
+
+
+/* ========================================================
+   NÂNG CẤP BỐ CỤC 3 TUYẾN SHINKANSEN & HÀNH TRANG MỚI
+   ======================================================== */
+
+.screen-home[data-track="katakana"] {
+  --track-accent: #ea580c;
+  --track-soft: #fff7ed;
+  --track-border: #fdba74;
+}
+
+.screen-home[data-track="kanji"] {
+  --track-accent: #059669;
+  --track-soft: #ecfdf5;
+  --track-border: #6ee7b7;
+}
+
+.screen-home[data-track="hiragana"] {
+  --track-accent: #0284c7;
+  --track-soft: #f0f9ff;
+  --track-border: #7dd3fc;
+}
+
+.track-switcher {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+@media (max-width: 640px) {
+  .track-switcher {
+    grid-template-columns: 1fr;
+  }
+}
+
+.track-card {
+  background: #ffffff;
+  border: 2px solid #e2e8f0;
+  border-radius: 18px;
+  padding: 12px 14px;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  box-shadow: var(--shadow-card);
+  transition: transform 0.15s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.track-card:hover {
+  transform: translateY(-2px);
+}
+
+.track-card[data-track-id="hiragana"].active {
+  border-color: #0284c7;
+  background: linear-gradient(135deg, #ffffff 0%, #e0f2fe 100%);
+  box-shadow: 0 8px 20px rgba(2, 132, 199, 0.18);
+}
+
+.track-card[data-track-id="katakana"].active {
+  border-color: #ea580c;
+  background: linear-gradient(135deg, #ffffff 0%, #ffedd5 100%);
+  box-shadow: 0 8px 20px rgba(234, 88, 12, 0.18);
+}
+
+.track-card[data-track-id="kanji"].active {
+  border-color: #059669;
+  background: linear-gradient(135deg, #ffffff 0%, #d1fae5 100%);
+  box-shadow: 0 8px 20px rgba(5, 150, 105, 0.18);
+}
+
+.track-card-top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.track-emoji {
+  font-size: 1.85rem;
+  line-height: 1;
+}
+
+.track-titles {
+  display: flex;
+  flex-direction: column;
+}
+
+.track-name-vi {
+  font-weight: 800;
+  font-size: 1.05rem;
+  color: var(--color-text-main);
+}
+
+.track-name-ja {
+  font-family: var(--font-kana);
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--color-text-muted);
+}
+
+.track-subtitle {
+  font-size: 0.82rem;
+  color: var(--color-text-muted);
+  font-weight: 600;
+}
+
+.track-progress-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.track-progress-bar {
+  flex: 1;
+  height: 7px;
+  background: #e2e8f0;
+  border-radius: 99px;
+  overflow: hidden;
+}
+
+.track-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #38bdf8, #0284c7);
+  border-radius: 99px;
+}
+
+.track-card[data-track-id="katakana"] .track-progress-fill {
+  background: linear-gradient(90deg, #fb923c, #ea580c);
+}
+
+.track-card[data-track-id="kanji"] .track-progress-fill {
+  background: linear-gradient(90deg, #34d399, #059669);
+}
+
+.track-progress-text {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--color-text-muted);
+}
+
+/* Railway Map Toolbar & Enhanced Nodes */
+.railway-map-section {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
+  padding: 16px;
+}
+
+.railway-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.chapter-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.chapter-pill {
+  background: #f1f5f9;
+  color: #475569;
+  font-size: 0.85rem;
+  font-weight: 700;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid #e2e8f0;
+}
+
+.chapter-pill.active {
+  background: var(--track-accent, var(--color-primary));
+  color: #ffffff;
+  border-color: transparent;
+}
+
+.railway-scroll-arrows {
+  display: flex;
+  gap: 6px;
+}
+
+.btn-scroll-arrow {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #f1f5f9;
+  color: #334155;
+  font-size: 0.9rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #cbd5e1;
+}
+
+.station-code-tag {
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: #ffffff;
+  background: var(--track-accent, var(--color-primary));
+  padding: 2px 8px;
+  border-radius: 999px;
+  margin-bottom: 6px;
+}
+
+.station-node.locked .station-code-tag {
+  background: #94a3b8;
+}
+
+.station-node.unlocked .station-pin {
+  border-color: var(--track-accent, var(--color-primary));
+}
+
+.station-preview-chars {
+  font-family: var(--font-kana);
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: var(--track-accent, var(--color-primary-dark));
+  margin-top: 2px;
+}
+
+/* Home Footer Quick Action Bar */
+.home-footer {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.btn-quick-action {
+  background: #ffffff;
+  border: 2px solid #bae6fd;
+  color: #0369a1;
+  padding: 11px 20px;
+  border-radius: 999px;
+  font-weight: 800;
+  font-size: 1rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: var(--shadow-card);
+}
+
+.btn-quick-action.btn-write-quick {
+  background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+  border-color: #fbbf24;
+  color: #b45309;
+}
+
+.btn-quick-action.btn-sticker-book {
+  border-color: #fbcfe8;
+  color: #be185d;
+}
+
+/* ========================================================
+   NÂNG CẤP STATION HUB (LƯỚI 2 CỘT & CHIP NGHE)
+   ======================================================== */
+
+.station-track-pill {
+  display: inline-block;
+  color: #ffffff;
+  font-size: 0.76rem;
+  font-weight: 800;
+  padding: 3px 10px;
+  border-radius: 999px;
+  margin-bottom: 4px;
+}
+
+.station-kana-banner {
+  flex-wrap: wrap;
+}
+
+.kana-banner-list {
+  flex-wrap: wrap;
+}
+
+.kana-chip-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: #e0f2fe;
+  border: 2px solid #bae6fd;
+  border-radius: 12px;
+  padding: 6px 12px;
+  min-width: 56px;
+}
+
+.kana-chip-btn:hover {
+  background: #bae6fd;
+}
+
+.kana-chip-char {
+  font-family: var(--font-kana);
+  font-size: 1.55rem;
+  font-weight: 900;
+  color: var(--color-primary-dark);
+  line-height: 1.15;
+}
+
+.kana-chip-sub {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #475569;
+  max-width: 72px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.station-quick-play {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.btn-write-shortcut {
+  border-color: #fbbf24;
+  color: #b45309;
+  background: #fffbeb;
+}
+
+.station-games-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+@media (max-width: 640px) {
+  .station-games-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.game-card-highlight {
+  border: 2px solid #fbbf24;
+  background: linear-gradient(135deg, #ffffff 0%, #fffbeb 100%);
+}
+
+.game-badge-new {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 800;
+  background: #f59e0b;
+  color: #ffffff;
+  padding: 2px 8px;
+  border-radius: 999px;
+  margin-left: 6px;
+  vertical-align: middle;
+}
+
+/* ========================================================
+   TRÒ TẬP VIẾT (WRITE GAME - GENKŌYŌSHI)
+   ======================================================== */
+
+.write-game {
+  max-width: 860px;
+}
+
+.write-layout {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: 18px;
+  align-items: start;
+}
+
+@media (max-width: 720px) {
+  .write-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+.write-side-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.write-info-card {
+  background: #ffffff;
+  border-radius: 20px;
+  padding: 16px;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.write-char-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.write-sample-char {
+  font-family: var(--font-write);
+  font-size: 4rem;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--color-primary-dark);
+  background: #f0f9ff;
+  border-radius: 16px;
+  width: 84px;
+  height: 84px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.write-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.write-romaji-big {
+  font-size: 1.5rem;
+  font-weight: 900;
+  color: var(--color-text-main);
+}
+
+.write-kanji-meaning {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: #059669;
+}
+
+.write-reading-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.reading-pill {
+  font-family: var(--font-kana);
+  font-size: 0.85rem;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 8px;
+  background: #e0f2fe;
+  color: #0369a1;
+}
+
+.reading-pill.on {
+  background: #ffedd5;
+  color: #c2410c;
+}
+
+.write-vi-hint,
+.write-romaji {
+  font-size: 0.9rem;
+  color: var(--color-text-muted);
+  font-weight: 600;
+}
+
+.write-pair-badge {
+  font-size: 0.88rem;
+  color: #ea580c;
+  font-weight: 700;
+}
+
+.write-story {
+  font-size: 0.92rem;
+  color: #334155;
+  background: #f8fafc;
+  padding: 8px 12px;
+  border-radius: 10px;
+  line-height: 1.4;
+}
+
+.write-example-pill {
+  font-size: 0.85rem;
+  color: #0369a1;
+  background: #f0f9ff;
+  padding: 6px 10px;
+  border-radius: 8px;
+}
+
+.write-anchor-mini {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #f8fafc;
+  padding: 8px 12px;
+  border-radius: 12px;
+  cursor: pointer;
+  border: 1px solid #e2e8f0;
+}
+
+.anchor-mini-emoji { font-size: 1.4rem; }
+.anchor-mini-word {
+  font-family: var(--font-kana);
+  font-weight: 800;
+  font-size: 1.1rem;
+  color: var(--color-primary-dark);
+}
+.anchor-mini-vi { font-size: 0.88rem; color: var(--color-text-muted); flex: 1; }
+
+.write-mode-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.write-mode-btn {
+  background: #ffffff;
+  border: 2px solid #cbd5e1;
+  color: #475569;
+  font-weight: 800;
+  font-size: 0.95rem;
+  padding: 10px;
+  border-radius: 14px;
+}
+
+.write-mode-btn.active {
+  background: #0284c7;
+  border-color: #0284c7;
+  color: #ffffff;
+}
+
+.write-status-bar {
+  background: #ffffff;
+  border: 2px solid #bae6fd;
+  border-radius: 14px;
+  padding: 10px 14px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #0369a1;
+  text-align: center;
+}
+
+.write-done-msg {
+  color: #059669;
+}
+
+.write-actions-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.btn-write-tool {
+  flex: 1;
+  min-width: 105px;
+  background: #ffffff;
+  border: 2px solid #e2e8f0;
+  color: #334155;
+  font-weight: 700;
+  font-size: 0.9rem;
+  padding: 9px 10px;
+  border-radius: 12px;
+}
+
+.write-colors-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #ffffff;
+  padding: 10px 14px;
+  border-radius: 14px;
+  box-shadow: var(--shadow-card);
+}
+
+.colors-label {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--color-text-muted);
+}
+
+.color-dot {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 3px solid transparent;
+}
+
+.color-dot.active {
+  border-color: #fbbf24;
+  transform: scale(1.15);
+}
+
+/* Bảng tập viết ô vuông Genkōyōshi */
+.write-board-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.genkouyoushi-box {
+  position: relative;
+  width: min(350px, 84vw);
+  height: min(350px, 84vw);
+  background: #ffffff;
+  border: 4px solid #38bdf8;
+  border-radius: 24px;
+  box-shadow: var(--shadow-soft);
+  overflow: hidden;
+  touch-action: none;
+}
+
+.genkouyoushi-box.write-success-flash {
+  border-color: #10b981;
+  box-shadow: 0 0 24px rgba(16, 185, 129, 0.45);
+}
+
+.genkou-grid-lines {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.grid-cross-v {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  border-left: 2px dashed #e2e8f0;
+}
+
+.grid-cross-h {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  border-top: 2px dashed #e2e8f0;
+}
+
+.grid-diag-1,
+.grid-diag-2 {
+  position: absolute;
+  inset: 0;
+  opacity: 0.35;
+  background: linear-gradient(45deg, transparent 49.5%, #e2e8f0 49.5%, #e2e8f0 50.5%, transparent 50.5%);
+}
+
+.grid-diag-2 {
+  background: linear-gradient(-45deg, transparent 49.5%, #e2e8f0 49.5%, #e2e8f0 50.5%, transparent 50.5%);
+}
+
+.write-fallback-ghost {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-write);
+  font-size: 210px;
+  color: #64748b;
+  opacity: 0.18;
+  pointer-events: none;
+}
+
+.write-svg-overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.write-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  cursor: crosshair;
+  touch-action: none;
+}
+
+.guide-start-badge {
+  animation: pulse 1.2s infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.write-bottom-cta {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.write-bottom-cta .btn-primary {
+  width: 100%;
+  max-width: 350px;
+}
+
+.write-bottom-cta .btn-primary.disabled {
+  opacity: 0.5;
+  pointer-events: none;
+  box-shadow: none;
+}
+
+/* ========================================================
+   BẢNG CHỮ CÁI & KANJI TƯƠNG TÁC (#/chart)
+   ======================================================== */
+
+.screen-chart {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  flex: 1;
+}
+
+.chart-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.chart-title-box {
+  flex: 1;
+  min-width: 180px;
+}
+
+.chart-title-box h2 {
+  font-size: 1.4rem;
+  color: var(--color-primary-dark);
+}
+
+.chart-title-box p {
+  font-size: 0.88rem;
+  color: var(--color-text-muted);
+}
+
+.chart-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.chart-tab-btn {
+  background: #ffffff;
+  border: 2px solid #e2e8f0;
+  border-radius: 14px;
+  padding: 10px 8px;
+  font-weight: 800;
+  font-size: 0.98rem;
+  color: #475569;
+  box-shadow: var(--shadow-card);
+}
+
+.chart-tab-btn.active[data-track="hiragana"] {
+  background: #0284c7;
+  border-color: #0284c7;
+  color: #ffffff;
+}
+
+.chart-tab-btn.active[data-track="katakana"] {
+  background: #ea580c;
+  border-color: #ea580c;
+  color: #ffffff;
+}
+
+.chart-tab-btn.active[data-track="kanji"] {
+  background: #059669;
+  border-color: #059669;
+  color: #ffffff;
+}
+
+.tab-count {
+  font-size: 0.82rem;
+  opacity: 0.85;
+}
+
+.chart-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  font-size: 0.82rem;
+  color: var(--color-text-muted);
+  font-weight: 700;
+  padding: 0 4px;
+}
+
+.legend-dot,
+.chart-dot {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+}
+
+.srs-dot-new { background: #cbd5e1; }
+.srs-dot-weak { background: #ef4444; }
+.srs-dot-mid { background: #f59e0b; }
+.srs-dot-good { background: #10b981; }
+
+.chart-scroll-area {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.chart-section-block {
+  background: #ffffff;
+  border-radius: 20px;
+  padding: 16px;
+  box-shadow: var(--shadow-card);
+}
+
+.chart-section-title {
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--color-text-main);
+  margin-bottom: 12px;
+}
+
+.chart-kana-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.chart-kana-row {
+  display: grid;
+  grid-template-columns: 36px repeat(5, 1fr);
+  gap: 8px;
+  align-items: center;
+}
+
+.chart-row-label {
+  font-size: 0.75rem;
+  font-weight: 800;
+  color: #94a3b8;
+  text-align: center;
+}
+
+.chart-char-btn {
+  position: relative;
+  background: #f8fafc;
+  border: 2px solid #e2e8f0;
+  border-radius: 14px;
+  padding: 8px 4px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.chart-char-btn:hover {
+  border-color: #38bdf8;
+  background: #f0f9ff;
+}
+
+.chart-char-btn .chart-dot,
+.chart-kanji-card .chart-dot {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+}
+
+.chart-char-main {
+  font-family: var(--font-kana);
+  font-size: 1.75rem;
+  font-weight: 900;
+  color: var(--color-text-main);
+  line-height: 1.15;
+}
+
+.chart-char-sub {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--color-text-muted);
+}
+
+.chart-cell-empty {
+  height: 60px;
+}
+
+.chart-kanji-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(126px, 1fr));
+  gap: 10px;
+}
+
+.chart-kanji-card {
+  position: relative;
+  background: #f8fafc;
+  border: 2px solid #e2e8f0;
+  border-radius: 16px;
+  padding: 10px 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  text-align: center;
+}
+
+.chart-kanji-card:hover {
+  border-color: #34d399;
+  background: #ecfdf5;
+}
+
+.chart-kanji-top {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.chart-kanji-char {
+  font-family: var(--font-write);
+  font-size: 2rem;
+  font-weight: 600;
+  color: #0f172a;
+}
+
+.chart-kanji-emoji {
+  font-size: 1.2rem;
+}
+
+.chart-kanji-meaning {
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: #059669;
+}
+
+.chart-kanji-read {
+  font-family: var(--font-kana);
+  font-size: 0.78rem;
+  color: #64748b;
+  font-weight: 700;
+}
+
+/* Detail Modal trong Chart */
+.chart-detail-modal {
+  position: relative;
+  max-width: 480px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.modal-close-x {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #f1f5f9;
+  color: #64748b;
+  font-size: 1rem;
+  font-weight: 800;
+}
+
+.detail-top-row {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+}
+
+.detail-stroke-box {
+  position: relative;
+  width: 132px;
+  height: 132px;
+  border: 3px solid #bae6fd;
+  border-radius: 18px;
+  background: #ffffff;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.detail-svg {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.detail-info-col {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.detail-big-char {
+  font-family: var(--font-write);
+  font-size: 2.6rem;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--color-primary-dark);
+}
+
+.detail-meaning {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--color-text-main);
+}
+
+.detail-sub {
+  font-size: 0.88rem;
+  color: var(--color-text-muted);
+  font-weight: 600;
+}
+
+.detail-strokes-count {
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: #0284c7;
+}
+
+.detail-story {
+  background: #f8fafc;
+  padding: 10px 12px;
+  border-radius: 12px;
+  font-size: 0.92rem;
+  color: #334155;
+  line-height: 1.4;
+}
+
+.detail-anchor-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #f0f9ff;
+  padding: 10px 14px;
+  border-radius: 12px;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+
+.detail-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.detail-actions .btn-primary {
+  flex: 1;
+}
+
+/* ========================================================
+   KANJI / KATAKANA TRONG CÁC GAME & PARENT
+   ======================================================== */
+
+.katakana-pair-badge {
+  background: #fff7ed;
+  color: #c2410c;
+  border: 1px solid #fdba74;
+  font-size: 0.9rem;
+  font-weight: 700;
+  padding: 5px 14px;
+  border-radius: 999px;
+}
+
+.kana-char-display.kanji-display {
+  font-family: var(--font-write);
+}
+
+.kanji-meet-box {
+  width: 100%;
+  background: #ecfdf5;
+  border: 2px solid #a7f3d0;
+  border-radius: 16px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.kanji-meaning-banner {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.kanji-emoji-big {
+  font-size: 2.6rem;
+}
+
+.kanji-meaning-vi {
+  font-size: 1.2rem;
+  font-weight: 900;
+  color: #065f46;
+}
+
+.kanji-readings-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 4px;
+}
+
+.kanji-story-box {
+  font-size: 0.95rem;
+  color: #1e293b;
+  background: #ffffff;
+  padding: 8px 12px;
+  border-radius: 10px;
+  line-height: 1.4;
+}
+
+.kanji-example-row {
+  font-size: 0.88rem;
+  color: #047857;
+  font-weight: 600;
+}
+
+.prompt-kanji-hint {
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: #065f46;
+}
+
+.kanji-prompt-hint-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+  background: #ecfdf5;
+  border: 2px solid #6ee7b7;
+  color: #065f46;
+  font-weight: 800;
+  font-size: 1.15rem;
+  padding: 8px 18px;
+  border-radius: 999px;
+}
+
+.bubble-kanji-hint {
+  background: #ffffff;
+  border: 2px solid #6ee7b7;
+  color: #065f46;
+  padding: 8px 16px;
+  border-radius: 999px;
+  text-align: center;
+  font-size: 1.05rem;
+  margin-bottom: 10px;
+  box-shadow: var(--shadow-card);
+}
+
+.wb-kanji-hero {
+  font-family: var(--font-write);
+  font-size: 4.5rem;
+  font-weight: 600;
+  color: #065f46;
+  line-height: 1.05;
+}
+
+.wb-sub-hint {
+  font-size: 0.9rem;
+  color: var(--color-text-muted);
+  margin-top: 2px;
+}
+
+.karuta-word.karuta-char-big {
+  font-family: var(--font-write);
+  font-size: 2.3rem;
+}
+
+.parent-track-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
 }

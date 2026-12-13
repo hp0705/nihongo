@@ -9,7 +9,7 @@ import { applyAnswer, getTodayString } from './srs.js';
 const STORAGE_KEY = 'nihongo_adventure_progress_v1';
 const CURRENT_SCHEMA = 1;
 
-function createDefaultState(contentVersion = '0.1.0') {
+function createDefaultState(contentVersion = '2.0.0') {
   const today = getTodayString();
   return {
     schema: CURRENT_SCHEMA,
@@ -27,7 +27,9 @@ function createDefaultState(contentVersion = '0.1.0') {
     kana: {},
     words: {},
     lessons: {
-      L1: { best_stars: {}, stamp: false }
+      L1: { best_stars: {}, stamp: false },
+      K1: { best_stars: {}, stamp: false },
+      J1: { best_stars: {}, stamp: false }
     },
     stickers: [],
     today_mission: null,
@@ -37,8 +39,9 @@ function createDefaultState(contentVersion = '0.1.0') {
       audio_speed: 'normal',
       daily_limit_min: 20,
       music: true,
-      speech_fallback: false,
-      unlock_all_stations: true
+      speech_fallback: true,
+      unlock_all_stations: true,
+      active_track: 'hiragana'
     }
   };
 }
@@ -124,7 +127,6 @@ export class ProgressManager {
     if (!data || typeof data !== 'object') {
       return createDefaultState();
     }
-    // Đảm bảo có đủ các cấu trúc cần thiết
     const def = createDefaultState();
     return {
       schema: CURRENT_SCHEMA,
@@ -158,7 +160,7 @@ export class ProgressManager {
 
   recordAnswer(kind, id, isCorrect, masteryConfig) {
     const today = getTodayString();
-    if (kind === 'kana') {
+    if (kind === 'kana' || kind === 'kanji') {
       const current = this.getKana(id);
       this.state.kana[id] = applyAnswer(current, isCorrect, today, masteryConfig);
     } else if (kind === 'word') {
@@ -214,9 +216,9 @@ export class ProgressManager {
     if (!this.state.stickers.includes(emoji)) {
       this.state.stickers.push(emoji);
       this.save();
-      return true; // Mới mở khóa
+      return true;
     }
-    return false; // Đã có rồi
+    return false;
   }
 
   getStickers() {
@@ -245,7 +247,6 @@ export class ProgressManager {
     if (diffDays === 1) {
       this.state.stats.streak = (this.state.stats.streak || 0) + 1;
     } else if (diffDays > 1) {
-      // Bỏ ngày thì quay về 1, không hiện thông báo buồn
       this.state.stats.streak = 1;
     }
 
@@ -254,28 +255,32 @@ export class ProgressManager {
     return this.state.stats.streak;
   }
 
-  getTodayMission(lessonsOrdered, forceNew = false) {
+  getTodayMission(lessonsOrdered, forceNew = false, track = null) {
     const today = getTodayString();
     if (!forceNew && this.state.today_mission && this.state.today_mission.date === today) {
       return this.state.today_mission;
     }
 
-    // Sinh 3 trò cho ngày hôm nay từ các ga đã mở
-    const unlockedLessons = lessonsOrdered.filter(l => this.isStationUnlocked(l.id, lessonsOrdered));
-    const latestLesson = unlockedLessons[unlockedLessons.length - 1] || lessonsOrdered[0];
+    const activeTrack = track || this.state.settings?.active_track || 'hiragana';
+    const trackLessons = lessonsOrdered.filter(l => (l.track || 'hiragana') === activeTrack);
+    const sourceLessons = trackLessons.length > 0 ? trackLessons : lessonsOrdered;
+
+    const unlockedLessons = sourceLessons.filter(l => this.isStationUnlocked(l.id, lessonsOrdered));
+    const latestLesson = unlockedLessons.find(l => !this.hasStamp(l.id))
+      || unlockedLessons[unlockedLessons.length - 1]
+      || sourceLessons[0];
     const reviewLesson = unlockedLessons.length > 1 ? unlockedLessons[0] : latestLesson;
 
     const missionGames = [];
-
-    // Trò 1: trò từ bài mới nhất (ưu tiên meet nếu có, hoặc trò đầu)
     const g1 = latestLesson.games.includes('meet') ? 'meet' : latestLesson.games[0];
     missionGames.push({ lessonId: latestLesson.id, gameId: g1, done: false });
 
-    // Trò 2: trò thứ 2 từ bài mới nhất (hoặc bubble_pop)
-    const g2 = latestLesson.games.find(g => g !== g1) || latestLesson.games[0];
+    // Ưu tiên đưa Tập viết ('write') vào nhiệm vụ hằng ngày
+    const g2 = latestLesson.games.includes('write') && g1 !== 'write'
+      ? 'write'
+      : (latestLesson.games.find(g => g !== g1) || latestLesson.games[0]);
     missionGames.push({ lessonId: latestLesson.id, gameId: g2, done: false });
 
-    // Trò 3: trò từ bài ôn hoặc trò khác
     const g3 = reviewLesson.games.find(g => g !== g1 && g !== g2) || reviewLesson.games[reviewLesson.games.length - 1] || 'listen_pick';
     missionGames.push({ lessonId: reviewLesson.id, gameId: g3, done: false });
 
@@ -309,21 +314,22 @@ export class ProgressManager {
       return true;
     }
     if (!lessonsOrdered || lessonsOrdered.length === 0) return true;
-    const targetIdx = lessonsOrdered.findIndex(l => l.id === lessonId);
-    if (targetIdx <= 0) return true; // Ga đầu tiên (L1) luôn luôn mở
+    const target = lessonsOrdered.find(l => l.id === lessonId);
+    if (!target) return true;
 
-    const target = lessonsOrdered[targetIdx];
+    const track = target.track || 'hiragana';
+    const trackLessons = lessonsOrdered.filter(l => (l.track || 'hiragana') === track);
+    const targetIdx = trackLessons.findIndex(l => l.id === lessonId);
+    if (targetIdx <= 0) return true; // Ga đầu tiên mỗi tuyến (L1, K1, J1) luôn mở
 
     if (target.type === 'review' && Array.isArray(target.review_of)) {
-      // Mở khi các bài được ôn đã được mở/có dấu
       return target.review_of.every(revId => {
-        const revIdx = lessonsOrdered.findIndex(l => l.id === revId);
+        const revIdx = trackLessons.findIndex(l => l.id === revId);
         return revIdx < targetIdx && (this.hasStamp(revId) || this.isStationUnlocked(revId, lessonsOrdered));
       });
     }
 
-    // Bài new: mở khi ga trước nó đã đóng dấu HOẶC đã chơi ít nhất 1 trò đạt sao
-    const prevLesson = lessonsOrdered[targetIdx - 1];
+    const prevLesson = trackLessons[targetIdx - 1];
     if (this.hasStamp(prevLesson.id)) return true;
 
     const prevStars = this.state.lessons[prevLesson.id]?.best_stars || {};

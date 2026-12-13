@@ -1,6 +1,7 @@
 /**
  * js/games/word_builder.js
- * Trò 5: "Ghép từ" - ghép các chữ rời thành từ vựng hoàn chỉnh.
+ * Trò 5: "Ghép từ" - ghép các chữ rời thành từ vựng Hiragana/Katakana hoàn chỉnh,
+ * hoặc ghép âm đọc Hiragana cho chữ Kanji Lớp 1.
  */
 
 import { UI } from '../core/ui.js';
@@ -12,18 +13,34 @@ export default {
     const { data, audio, progress, srs, rng, root, lesson, level = 1, settings, onExit } = ctx;
     root.innerHTML = '';
 
-    const readableWords = data.readableWords(lesson.order);
-    if (readableWords.length === 0) {
-      return { stars: 3, correct: 0, wrong: 0, answers: [] };
-    }
-
+    const track = lesson.track || 'hiragana';
+    const isKanjiTrack = track === 'kanji';
     const wbConfig = data.config?.games?.word_builder || {};
     const hintAfterWrong = wbConfig.hint_after_wrong || 2;
     const maxTilesByLevel = wbConfig.max_tiles?.[Math.min(level - 1, 2)] || 3;
 
-    const questionsCount = Math.min(readableWords.length, data.config?.session?.questions_per_game || 8);
-    const poolIds = readableWords.map(w => w.id);
-    const questions = srs.pickItems(poolIds, progress.state.words, questionsCount, { rng });
+    let poolIds = [];
+    let kind = 'word';
+
+    if (isKanjiTrack) {
+      kind = 'kana';
+      poolIds = data.taughtKanaIds(lesson.order, 'kanji');
+    } else {
+      kind = 'word';
+      const readableWords = data.readableWords(lesson.order, track);
+      poolIds = readableWords.map(w => w.id);
+    }
+
+    if (poolIds.length === 0) {
+      return { stars: 3, correct: 0, wrong: 0, answers: [] };
+    }
+
+    const questionsCount = Math.min(poolIds.length, data.config?.session?.questions_per_game || 8);
+    const progressMap = isKanjiTrack ? progress.state.kana : progress.state.words;
+    const questions = srs.pickItems(poolIds, progressMap, questionsCount, {
+      mustInclude: isKanjiTrack ? data.getLessonItems(lesson) : [],
+      rng
+    });
 
     const answers = [];
     let totalCorrect = 0;
@@ -68,7 +85,6 @@ export default {
           e.preventDefault();
           startTime = Date.now();
           fill.style.width = '0%';
-
           function step() {
             const elapsed = Date.now() - startTime;
             const pct = Math.min(100, (elapsed / 1000) * 100);
@@ -112,40 +128,35 @@ export default {
         }
 
         const targetId = questions[idx];
-        const targetWord = data.wordById[targetId];
+        const targetItem = isKanjiTrack ? data.kanaById[targetId] : data.wordById[targetId];
 
-        // Lấy danh sách ký tự cấu thành từ
-        // word.kana_ids là mảng các kana id cấu thành từ
-        const requiredKanaIds = targetWord.kana_ids || [];
-        const requiredChars = requiredKanaIds.map(id => data.kanaById[id]?.char || id);
+        // Lấy chính xác từng ký tự cấu thành (bao gồm cả っ, ッ, ー nếu có trong từ)
+        const targetText = isKanjiTrack ? targetItem.reading_kana : targetItem.word;
+        const requiredChars = Array.from(targetText);
 
-        // Chuẩn bị các viên gạch (tiles): các chữ đúng + một số chữ nhiễu từ các chữ đã học
-        const allTaughtKanaIds = data.taughtKanaIds(lesson.order);
-        const distractorKanaPool = allTaughtKanaIds.filter(id => !requiredKanaIds.includes(id));
-        const numDistractors = Math.max(0, Math.min(2, maxTilesByLevel - requiredKanaIds.length));
+        // Chuẩn bị chữ nhiễu cùng hệ chữ (với Kanji thì dùng Hiragana để ghép âm đọc)
+        const distractorPoolChars = isKanjiTrack
+          ? data.hiraganaList.slice(0, 46).map(k => k.char)
+          : data.taughtKanaIds(lesson.order, track).map(id => data.kanaById[id]?.char).filter(Boolean);
 
-        const chosenDistractorIds = rng.shuffle(distractorKanaPool).slice(0, numDistractors);
+        const uniqueDistractors = distractorPoolChars.filter(ch => !requiredChars.includes(ch));
+        const numDistractors = Math.max(1, Math.min(3, (maxTilesByLevel + 1) - requiredChars.length));
+        const chosenDistractorChars = rng.shuffle(uniqueDistractors).slice(0, numDistractors);
 
-        // Tạo danh sách tiles có id định danh duy nhất cho từng tile (để hỗ trợ ký tự trùng lặp như おいしい)
         const tiles = [
-          ...requiredKanaIds.map((kId, i) => ({
-            tileId: `req_${i}_${kId}`,
-            kanaId: kId,
-            char: data.kanaById[kId]?.char || kId,
-            isUsed: false
+          ...requiredChars.map((ch, i) => ({
+            tileId: `req_${i}_${ch}`,
+            char: ch
           })),
-          ...chosenDistractorIds.map((kId, i) => ({
-            tileId: `dist_${i}_${kId}`,
-            kanaId: kId,
-            char: data.kanaById[kId]?.char || kId,
-            isUsed: false
+          ...chosenDistractorChars.map((ch, i) => ({
+            tileId: `dist_${i}_${ch}`,
+            char: ch
           }))
         ];
 
         const shuffledTiles = rng.shuffle(tiles);
 
-        // Trạng thái các ô trống
-        let currentSlotIndex = 0; // Ô đang cần điền tiếp theo
+        let currentSlotIndex = 0;
         let roundWrong = 0;
         let isWordCompleted = false;
 
@@ -154,21 +165,25 @@ export default {
             ${renderHeader(idx, questions.length)}
 
             <div class="wb-target-card">
-              <div class="wb-emoji" id="wb-emoji-anim">${targetWord.emoji || '✨'}</div>
-              <div class="wb-meaning">${targetWord.vi}</div>
-              ${settings.romaji ? `<div class="wb-romaji">${targetWord.romaji}</div>` : ''}
+              ${isKanjiTrack ? `
+                <div class="wb-kanji-hero" id="wb-emoji-anim">${targetItem.char}</div>
+                <div class="wb-meaning">${targetItem.emoji || '✨'} ${targetItem.meaning_vi}</div>
+                <div class="wb-sub-hint">Ghép âm đọc của chữ Kanji này nhé!</div>
+              ` : `
+                <div class="wb-emoji" id="wb-emoji-anim">${targetItem.emoji || '✨'}</div>
+                <div class="wb-meaning">${targetItem.vi}</div>
+              `}
+              ${settings.romaji ? `<div class="wb-romaji">${targetItem.romaji}</div>` : ''}
             </div>
 
-            <!-- Các ô trống để ghép chữ -->
             <div class="wb-slots-row" id="wb-slots-row">
-              ${requiredKanaIds.map((kId, i) => `
-                <div class="wb-slot ${i === 0 ? 'active' : ''}" data-index="${i}" data-expected-char="${data.kanaById[kId]?.char || kId}">
+              ${requiredChars.map((ch, i) => `
+                <div class="wb-slot ${i === 0 ? 'active' : ''}" data-index="${i}" data-expected-char="${ch}">
                   <span class="slot-placeholder">?</span>
                 </div>
               `).join('')}
             </div>
 
-            <!-- Khay chứa các viên gạch chữ -->
             <div class="wb-tiles-tray" id="wb-tiles-tray">
               ${shuffledTiles.map(tile => `
                 <button class="wb-tile" data-tile-id="${tile.tileId}" data-char="${tile.char}">
@@ -182,22 +197,22 @@ export default {
         bindExitButton();
 
         const replayBtn = root.querySelector('#btn-replay-header');
-        async function playWordAudio(speed = 'normal') {
+        async function playTargetAudio(speed = 'normal') {
           if (replayBtn) replayBtn.classList.add('pulse');
-          const path = audio.audioFor('word', targetWord, speed);
-          await audio.play(path, { fallbackText: targetWord.word });
+          const audioKind = isKanjiTrack ? 'kanji' : 'word';
+          const path = audio.audioFor(audioKind, targetItem, speed);
+          await audio.play(path, { fallbackText: audio.ttsTextFor(targetItem) });
           if (replayBtn) replayBtn.classList.remove('pulse');
         }
 
         if (replayBtn) {
           replayBtn.onclick = () => {
             audio.playSfx('click');
-            playWordAudio('normal');
+            playTargetAudio('normal');
           };
         }
 
-        // Tự động phát âm thanh từ
-        setTimeout(() => playWordAudio('normal'), 200);
+        setTimeout(() => playTargetAudio('normal'), 200);
 
         const slotEls = root.querySelectorAll('.wb-slot');
         const tileBtns = root.querySelectorAll('.wb-tile');
@@ -223,7 +238,6 @@ export default {
           }
         }
 
-        // Xử lý khi bé bấm hoặc kéo thả tile
         tileBtns.forEach(btn => {
           btn.onclick = async () => {
             if (isWordCompleted || btn.classList.contains('locked')) return;
@@ -232,7 +246,6 @@ export default {
             const expectedChar = requiredChars[currentSlotIndex];
 
             if (char === expectedChar) {
-              // Đúng! Khóa viên gạch vào ô trống
               audio.playSfx('correct');
               btn.classList.add('locked');
               btn.classList.remove('hint-highlight');
@@ -245,19 +258,16 @@ export default {
               currentSlotIndex++;
 
               if (currentSlotIndex >= requiredChars.length) {
-                // Hoàn thành từ!
                 isWordCompleted = true;
                 totalCorrect++;
                 const isFirstTry = roundWrong === 0;
-                answers.push({ kind: 'word', id: targetId, correct: isFirstTry });
-                progress.recordAnswer('word', targetId, isFirstTry, data.config.mastery);
+                answers.push({ kind, id: targetId, correct: isFirstTry });
+                progress.recordAnswer(kind, targetId, isFirstTry, data.config.mastery);
 
                 const emojiEl = root.querySelector('#wb-emoji-anim');
                 if (emojiEl) emojiEl.classList.add('celebrate-jump');
 
-                // Phát lại toàn bộ từ, sau đó phát trọn vẹn lời khen マイちゃん rồi mới chuyển câu
-                const wordAudioPath = audio.audioFor('word', targetWord, 'normal');
-                audio.play(wordAudioPath, { fallbackText: targetWord.word }).then(() => {
+                playTargetAudio('normal').then(() => {
                   const phrase = audio.getPraisePhrase(data);
                   let praisePromise = Promise.resolve();
                   if (phrase) {
@@ -277,13 +287,11 @@ export default {
                 updateSlotHighlights();
               }
             } else {
-              // Sai! Rung nhẹ và nảy về
               roundWrong++;
               totalWrong++;
               audio.playSfx('wrong');
               btn.classList.add('shake', 'wrong');
 
-              // Phát lời động viên tiếng Nhật cho マイちゃん
               audio.playEncouragement(data).then(phrase => {
                 if (phrase) UI.showCheerBubble(phrase.text, phrase.vi, 'yawn');
               });

@@ -1,6 +1,6 @@
 /**
  * js/games/meet.js
- * Trò 1: "Gặp chữ" - học nhận diện chữ mới qua thẻ lớn, phát âm và từ minh hoạ.
+ * Trò 1: "Gặp chữ" - học nhận diện chữ mới (Hiragana, Katakana đối chiếu, Kanji Lớp 1 tượng hình).
  */
 
 import { UI } from '../core/ui.js';
@@ -17,6 +17,8 @@ export default {
       return { stars: 3, correct: 0, wrong: 0, answers: [] };
     }
 
+    const track = lesson.track || 'hiragana';
+    const isKanjiTrack = track === 'kanji';
     const answers = [];
     let totalWrong = 0;
     let totalCorrect = 0;
@@ -36,7 +38,6 @@ export default {
         resolve(null);
       }
 
-      // Tạo header game: Nút thoát giữ 1s & thanh tiến độ
       function renderHeader(currentStep, totalSteps) {
         return `
           <div class="game-header">
@@ -66,7 +67,6 @@ export default {
           e.preventDefault();
           startTime = Date.now();
           fill.style.width = '0%';
-
           function step() {
             const elapsed = Date.now() - startTime;
             const pct = Math.min(100, (elapsed / 1000) * 100);
@@ -92,35 +92,48 @@ export default {
         btn.addEventListener('pointercancel', endHold);
       }
 
-      // GIAI ĐOẠN 1: Xem từng thẻ chữ lớn
       let cardIndex = 0;
 
       async function showCard(index) {
         if (isExited) return;
         if (index >= lessonKanaIds.length) {
-          // Sang giai đoạn 2: Mini-check
           startMiniCheck(0);
           return;
         }
 
         const kanaId = lessonKanaIds[index];
-        const kana = data.kanaById[kanaId];
-        const anchorWord = kana.anchor_word_id ? data.wordById[kana.anchor_word_id] : null;
+        const item = data.kanaById[kanaId];
+        const anchorWord = !isKanjiTrack && item.anchor_word_id ? data.wordById[item.anchor_word_id] : null;
+        const hiraPair = track === 'katakana' && item.hiragana_pair ? data.kanaById[item.hiragana_pair] : null;
 
         let hasListened = false;
 
-        // Định dạng từ minh hoạ: tô màu chữ đang học trong từ
-        let wordHtml = '';
-        if (anchorWord) {
+        let extraHtml = '';
+        if (isKanjiTrack) {
+          extraHtml = `
+            <div class="kanji-meet-box">
+              <div class="kanji-meaning-banner">
+                <span class="kanji-emoji-big">${item.emoji || '✨'}</span>
+                <div class="kanji-meaning-text">
+                  <div class="kanji-meaning-vi">${item.meaning_vi}</div>
+                  <div class="kanji-readings-row">
+                    <span class="reading-pill kun">Kun: ${item.kun !== '-' ? item.kun : item.reading_kana}</span>
+                    ${item.on && item.on !== '-' ? `<span class="reading-pill on">On: ${item.on}</span>` : ''}
+                  </div>
+                </div>
+              </div>
+              <p class="kanji-story-box">💡 ${item.story_vi}</p>
+              ${item.example_kanji ? `
+                <div class="kanji-example-row">
+                  <span>Ví dụ: <strong>${item.example_kanji}</strong> (${item.example_word}) — ${item.example_vi}</span>
+                </div>
+              ` : ''}
+            </div>
+          `;
+        } else if (anchorWord) {
           const chars = Array.from(anchorWord.word);
-          const formattedChars = chars.map(c => {
-            if (c === kana.char) {
-              return `<span class="char-highlight">${c}</span>`;
-            }
-            return c;
-          }).join('');
-
-          wordHtml = `
+          const formattedChars = chars.map(c => (c === item.char ? `<span class="char-highlight">${c}</span>` : c)).join('');
+          extraHtml = `
             <div class="anchor-word-box" id="btn-play-anchor-word" role="button" tabindex="0" aria-label="Nghe phát âm từ vựng ${anchorWord.word}">
               <div class="anchor-word-left">
                 <span class="anchor-emoji">${anchorWord.emoji || '✨'}</span>
@@ -141,11 +154,21 @@ export default {
           <div class="game-container meet-game">
             ${renderHeader(index, lessonKanaIds.length * 2)}
             <div class="card-large">
-              <div class="kana-char-display">${kana.char}</div>
-              
+              ${hiraPair ? `
+                <div class="katakana-pair-badge">
+                  Giống chữ Hiragana: <strong>${hiraPair.char}</strong> (${hiraPair.romaji})
+                </div>
+              ` : ''}
+
+              <div class="kana-char-display ${isKanjiTrack ? 'kanji-display' : ''}">${item.char}</div>
+
               <div class="kana-details">
-                ${settings.romaji ? `<div class="kana-romaji">${kana.romaji}</div>` : ''}
-                ${settings.vi_hint && kana.vi_hint ? `<div class="kana-vi-hint">(${kana.vi_hint})</div>` : ''}
+                ${isKanjiTrack
+                  ? `<div class="kana-romaji">${item.reading_kana}${settings.romaji ? ` (${item.romaji})` : ''}</div>`
+                  : `
+                    ${settings.romaji ? `<div class="kana-romaji">${item.romaji}</div>` : ''}
+                    ${settings.vi_hint && item.vi_hint ? `<div class="kana-vi-hint">(${item.vi_hint})</div>` : ''}
+                  `}
               </div>
 
               <button class="btn-audio-huge" id="btn-play-kana" aria-label="Nghe phát âm">
@@ -153,7 +176,7 @@ export default {
                 <span class="audio-hint-text">Chạm để nghe</span>
               </button>
 
-              ${wordHtml}
+              ${extraHtml}
 
               <button class="btn-primary btn-next-card disabled" id="btn-next-card" disabled>
                 Tiếp theo ➔
@@ -178,11 +201,12 @@ export default {
           }
         }
 
-        async function playKanaAudio() {
+        async function playItemAudio() {
           audio.playSfx('click');
           playBtn.classList.add('pulse');
-          const path = audio.audioFor('kana', kana);
-          await audio.play(path, { fallbackText: kana.char });
+          const kind = isKanjiTrack ? 'kanji' : 'kana';
+          const path = audio.audioFor(kind, item);
+          await audio.play(path, { fallbackText: audio.ttsTextFor(item) });
           playBtn.classList.remove('pulse');
           unlockNext();
         }
@@ -199,7 +223,7 @@ export default {
           unlockNext();
         }
 
-        playBtn.onclick = playKanaAudio;
+        playBtn.onclick = playItemAudio;
         if (anchorWordBtn) {
           anchorWordBtn.onclick = (e) => {
             e.stopPropagation();
@@ -213,9 +237,9 @@ export default {
           };
         }
 
-        // Tự động phát âm chữ kana trước, sau đó phát luôn từ vựng ví dụ cho bé nghe
         setTimeout(async () => {
-          await playKanaAudio();
+          if (isExited) return;
+          await playItemAudio();
           if (anchorWord && !isExited) {
             setTimeout(playAnchorWordAudio, 400);
           }
@@ -229,22 +253,19 @@ export default {
         };
       }
 
-      // GIAI ĐOẠN 2: Mini-check 3 lựa chọn cho từng chữ vừa học
       let checkIndex = 0;
 
       async function showMiniCheck(index) {
         if (isExited) return;
         if (index >= lessonKanaIds.length) {
-          // Hoàn thành cả 2 giai đoạn!
           finishGame();
           return;
         }
 
         const targetId = lessonKanaIds[index];
-        const targetKana = data.kanaById[targetId];
+        const targetItem = data.kanaById[targetId];
 
-        // Lấy 2 đáp án nhiễu từ các chữ trong bài hoặc các chữ đã học
-        const allPool = Array.from(new Set([...lessonKanaIds, ...data.taughtKanaIds(lesson.order)]));
+        const allPool = Array.from(new Set([...lessonKanaIds, ...data.taughtKanaIds(lesson.order, track)]));
         const distractors = ctx.srs.makeDistractors(targetId, allPool, 2, 'kana', rng, data);
         const choices = rng.shuffle([targetId, ...distractors]);
 
@@ -255,13 +276,14 @@ export default {
           <div class="game-container meet-check-game">
             ${renderHeader(lessonKanaIds.length + index, lessonKanaIds.length * 2)}
             <div class="question-instruction">
-              <span class="instruction-text">Bé hãy chọn chữ:</span>
+              <span class="instruction-text">${isKanjiTrack ? 'Bé hãy chọn chữ Kanji đúng:' : 'Bé hãy chọn chữ:'}</span>
               <button class="btn-audio-replay" id="btn-replay" aria-label="Nghe lại">🔊</button>
             </div>
 
             <div class="target-prompt">
-              <span class="prompt-speaker-icon">👂</span>
-              <span class="prompt-hint-romaji">${settings.romaji ? targetKana.romaji : '???'}</span>
+              ${isKanjiTrack
+                ? `<span class="prompt-kanji-hint">${targetItem.emoji || '✨'} ${targetItem.meaning_vi}</span>`
+                : `<span class="prompt-speaker-icon">👂</span><span class="prompt-hint-romaji">${settings.romaji ? targetItem.romaji : '???'}</span>`}
             </div>
 
             <div class="choices-grid choices-3">
@@ -282,8 +304,9 @@ export default {
         const replayBtn = root.querySelector('#btn-replay');
         async function playTargetVoice() {
           replayBtn.classList.add('pulse');
-          const path = audio.audioFor('kana', targetKana);
-          await audio.play(path, { fallbackText: targetKana.char });
+          const kind = isKanjiTrack ? 'kanji' : 'kana';
+          const path = audio.audioFor(kind, targetItem);
+          await audio.play(path, { fallbackText: audio.ttsTextFor(targetItem) });
           replayBtn.classList.remove('pulse');
         }
 
@@ -305,7 +328,6 @@ export default {
               answers.push({ kind: 'kana', id: targetId, correct: isFirstTryCorrect });
               progress.recordAnswer('kana', targetId, isFirstTryCorrect, data.config.mastery);
 
-              // Hiện ngay bong bóng khen ngợi マイちゃん và phát âm thanh tiếng Nhật
               const phrase = audio.getPraisePhrase(data);
               let praisePromise = Promise.resolve();
               if (phrase) {
@@ -313,7 +335,6 @@ export default {
                 praisePromise = audio.play(audio.audioFor('ui', phrase), { fallbackText: phrase.text });
               }
 
-              // Đợi lời khen phát xong hoàn toàn + nghỉ nhẹ 400ms rồi mới chuyển sang câu hỏi tiếp theo
               praisePromise.then(() => {
                 setTimeout(() => {
                   if (!isExited) {
@@ -328,7 +349,6 @@ export default {
               btn.classList.add('shake', 'wrong');
               audio.playSfx('wrong');
 
-              // Hiện ngay bong bóng động viên マイちゃん và phát âm thanh tiếng Nhật
               const phrase = audio.getEncouragePhrase(data);
               if (phrase) {
                 UI.showCheerBubble(phrase.text, phrase.vi, 'yawn');
@@ -339,7 +359,6 @@ export default {
                 setTimeout(playTargetVoice, 200);
               }
 
-              // Sau 2 lần sai: tự động tô gợi ý đáp án đúng
               if (wrongCountForThisQuestion >= 2) {
                 choiceBtns.forEach(b => {
                   if (b.dataset.id === targetId) {
@@ -363,7 +382,6 @@ export default {
 
       function finishGame() {
         cleanup();
-        // Tính sao theo luật: sai <= 1: 3 sao; sai <= 3: 2 sao; còn lại: 1 sao
         let stars = 1;
         if (totalWrong <= 1) stars = 3;
         else if (totalWrong <= 3) stars = 2;
@@ -376,7 +394,6 @@ export default {
         });
       }
 
-      // Khởi động thẻ đầu tiên
       showCard(0);
     });
   }

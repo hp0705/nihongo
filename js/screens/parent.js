@@ -1,6 +1,7 @@
 /**
  * js/screens/parent.js
- * Vùng Phụ Huynh: Theo dõi tiến độ SRS từng chữ/từ, cài đặt hiển thị, sao lưu & phục hồi dữ liệu.
+ * Vùng Phụ Huynh: Theo dõi tiến độ SRS theo 3 tuyến (Hiragana, Katakana, Kanji Lớp 1),
+ * cài đặt hiển thị, sao lưu & phục hồi dữ liệu.
  */
 
 export default {
@@ -8,28 +9,33 @@ export default {
     root.innerHTML = '';
 
     const settings = progress.getSettings();
-    const taughtKanaIds = data.taughtKanaIds(999);
-    const allReadableWords = data.readableWords(999);
     const missingAudioList = audio.getMissingFiles();
 
-    let currentFilter = 'all'; // 'all' hoặc 'needs_review'
+    let currentFilter = 'all'; // 'all' | 'needs_review'
+    let currentTrack = settings.active_track || 'hiragana';
 
     function renderContent() {
       const today = new Date().toISOString().slice(0, 10);
+      const trackKanaIds = data.taughtKanaIds(999, currentTrack);
+      const trackWords = currentTrack === 'kanji' ? [] : data.readableWords(999, currentTrack);
 
-      // Lọc danh sách chữ
-      const filteredKana = taughtKanaIds.filter(id => {
+      const filteredKana = trackKanaIds.filter(id => {
         if (currentFilter === 'all') return true;
         const entry = progress.getKana(id);
         return entry.box < 2 || (entry.due && entry.due <= today) || entry.wrong > entry.correct;
       });
 
-      // Lọc danh sách từ
-      const filteredWords = allReadableWords.filter(w => {
+      const filteredWords = trackWords.filter(w => {
         if (currentFilter === 'all') return true;
         const entry = progress.getWord(w.id);
         return entry.box < 2 || (entry.due && entry.due <= today) || entry.wrong > entry.correct;
       });
+
+      const trackTitleMap = {
+        hiragana: 'Chữ cái Hiragana',
+        katakana: 'Chữ cái Katakana',
+        kanji: 'Chữ Kanji Lớp 1'
+      };
 
       root.innerHTML = `
         <div class="screen-parent">
@@ -46,7 +52,7 @@ export default {
             <!-- TAB 1: Cài đặt hiển thị & học tập -->
             <section class="parent-card">
               <h3 class="card-section-title">⚙️ Cài Đặt Chung</h3>
-              
+
               <div class="setting-row">
                 <div class="setting-info">
                   <div class="setting-name">Mở khoá tự do tất cả các ga</div>
@@ -83,7 +89,7 @@ export default {
               <div class="setting-row">
                 <div class="setting-info">
                   <div class="setting-name">Giọng đọc dự phòng trình duyệt (Web Speech)</div>
-                  <div class="setting-desc">Dùng tạm khi thiếu file âm thanh mp3 (mặc định tắt)</div>
+                  <div class="setting-desc">Tự động đọc bằng giọng máy nếu thiếu file mp3</div>
                 </div>
                 <label class="toggle-switch">
                   <input type="checkbox" id="toggle-speech-fallback" ${settings.speech_fallback ? 'checked' : ''}>
@@ -111,12 +117,18 @@ export default {
               <div class="srs-table-header">
                 <h3 class="card-section-title">📊 Tiến Độ Ghi Nhớ Của Bé</h3>
                 <div class="srs-filter-buttons">
-                  <button class="filter-btn ${currentFilter === 'all' ? 'active' : ''}" id="filter-all">Tất cả (${taughtKanaIds.length + allReadableWords.length})</button>
+                  <button class="filter-btn ${currentFilter === 'all' ? 'active' : ''}" id="filter-all">Tất cả</button>
                   <button class="filter-btn ${currentFilter === 'needs_review' ? 'active' : ''}" id="filter-review">Cần ôn tập</button>
                 </div>
               </div>
 
-              <div class="srs-section-subtitle">Chữ cái Hiragana (${filteredKana.length})</div>
+              <div class="parent-track-tabs">
+                <button class="filter-btn ${currentTrack === 'hiragana' ? 'active' : ''}" data-parent-track="hiragana">🌸 Hiragana (${data.hiraganaList.length})</button>
+                <button class="filter-btn ${currentTrack === 'katakana' ? 'active' : ''}" data-parent-track="katakana">🚀 Katakana (${data.katakanaList.length})</button>
+                <button class="filter-btn ${currentTrack === 'kanji' ? 'active' : ''}" data-parent-track="kanji">🏯 Kanji Lớp 1 (${data.kanjiList.length})</button>
+              </div>
+
+              <div class="srs-section-subtitle">${trackTitleMap[currentTrack]} (${filteredKana.length})</div>
               <div class="srs-items-grid">
                 ${filteredKana.map(id => {
                   const k = data.kanaById[id];
@@ -134,26 +146,28 @@ export default {
                 }).join('')}
               </div>
 
-              <div class="srs-section-subtitle" style="margin-top: 20px;">Từ vựng (${filteredWords.length})</div>
-              <div class="srs-items-grid">
-                ${filteredWords.map(w => {
-                  const e = progress.getWord(w.id);
-                  const boxColor = ['#ef4444', '#f59e0b', '#3b82f6', '#10b981'][e.box || 0];
-                  return `
-                    <div class="srs-badge" style="border-left: 6px solid ${boxColor}">
-                      <div class="srs-word-info">
-                        <span class="srs-emoji">${w.emoji || '✨'}</span>
-                        <span class="srs-word">${w.word}</span>
-                        <span class="srs-vi">(${w.vi})</span>
+              ${trackWords.length > 0 ? `
+                <div class="srs-section-subtitle" style="margin-top: 20px;">Từ vựng ${currentTrack} (${filteredWords.length})</div>
+                <div class="srs-items-grid">
+                  ${filteredWords.map(w => {
+                    const e = progress.getWord(w.id);
+                    const boxColor = ['#ef4444', '#f59e0b', '#3b82f6', '#10b981'][e.box || 0];
+                    return `
+                      <div class="srs-badge" style="border-left: 6px solid ${boxColor}">
+                        <div class="srs-word-info">
+                          <span class="srs-emoji">${w.emoji || '✨'}</span>
+                          <span class="srs-word">${w.word}</span>
+                          <span class="srs-vi">(${w.vi})</span>
+                        </div>
+                        <div class="srs-meta">
+                          <span class="srs-box-tag" style="background: ${boxColor}">Hộp ${e.box || 0}/3</span>
+                          <span class="srs-counts">✓${e.correct || 0} ✗${e.wrong || 0}</span>
+                        </div>
                       </div>
-                      <div class="srs-meta">
-                        <span class="srs-box-tag" style="background: ${boxColor}">Hộp ${e.box || 0}/3</span>
-                        <span class="srs-counts">✓${e.correct || 0} ✗${e.wrong || 0}</span>
-                      </div>
-                    </div>
-                  `;
-                }).join('')}
-              </div>
+                    `;
+                  }).join('')}
+                </div>
+              ` : ''}
             </section>
 
             <!-- TAB 3: Quản lý dữ liệu & Sao lưu -->
@@ -182,7 +196,7 @@ export default {
             <!-- TAB 4: Thông tin phiên bản & Kiểm tra âm thanh -->
             <section class="parent-card">
               <h3 class="card-section-title">ℹ️ Thông Tin Ứng Dụng</h3>
-              <p>Phiên bản nội dung: <strong>${data.raw.lessons.version || '0.1.0'}</strong></p>
+              <p>Phiên bản nội dung: <strong>${data.raw.lessons.version || '2.0.0'}</strong> (71 Hiragana · 71 Katakana · 80 Kanji Lớp 1 · 218 từ vựng · 60 ga)</p>
               <button class="btn-secondary" id="btn-check-update" style="margin-top: 8px;">
                 🔄 Kiểm tra cập nhật nội dung
               </button>
@@ -197,7 +211,7 @@ export default {
                 </div>
               ` : `
                 <p style="margin-top: 12px; color: #16a34a; font-size: 0.95rem;">
-                  ✅ Toàn bộ 118 file âm thanh tiếng Nhật chuẩn (Nanami) đã sẵn sàng.
+                  ✅ Toàn bộ hệ thống âm thanh tiếng Nhật chuẩn (Nanami) đã sẵn sàng.
                 </p>
               `}
             </section>
@@ -209,13 +223,11 @@ export default {
     }
 
     function bindEvents() {
-      // Quay lại màn hình chính
       root.querySelector('#btn-parent-back').onclick = () => {
         audio.playSfx('click');
         navigate('#/home');
       };
 
-      // Đổi cài đặt
       const toggleUnlockAll = root.querySelector('#toggle-unlock-all');
       if (toggleUnlockAll) {
         toggleUnlockAll.onchange = () => {
@@ -252,7 +264,6 @@ export default {
         };
       }
 
-      // Bộ lọc SRS
       const filterAllBtn = root.querySelector('#filter-all');
       const filterRevBtn = root.querySelector('#filter-review');
       if (filterAllBtn && filterRevBtn) {
@@ -266,7 +277,13 @@ export default {
         };
       }
 
-      // Xuất tiến độ
+      root.querySelectorAll('[data-parent-track]').forEach(btn => {
+        btn.onclick = () => {
+          currentTrack = btn.dataset.parentTrack;
+          renderContent();
+        };
+      });
+
       const exportBtn = root.querySelector('#btn-export-data');
       if (exportBtn) {
         exportBtn.onclick = () => {
@@ -282,7 +299,6 @@ export default {
         };
       }
 
-      // Nhập tiến độ
       const importInput = root.querySelector('#input-import-file');
       if (importInput) {
         importInput.onchange = async (e) => {
@@ -303,7 +319,6 @@ export default {
         };
       }
 
-      // Xoá tiến độ
       const resetBtn = root.querySelector('#btn-reset-data');
       if (resetBtn) {
         resetBtn.onclick = () => {
@@ -317,7 +332,6 @@ export default {
         };
       }
 
-      // Kiểm tra cập nhật
       const checkUpdateBtn = root.querySelector('#btn-check-update');
       const updateMsg = root.querySelector('#update-msg');
       if (checkUpdateBtn && updateMsg) {

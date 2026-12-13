@@ -1,6 +1,6 @@
 /**
  * js/games/bubble_pop.js
- * Trò 3: "Bóng bay chữ" - giải toả căng thẳng, nhận diện nhanh mặt chữ kana.
+ * Trò 3: "Bóng bay chữ" - nhận diện nhanh mặt chữ Hiragana, Katakana và Kanji Lớp 1.
  */
 
 import { UI } from '../core/ui.js';
@@ -12,9 +12,11 @@ export default {
     const { data, audio, progress, srs, rng, root, lesson, level = 1, onExit } = ctx;
     root.innerHTML = '';
 
+    const track = lesson.track || 'hiragana';
+    const isKanjiTrack = track === 'kanji';
     const questionsCount = data.config?.session?.questions_per_game || 8;
-    const poolIds = data.taughtKanaIds(lesson.order);
-    const mustInclude = lesson.kana || [];
+    const poolIds = data.taughtKanaIds(lesson.order, track);
+    const mustInclude = data.getLessonItems(lesson);
 
     if (poolIds.length === 0) {
       return { stars: 3, correct: 0, wrong: 0, answers: [] };
@@ -88,7 +90,6 @@ export default {
           e.preventDefault();
           startTime = Date.now();
           fill.style.width = '0%';
-
           function step() {
             const elapsed = Date.now() - startTime;
             const pct = Math.min(100, (elapsed / 1000) * 100);
@@ -134,7 +135,6 @@ export default {
         const targetId = questions[idx];
         const targetKana = data.kanaById[targetId];
 
-        // Lấy danh sách đáp án nhiễu
         const distractors = srs.makeDistractors(targetId, poolIds, numBubbles - 1, 'kana', rng, data);
         const bubbleIds = rng.shuffle([targetId, ...distractors]);
 
@@ -144,10 +144,15 @@ export default {
         root.innerHTML = `
           <div class="game-container bubble-pop-game">
             ${renderHeader(idx, questions.length)}
-            
-            <div class="bubble-playfield" id="bubble-playfield">
-              <!-- Các quả bóng bay sẽ trôi nổi ở đây -->
-            </div>
+
+            ${isKanjiTrack ? `
+              <div class="bubble-kanji-hint">
+                <span>Tìm bóng chữ:</span>
+                <strong>${targetKana.emoji || '✨'} ${targetKana.meaning_vi}</strong>
+              </div>
+            ` : ''}
+
+            <div class="bubble-playfield" id="bubble-playfield"></div>
           </div>
         `;
 
@@ -158,8 +163,8 @@ export default {
 
         async function playTargetVoice() {
           if (replayHeaderBtn) replayHeaderBtn.classList.add('pulse');
-          const path = audio.audioFor('kana', targetKana);
-          await audio.play(path, { fallbackText: targetKana.char });
+          const path = audio.audioFor(isKanjiTrack ? 'kanji' : 'kana', targetKana);
+          await audio.play(path, { fallbackText: audio.ttsTextFor(targetKana) });
           if (replayHeaderBtn) replayHeaderBtn.classList.remove('pulse');
         }
 
@@ -170,10 +175,8 @@ export default {
           };
         }
 
-        // Tự động phát âm thanh câu hỏi
         setTimeout(playTargetVoice, 200);
 
-        // Reset timer 8s không chạm thì gợi ý
         function resetIdleTimer() {
           if (idleTimer) clearTimeout(idleTimer);
           idleTimer = setTimeout(() => {
@@ -189,7 +192,6 @@ export default {
         }
         resetIdleTimer();
 
-        // Khởi tạo các quả bóng bay
         const fieldWidth = playfield.clientWidth || 360;
         const fieldHeight = playfield.clientHeight || 450;
         const bubbleColors = ['#f43f5e', '#0ea5e9', '#10b981', '#f59e0b', '#8b5cf6', '#ec4899', '#06b6d4'];
@@ -226,7 +228,6 @@ export default {
           };
         });
 
-        // Bắt sự kiện chạm bóng
         bubbles.forEach(b => {
           b.el.addEventListener('pointerdown', (e) => {
             e.preventDefault();
@@ -245,7 +246,6 @@ export default {
               answers.push({ kind: 'kana', id: targetId, correct: isFirstTry });
               progress.recordAnswer('kana', targetId, isFirstTry, data.config.mastery);
 
-              // Hiện ngay bong bóng khen ngợi マイちゃん và phát âm thanh tiếng Nhật
               const phrase = audio.getPraisePhrase(data);
               let praisePromise = Promise.resolve();
               if (phrase) {
@@ -255,7 +255,6 @@ export default {
 
               if (idleTimer) clearTimeout(idleTimer);
 
-              // Đợi lời khen phát xong hoàn toàn + nghỉ nhẹ 400ms rồi mới chuyển sang câu hỏi tiếp theo
               praisePromise.then(() => {
                 setTimeout(() => {
                   if (animFrameId) cancelAnimationFrame(animFrameId);
@@ -271,7 +270,6 @@ export default {
               audio.playSfx('wrong');
               b.el.classList.add('bubble-shake');
 
-              // Hiện ngay bong bóng động viên マイちゃん và phát âm thanh tiếng Nhật
               const phrase = audio.getEncouragePhrase(data);
               if (phrase) {
                 UI.showCheerBubble(phrase.text, phrase.vi, 'yawn');
@@ -296,7 +294,6 @@ export default {
           });
         });
 
-        // Vòng lặp vật lý trôi bóng nhẹ nhàng
         let lastTime = performance.now();
         function loop(now) {
           if (isExited || isQuestionDone) return;
@@ -309,17 +306,13 @@ export default {
 
             bubbles.forEach(b => {
               if (b.popped) return;
-
               b.y += b.vy * 60 * dt;
               b.x += b.vx * 60 * dt;
 
-              // Chạm mép trên thì quay lại dưới
               if (b.y < -b.size) {
                 b.y = curHeight + 20;
                 b.x = rng.random() * (curWidth - b.size - 20) + 10;
               }
-
-              // Chạm mép trái/phải thì bật lại
               if (b.x < 5) {
                 b.x = 5;
                 b.vx = Math.abs(b.vx);

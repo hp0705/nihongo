@@ -1,10 +1,12 @@
 {
-  "version": "0.1.0",
-  "note": "Thứ tự học và trò chơi. Thêm bài mới = thêm 1 mục vào 'lessons', không cần sửa code.",
+  "version": "2.0.0",
+  "note": "60 ga học tập chia thành 3 tuyến: Hiragana (20), Katakana (20), Kanji Lớp 1 (20). Mọi bài đều có mục Tập viết (write).",
   "lessons": [
     {
       "id": "L1",
       "order": 1,
+      "track": "hiragana",
+      "chapter": "basic1",
       "type": "new",
       "title_vi": "Ga Tokyo: hàng A",
       "station": {
@@ -27,6 +29,7 @@
       ],
       "games": [
         "meet",
+        "write",
         "listen_pick",
         "bubble_pop",
         "word_builder"
@@ -35,6 +38,8 @@
     {
       "id": "L2",
       "order": 2,
+      "track": "hiragana",
+      "chapter": "basic1",
       "type": "new",
       "title_vi": "Ga Kyoto: hàng KA",
       "station": {
@@ -57,6 +62,7 @@
       ],
       "games": [
         "meet",
+        "write",
         "listen_pick",
         "bubble_pop",
         "karuta",
@@ -66,6 +72,8 @@
     {
       "id": "R1",
       "order": 3,
+      "track": "hiragana",
+      "chapter": "basic1",
       "type": "review",
       "title_vi": "Ga Nagoya: ôn tập",
       "station": {
@@ -77,6 +85,7 @@
         "L2"
       ],
       "games": [
+        "write",
         "listen_pick",
         "bubble_pop",
         "karuta",
@@ -86,6 +95,8 @@
     {
       "id": "L3",
       "order": 4,
+      "track": "hiragana",
+      "chapter": "basic1",
       "type": "new",
       "title_vi": "Ga Osaka: hàng SA",
       "station": {
@@ -108,6 +119,7 @@
       ],
       "games": [
         "meet",
+        "write",
         "listen_pick",
         "bubble_pop",
         "karuta",
@@ -117,6 +129,8 @@
     {
       "id": "L4",
       "order": 5,
+      "track": "hiragana",
+      "chapter": "basic1",
       "type": "new",
       "title_vi": "Ga Sapporo: hàng TA",
       "station": {
@@ -139,6 +153,7 @@
       ],
       "games": [
         "meet",
+        "write",
         "listen_pick",
         "bubble_pop",
         "karuta",
@@ -148,6 +163,8 @@
     {
       "id": "R2",
       "order": 6,
+      "track": "hiragana",
+      "chapter": "basic1",
       "type": "review",
       "title_vi": "Ga Hiroshima: ôn tập lớn",
       "station": {
@@ -161,6 +178,1617 @@
         "L4"
       ],
       "games": [
+        "write",
+        "listen_pick",
+        "bubble_pop",
+        "karuta",
+        "word_builder"
+      ]
+    },
+    {
+      "id": "L5",
+      "order": 7,
+      "track": "hiragana",
+      "chapter": "basic2",
+      "type": "new",
+      "title_vi": "Ga Nara: hàng NA",
+      "station": {
+        "name": "Nara",
+        "emoji": "🦌"
+      },
+      "kana": [
+        "h_na",
+        "h_ni",
+        "h_nu",
+        "h_ne",
+        "h_no"
+      ],
+      "intro_words": [
+        "w_nashi",
+        "w_niji",
+        "w_nuigurumi",
+        "w_neko",
+        "w_nori"
+      ],
+      "games": [
+        "meet",
+        "write",
+        "listen_pick",
+        "bubble_pop",
+        "karuta",
+        "word_builder"
+      ]
+    },
+    {
+      "id": "L6",
+      "order": 8,
+      "track": "hiragana",
+      "chapter": "basic2",
+      "type": "new",
+      "title_vi": "Ga Hakone: hàng HA",
+      "station": {
+        "name": "Hakone",
+        "emoji": "🗻"
+      },
+      "kana": [
+        "h_ha",
+        "h_hi",
+        "h_fu",
+        "h_he",
+        "h_ho"
+      ],
+      "intro_words": [
+        "w_hana",
+        "w_hikouki",
+        "w_fune",
+        "w_hebi",
+        "w_hoshi"
+      ],
+      "games": [
+        "meet",
+        "write",
+        "listen_pick",
+        "bubble_pop",
+        "karuta",
+        "word_builder"
+      ]
+    },
+    {
+      "id": "R3",
+      "order": 9,
+      "track": "hiragana",
+      "chapter": "basic2",
+      "type": "review",
+      "title_vi": "Ga Kobe: ôn tập chặng 2",
+      "station": {
+        "name": "Kobe",
+        "emoji": "🚢"
+      },
+      "review_of": [
+        "L5",
+        "L6"
+      ],
+      "games": [
+        "write",
+        "listen_pick",
+        "bubble_pop",
+        "karuta",
+        "word_builder"
+      ]
+    },
+    {
+      "id": "L7",
+      "order": 10,
+      "track": "hiragana",
+      "chapter": "basic2",
+      "type": "new",
+      "title_vi": "Ga Sendai: hàng MA",
+      "station": {
+        "name": "Sendai",
+        "emoji": "🎋"
+      },
+      "kana": [
+        "h_ma",
+        "h_mi",
+        "h_mu",
+        "h_me",
+        "h_mo"
+      ],
+      "intro_words": [
+        "w_makura",
+        "w_mikan",
+        "w_mushi",
+        "w_me",
+        "w_momo"
+      ],
+      "games": [
+        "meet",
+        "write",
+        "listen_pick",
+        "bubble_pop",
+        "karuta",
+        "word_builder"
+      ]
+    },
+    {
+      "id": "L8",
+      "order": 11,
+      "track": "hiragana",
+      "chapter": "basic2",
+      "type": "new",
+      "title_vi": "Ga Nikko: hàng YA",
+      "station": {
+        "name": "Nikko",
+        "emoji": "🐒"
+      },
+      "kana": [
+        "h_ya",
+        "h_yu",
+        "h_yo"
+      ],
+      "intro_words": [
+        "w_yama",
+        "w_yuki",
+        "w_yoru"
+      ],
+      "games": [
+        "meet",
+        "write",
+        "listen_pick",
+        "bubble_pop",
+        "karuta",
+        "word_builder"
+      ]
+    },
+    {
+      "id": "L9",
+      "order": 12,
+      "track": "hiragana",
+      "chapter": "basic2",
+      "type": "new",
+      "title_vi": "Ga Kanazawa: hàng RA",
+      "station": {
+        "name": "Kanazawa",
+        "emoji": "🏮"
+      },
+      "kana": [
+        "h_ra",
+        "h_ri",
+        "h_ru",
+        "h_re",
+        "h_ro"
+      ],
+      "intro_words": [
+        "w_rakuda",
+        "w_ringo",
+        "w_iruka",
+        "w_reizouko",
+        "w_rousoku"
+      ],
+      "games": [
+        "meet",
+        "write",
+        "listen_pick",
+        "bubble_pop",
+        "karuta",
+        "word_builder"
+      ]
+    },
+    {
+      "id": "L10",
+      "order": 13,
+      "track": "hiragana",
+      "chapter": "basic2",
+      "type": "new",
+      "title_vi": "Ga Okinawa: WA・WO・N",
+      "station": {
+        "name": "Okinawa",
+        "emoji": "🌺"
+      },
+      "kana": [
+        "h_wa",
+        "h_wo",
+        "h_n"
+      ],
+      "intro_words": [
+        "w_wani",
+        "w_honwoyomu",
+        "w_hon"
+      ],
+      "games": [
+        "meet",
+        "write",
+        "listen_pick",
+        "bubble_pop",
+        "karuta",
+        "word_builder"
+      ]
+    },
+    {
+      "id": "R4",
+      "order": 14,
+      "track": "hiragana",
+      "chapter": "basic2",
+      "type": "review",
+      "title_vi": "Ga Yokohama: về đích 46 chữ!",
+      "station": {
+        "name": "Yokohama",
+        "emoji": "🎡"
+      },
+      "review_of": [
+        "L7",
+        "L8",
+        "L9",
+        "L10"
+      ],
+      "games": [
+        "write",
+        "listen_pick",
+        "bubble_pop",
+        "karuta",
+        "word_builder"
+      ]
+    },
+    {
+      "id": "L11",
+      "order": 15,
+      "track": "hiragana",
+      "chapter": "dakuten",
+      "type": "new",
+      "title_vi": "Ga Fukuoka: hàng GA",
+      "station": {
+        "name": "Fukuoka",
+        "emoji": "🍜"
+      },
+      "kana": [
+        "h_ga",
+        "h_gi",
+        "h_gu",
+        "h_ge",
+        "h_go"
+      ],
+      "intro_words": [
+        "w_gaka",
+        "w_usagi",
+        "w_gumi",
+        "w_kage",
+        "w_tamago"
+      ],
+      "games": [
+        "meet",
+        "write",
+        "listen_pick",
+        "bubble_pop",
+        "karuta",
+        "word_builder"
+      ]
+    },
+    {
+      "id": "L12",
+      "order": 16,
+      "track": "hiragana",
+      "chapter": "dakuten",
+      "type": "new",
+      "title_vi": "Ga Nagasaki: hàng ZA",
+      "station": {
+        "name": "Nagasaki",
+        "emoji": "🚋"
+      },
+      "kana": [
+        "h_za",
+        "h_ji",
+        "h_zu",
+        "h_ze",
+        "h_zo"
+      ],
+      "intro_words": [
+        "w_zarigani",
+        "w_kujira",
+        "w_nezumi",
+        "w_kaze",
+        "w_zou"
+      ],
+      "games": [
+        "meet",
+        "write",
+        "listen_pick",
+        "bubble_pop",
+        "karuta",
+        "word_builder"
+      ]
+    },
+    {
+      "id": "L13",
+      "order": 17,
+      "track": "hiragana",
+      "chapter": "dakuten",
+      "type": "new",
+      "title_vi": "Ga Kamakura: hàng DA",
+      "station": {
+        "name": "Kamakura",
+        "emoji": "🌊"
+      },
+      "kana": [
+        "h_da",
+        "h_di",
+        "h_du",
+        "h_de",
+        "h_do"
+      ],
+      "intro_words": [
+        "w_kudamono",
+        "w_chijimi",
+        "w_mikazuki",
+        "w_denwa",
+        "w_budou"
+      ],
+      "games": [
+        "meet",
+        "write",
+        "listen_pick",
+        "bubble_pop",
+        "karuta",
+        "word_builder"
+      ]
+    },
+    {
+      "id": "L14",
+      "order": 18,
+      "track": "hiragana",
+      "chapter": "dakuten",
+      "type": "new",
+      "title_vi": "Ga Nagano: hàng BA",
+      "station": {
+        "name": "Nagano",
+        "emoji": "🍎"
+      },
+      "kana": [
+        "h_ba",
+        "h_bi",
+        "h_bu",
+        "h_be",
+        "h_bo"
+      ],
+      "intro_words": [
+        "w_kaban",
+        "w_ebi",
+        "w_buta",
+        "w_nabe",
+        "w_boushi"
+      ],
+      "games": [
+        "meet",
+        "write",
+        "listen_pick",
+        "bubble_pop",
+        "karuta",
+        "word_builder"
+      ]
+    },
+    {
+      "id": "L15",
+      "order": 19,
+      "track": "hiragana",
+      "chapter": "dakuten",
+      "type": "new",
+      "title_vi": "Ga Shizuoka: hàng PA",
+      "station": {
+        "name": "Shizuoka",
+        "emoji": "🍵"
+      },
+      "kana": [
+        "h_pa",
+        "h_pi",
+        "h_pu",
+        "h_pe",
+        "h_po"
+      ],
+      "intro_words": [
+        "w_papa",
+        "w_enpitsu",
+        "w_tenpura",
+        "w_pen",
+        "w_tanpopo"
+      ],
+      "games": [
+        "meet",
+        "write",
+        "listen_pick",
+        "bubble_pop",
+        "karuta",
+        "word_builder"
+      ]
+    },
+    {
+      "id": "R5",
+      "order": 20,
+      "track": "hiragana",
+      "chapter": "dakuten",
+      "type": "review",
+      "title_vi": "Ga Narita: tốt nghiệp Hiragana!",
+      "station": {
+        "name": "Narita",
+        "emoji": "🏆"
+      },
+      "review_of": [
+        "L11",
+        "L12",
+        "L13",
+        "L14",
+        "L15"
+      ],
+      "games": [
+        "write",
+        "listen_pick",
+        "bubble_pop",
+        "karuta",
+        "word_builder"
+      ]
+    },
+    {
+      "id": "K1",
+      "order": 101,
+      "track": "katakana",
+      "chapter": "basic1",
+      "type": "new",
+      "title_vi": "Ga Không Gian: ア・イ・ウ・エ・オ",
+      "station": {
+        "name": "Trạm Vũ Trụ",
+        "emoji": "🛸"
+      },
+      "kana": [
+        "k_a",
+        "k_i",
+        "k_u",
+        "k_e",
+        "k_o"
+      ],
+      "intro_words": [
+        "wk_aisu",
+        "wk_ika",
+        "wk_usagi",
+        "wk_epuron",
+        "wk_orenji"
+      ],
+      "games": [
+        "meet",
+        "write",
+        "listen_pick",
+        "bubble_pop",
+        "word_builder"
+      ]
+    },
+    {
+      "id": "K2",
+      "order": 102,
+      "track": "katakana",
+      "chapter": "basic1",
+      "type": "new",
+      "title_vi": "Ga Robot: カ・キ・ク・ケ・コ",
+      "station": {
+        "name": "Xưởng Robot",
+        "emoji": "🤖"
+      },
+      "kana": [
+        "k_ka",
+        "k_ki",
+        "k_ku",
+        "k_ke",
+        "k_ko"
+      ],
+      "intro_words": [
+        "wk_kamera",
+        "wk_kirin",
+        "wk_kuma",
+        "wk_keeki",
+        "wk_koara"
+      ],
+      "games": [
+        "meet",
+        "write",
+        "listen_pick",
+        "bubble_pop",
+        "karuta",
+        "word_builder"
+      ]
+    },
+    {
+      "id": "KR1",
+      "order": 103,
+      "track": "katakana",
+      "chapter": "basic1",
+      "type": "review",
+      "title_vi": "Ga Sao Băng: ôn tập",
+      "station": {
+        "name": "Sao Băng",
+        "emoji": "🌠"
+      },
+      "review_of": [
+        "K1",
+        "K2"
+      ],
+      "games": [
+        "write",
+        "listen_pick",
+        "bubble_pop",
+        "karuta",
+        "word_builder"
+      ]
+    },
+    {
+      "id": "K3",
+      "order": 104,
+      "track": "katakana",
+      "chapter": "basic1",
+      "type": "new",
+      "title_vi": "Ga Thảo Cầm Viên: サ・シ・ス・セ・ソ",
+      "station": {
+        "name": "Sở Thú",
+        "emoji": "🦁"
+      },
+      "kana": [
+        "k_sa",
+        "k_shi",
+        "k_su",
+        "k_se",
+        "k_so"
+      ],
+      "intro_words": [
+        "wk_sarada",
+        "wk_shimauma",
+        "wk_suika",
+        "wk_seetaa",
+        "wk_sooda"
+      ],
+      "games": [
+        "meet",
+        "write",
+        "listen_pick",
+        "bubble_pop",
+        "karuta",
+        "word_builder"
+      ]
+    },
+    {
+      "id": "K4",
+      "order": 105,
+      "track": "katakana",
+      "chapter": "basic1",
+      "type": "new",
+      "title_vi": "Ga Bánh Ngọt: タ・チ・ツ・テ・ト",
+      "station": {
+        "name": "Tiệm Bánh",
+        "emoji": "🧁"
+      },
+      "kana": [
+        "k_ta",
+        "k_chi",
+        "k_tsu",
+        "k_te",
+        "k_to"
+      ],
+      "intro_words": [
+        "wk_takushii",
+        "wk_chiizu",
+        "wk_tsurii",
+        "wk_tesuto",
+        "wk_tomato"
+      ],
+      "games": [
+        "meet",
+        "write",
+        "listen_pick",
+        "bubble_pop",
+        "karuta",
+        "word_builder"
+      ]
+    },
+    {
+      "id": "KR2",
+      "order": 106,
+      "track": "katakana",
+      "chapter": "basic1",
+      "type": "review",
+      "title_vi": "Ga Cầu Vồng: ôn tập lớn",
+      "station": {
+        "name": "Cầu Vồng",
+        "emoji": "🌈"
+      },
+      "review_of": [
+        "K1",
+        "K2",
+        "K3",
+        "K4"
+      ],
+      "games": [
+        "write",
+        "listen_pick",
+        "bubble_pop",
+        "karuta",
+        "word_builder"
+      ]
+    },
+    {
+      "id": "K5",
+      "order": 107,
+      "track": "katakana",
+      "chapter": "basic2",
+      "type": "new",
+      "title_vi": "Ga Lớp Học: ナ・ニ・ヌ・ネ・ノ",
+      "station": {
+        "name": "Lớp Học",
+        "emoji": "📓"
+      },
+      "kana": [
+        "k_na",
+        "k_ni",
+        "k_nu",
+        "k_ne",
+        "k_no"
+      ],
+      "intro_words": [
+        "wk_naifu",
+        "wk_nitto",
+        "wk_nuudoru",
+        "wk_neko",
+        "wk_nooto"
+      ],
+      "games": [
+        "meet",
+        "write",
+        "listen_pick",
+        "bubble_pop",
+        "karuta",
+        "word_builder"
+      ]
+    },
+    {
+      "id": "K6",
+      "order": 108,
+      "track": "katakana",
+      "chapter": "basic2",
+      "type": "new",
+      "title_vi": "Ga Bầu Trời: ハ・ヒ・フ・ヘ・ホ",
+      "station": {
+        "name": "Sân Bay",
+        "emoji": "🚁"
+      },
+      "kana": [
+        "k_ha",
+        "k_hi",
+        "k_fu",
+        "k_he",
+        "k_ho"
+      ],
+      "intro_words": [
+        "wk_hamu",
+        "wk_himawari",
+        "wk_furuutsu",
+        "wk_herikoputaa",
+        "wk_hoteru"
+      ],
+      "games": [
+        "meet",
+        "write",
+        "listen_pick",
+        "bubble_pop",
+        "karuta",
+        "word_builder"
+      ]
+    },
+    {
+      "id": "KR3",
+      "order": 109,
+      "track": "katakana",
+      "chapter": "basic2",
+      "type": "review",
+      "title_vi": "Ga Đám Mây: ôn chặng 2",
+      "station": {
+        "name": "Đám Mây",
+        "emoji": "☁️"
+      },
+      "review_of": [
+        "K5",
+        "K6"
+      ],
+      "games": [
+        "write",
+        "listen_pick",
+        "bubble_pop",
+        "karuta",
+        "word_builder"
+      ]
+    },
+    {
+      "id": "K7",
+      "order": 110,
+      "track": "katakana",
+      "chapter": "basic2",
+      "type": "new",
+      "title_vi": "Ga Siêu Thị: マ・ミ・ム・メ・モ",
+      "station": {
+        "name": "Siêu Thị",
+        "emoji": "🛒"
+      },
+      "kana": [
+        "k_ma",
+        "k_mi",
+        "k_mu",
+        "k_me",
+        "k_mo"
+      ],
+      "intro_words": [
+        "wk_masuku",
+        "wk_miruku",
+        "wk_mushi",
+        "wk_meron",
+        "wk_monoreeru"
+      ],
+      "games": [
+        "meet",
+        "write",
+        "listen_pick",
+        "bubble_pop",
+        "karuta",
+        "word_builder"
+      ]
+    },
+    {
+      "id": "K8",
+      "order": 111,
+      "track": "katakana",
+      "chapter": "basic2",
+      "type": "new",
+      "title_vi": "Ga Cổ Tích: ヤ・ユ・ヨ",
+      "station": {
+        "name": "Đảo Cổ Tích",
+        "emoji": "🦄"
+      },
+      "kana": [
+        "k_ya",
+        "k_yu",
+        "k_yo"
+      ],
+      "intro_words": [
+        "wk_yashi",
+        "wk_yunikoon",
+        "wk_yotto"
+      ],
+      "games": [
+        "meet",
+        "write",
+        "listen_pick",
+        "bubble_pop",
+        "karuta",
+        "word_builder"
+      ]
+    },
+    {
+      "id": "K9",
+      "order": 112,
+      "track": "katakana",
+      "chapter": "basic2",
+      "type": "new",
+      "title_vi": "Ga Rừng Xanh: ラ・リ・ル・レ・ロ",
+      "station": {
+        "name": "Rừng Xanh",
+        "emoji": "🌴"
+      },
+      "kana": [
+        "k_ra",
+        "k_ri",
+        "k_ru",
+        "k_re",
+        "k_ro"
+      ],
+      "intro_words": [
+        "wk_raion",
+        "wk_ringo",
+        "wk_ruuru",
+        "wk_remon",
+        "wk_robotto"
+      ],
+      "games": [
+        "meet",
+        "write",
+        "listen_pick",
+        "bubble_pop",
+        "karuta",
+        "word_builder"
+      ]
+    },
+    {
+      "id": "K10",
+      "order": 113,
+      "track": "katakana",
+      "chapter": "basic2",
+      "type": "new",
+      "title_vi": "Ga Hải Dương: ワ・ヲ・ン",
+      "station": {
+        "name": "Thủy Cung",
+        "emoji": "🐳"
+      },
+      "kana": [
+        "k_wa",
+        "k_wo",
+        "k_n"
+      ],
+      "intro_words": [
+        "wk_wani",
+        "wk_pan"
+      ],
+      "games": [
+        "meet",
+        "write",
+        "listen_pick",
+        "bubble_pop",
+        "karuta",
+        "word_builder"
+      ]
+    },
+    {
+      "id": "KR4",
+      "order": 114,
+      "track": "katakana",
+      "chapter": "basic2",
+      "type": "review",
+      "title_vi": "Ga Mặt Trăng: về đích 46 Katakana!",
+      "station": {
+        "name": "Mặt Trăng",
+        "emoji": "🌙"
+      },
+      "review_of": [
+        "K7",
+        "K8",
+        "K9",
+        "K10"
+      ],
+      "games": [
+        "write",
+        "listen_pick",
+        "bubble_pop",
+        "karuta",
+        "word_builder"
+      ]
+    },
+    {
+      "id": "K11",
+      "order": 115,
+      "track": "katakana",
+      "chapter": "dakuten",
+      "type": "new",
+      "title_vi": "Ga Âm Nhạc: ガ・ギ・グ・ゲ・ゴ",
+      "station": {
+        "name": "Sân Khấu",
+        "emoji": "🎸"
+      },
+      "kana": [
+        "k_ga",
+        "k_gi",
+        "k_gu",
+        "k_ge",
+        "k_go"
+      ],
+      "intro_words": [
+        "wk_garasu",
+        "wk_gitaa",
+        "wk_gumi",
+        "wk_geemu",
+        "wk_gorira"
+      ],
+      "games": [
+        "meet",
+        "write",
+        "listen_pick",
+        "bubble_pop",
+        "karuta",
+        "word_builder"
+      ]
+    },
+    {
+      "id": "K12",
+      "order": 116,
+      "track": "katakana",
+      "chapter": "dakuten",
+      "type": "new",
+      "title_vi": "Ga Thời Trang: ザ・ジ・ズ・ゼ・ゾ",
+      "station": {
+        "name": "Cửa Hàng",
+        "emoji": "👖"
+      },
+      "kana": [
+        "k_za",
+        "k_ji",
+        "k_zu",
+        "k_ze",
+        "k_zo"
+      ],
+      "intro_words": [
+        "wk_zarigani",
+        "wk_jiinzu",
+        "wk_zubon",
+        "wk_zerii",
+        "wk_zou"
+      ],
+      "games": [
+        "meet",
+        "write",
+        "listen_pick",
+        "bubble_pop",
+        "karuta",
+        "word_builder"
+      ]
+    },
+    {
+      "id": "K13",
+      "order": 117,
+      "track": "katakana",
+      "chapter": "dakuten",
+      "type": "new",
+      "title_vi": "Ga Lễ Hội: ダ・ヂ・ヅ・デ・ド",
+      "station": {
+        "name": "Công Viên",
+        "emoji": "🎡"
+      },
+      "kana": [
+        "k_da",
+        "k_di",
+        "k_du",
+        "k_de",
+        "k_do"
+      ],
+      "intro_words": [
+        "wk_dansu",
+        "wk_chijimi",
+        "wk_mikazuki",
+        "wk_dezaato",
+        "wk_doa"
+      ],
+      "games": [
+        "meet",
+        "write",
+        "listen_pick",
+        "bubble_pop",
+        "karuta",
+        "word_builder"
+      ]
+    },
+    {
+      "id": "K14",
+      "order": 118,
+      "track": "katakana",
+      "chapter": "dakuten",
+      "type": "new",
+      "title_vi": "Ga Bãi Biển: バ・ビ・ブ・ベ・ボ",
+      "station": {
+        "name": "Bãi Biển",
+        "emoji": "🏖️"
+      },
+      "kana": [
+        "k_ba",
+        "k_bi",
+        "k_bu",
+        "k_be",
+        "k_bo"
+      ],
+      "intro_words": [
+        "wk_banana",
+        "wk_biichi",
+        "wk_budou",
+        "wk_beddo",
+        "wk_booru"
+      ],
+      "games": [
+        "meet",
+        "write",
+        "listen_pick",
+        "bubble_pop",
+        "karuta",
+        "word_builder"
+      ]
+    },
+    {
+      "id": "K15",
+      "order": 119,
+      "track": "katakana",
+      "chapter": "dakuten",
+      "type": "new",
+      "title_vi": "Ga Bưu Điện: パ・ピ・プ・ペ・ポ",
+      "station": {
+        "name": "Bưu Điện",
+        "emoji": "📮"
+      },
+      "kana": [
+        "k_pa",
+        "k_pi",
+        "k_pu",
+        "k_pe",
+        "k_po"
+      ],
+      "intro_words": [
+        "wk_panda",
+        "wk_piano",
+        "wk_puuru",
+        "wk_pen",
+        "wk_posuto"
+      ],
+      "games": [
+        "meet",
+        "write",
+        "listen_pick",
+        "bubble_pop",
+        "karuta",
+        "word_builder"
+      ]
+    },
+    {
+      "id": "KR5",
+      "order": 120,
+      "track": "katakana",
+      "chapter": "dakuten",
+      "type": "review",
+      "title_vi": "Ga Ngân Hà: tốt nghiệp Katakana!",
+      "station": {
+        "name": "Ngân Hà",
+        "emoji": "🏅"
+      },
+      "review_of": [
+        "K11",
+        "K12",
+        "K13",
+        "K14",
+        "K15"
+      ],
+      "games": [
+        "write",
+        "listen_pick",
+        "bubble_pop",
+        "karuta",
+        "word_builder"
+      ]
+    },
+    {
+      "id": "J1",
+      "order": 201,
+      "track": "kanji",
+      "chapter": "numbers",
+      "type": "new",
+      "title_vi": "Ga Đếm Số 1: 一・二・三・四・五",
+      "station": {
+        "name": "Đếm 1–5",
+        "emoji": "1️⃣"
+      },
+      "kana": [
+        "kj_ichi",
+        "kj_ni",
+        "kj_san",
+        "kj_yon",
+        "kj_go"
+      ],
+      "intro_words": [],
+      "games": [
+        "meet",
+        "write",
+        "listen_pick",
+        "bubble_pop",
+        "karuta",
+        "word_builder"
+      ]
+    },
+    {
+      "id": "J2",
+      "order": 202,
+      "track": "kanji",
+      "chapter": "numbers",
+      "type": "new",
+      "title_vi": "Ga Đếm Số 2: 六・七・八・九・十",
+      "station": {
+        "name": "Đếm 6–10",
+        "emoji": "🔟"
+      },
+      "kana": [
+        "kj_roku",
+        "kj_nana",
+        "kj_hachi",
+        "kj_kyuu",
+        "kj_juu"
+      ],
+      "intro_words": [],
+      "games": [
+        "meet",
+        "write",
+        "listen_pick",
+        "bubble_pop",
+        "karuta",
+        "word_builder"
+      ]
+    },
+    {
+      "id": "J3",
+      "order": 203,
+      "track": "kanji",
+      "chapter": "numbers",
+      "type": "new",
+      "title_vi": "Ga Cửa Hàng: 百・千・円・年・名",
+      "station": {
+        "name": "Số Lớn",
+        "emoji": "💴"
+      },
+      "kana": [
+        "kj_hyaku",
+        "kj_sen",
+        "kj_en",
+        "kj_nen",
+        "kj_na"
+      ],
+      "intro_words": [],
+      "games": [
+        "meet",
+        "write",
+        "listen_pick",
+        "bubble_pop",
+        "karuta",
+        "word_builder"
+      ]
+    },
+    {
+      "id": "JR1",
+      "order": 204,
+      "track": "kanji",
+      "chapter": "numbers",
+      "type": "review",
+      "title_vi": "Ga Thử Thách 1: ôn Số & Tên",
+      "station": {
+        "name": "Ôn Số Đếm",
+        "emoji": "🎯"
+      },
+      "review_of": [
+        "J1",
+        "J2",
+        "J3"
+      ],
+      "games": [
+        "write",
+        "listen_pick",
+        "bubble_pop",
+        "karuta",
+        "word_builder"
+      ]
+    },
+    {
+      "id": "J4",
+      "order": 205,
+      "track": "kanji",
+      "chapter": "nature",
+      "type": "new",
+      "title_vi": "Ga Thiên Nhiên: 日・月・火・水・木",
+      "station": {
+        "name": "Nhật Nguyệt",
+        "emoji": "☀️"
+      },
+      "kana": [
+        "kj_nichi",
+        "kj_tsuki",
+        "kj_hi",
+        "kj_mizu",
+        "kj_ki"
+      ],
+      "intro_words": [],
+      "games": [
+        "meet",
+        "write",
+        "listen_pick",
+        "bubble_pop",
+        "karuta",
+        "word_builder"
+      ]
+    },
+    {
+      "id": "J5",
+      "order": 206,
+      "track": "kanji",
+      "chapter": "nature",
+      "type": "new",
+      "title_vi": "Ga Núi Sông: 山・川・田・土・石",
+      "station": {
+        "name": "Núi Sông",
+        "emoji": "⛰️"
+      },
+      "kana": [
+        "kj_yama",
+        "kj_kawa",
+        "kj_ta",
+        "kj_tsuchi",
+        "kj_ishi"
+      ],
+      "intro_words": [],
+      "games": [
+        "meet",
+        "write",
+        "listen_pick",
+        "bubble_pop",
+        "karuta",
+        "word_builder"
+      ]
+    },
+    {
+      "id": "J6",
+      "order": 207,
+      "track": "kanji",
+      "chapter": "nature",
+      "type": "new",
+      "title_vi": "Ga Bầu Trời: 天・空・雨・夕・気",
+      "station": {
+        "name": "Thời Tiết",
+        "emoji": "🌧️"
+      },
+      "kana": [
+        "kj_ten",
+        "kj_sora",
+        "kj_ame",
+        "kj_yuu",
+        "kj_ki_air"
+      ],
+      "intro_words": [],
+      "games": [
+        "meet",
+        "write",
+        "listen_pick",
+        "bubble_pop",
+        "karuta",
+        "word_builder"
+      ]
+    },
+    {
+      "id": "JR2",
+      "order": 208,
+      "track": "kanji",
+      "chapter": "nature",
+      "type": "review",
+      "title_vi": "Ga Thử Thách 2: ôn Thiên Nhiên",
+      "station": {
+        "name": "Ôn Thiên Nhiên",
+        "emoji": "🌍"
+      },
+      "review_of": [
+        "J4",
+        "J5",
+        "J6"
+      ],
+      "games": [
+        "write",
+        "listen_pick",
+        "bubble_pop",
+        "karuta",
+        "word_builder"
+      ]
+    },
+    {
+      "id": "J7",
+      "order": 209,
+      "track": "kanji",
+      "chapter": "living",
+      "type": "new",
+      "title_vi": "Ga Khu Rừng: 花・草・竹・林・森",
+      "station": {
+        "name": "Cây Cỏ",
+        "emoji": "🌸"
+      },
+      "kana": [
+        "kj_hana",
+        "kj_kusa",
+        "kj_take",
+        "kj_hayashi",
+        "kj_mori"
+      ],
+      "intro_words": [],
+      "games": [
+        "meet",
+        "write",
+        "listen_pick",
+        "bubble_pop",
+        "karuta",
+        "word_builder"
+      ]
+    },
+    {
+      "id": "J8",
+      "order": 210,
+      "track": "kanji",
+      "chapter": "living",
+      "type": "new",
+      "title_vi": "Ga Sinh Vật: 犬・虫・貝・生・休",
+      "station": {
+        "name": "Sinh Vật",
+        "emoji": "🐶"
+      },
+      "kana": [
+        "kj_inu",
+        "kj_mushi",
+        "kj_kai",
+        "kj_sei",
+        "kj_yasu"
+      ],
+      "intro_words": [],
+      "games": [
+        "meet",
+        "write",
+        "listen_pick",
+        "bubble_pop",
+        "karuta",
+        "word_builder"
+      ]
+    },
+    {
+      "id": "J9",
+      "order": 211,
+      "track": "kanji",
+      "chapter": "living",
+      "type": "new",
+      "title_vi": "Ga Gia Đình: 人・男・女・子・王",
+      "station": {
+        "name": "Con Người",
+        "emoji": "👨‍👩‍👧"
+      },
+      "kana": [
+        "kj_hito",
+        "kj_otoko",
+        "kj_onna",
+        "kj_ko",
+        "kj_ou"
+      ],
+      "intro_words": [],
+      "games": [
+        "meet",
+        "write",
+        "listen_pick",
+        "bubble_pop",
+        "karuta",
+        "word_builder"
+      ]
+    },
+    {
+      "id": "JR3",
+      "order": 212,
+      "track": "kanji",
+      "chapter": "living",
+      "type": "review",
+      "title_vi": "Ga Thử Thách 3: ôn Cây & Người",
+      "station": {
+        "name": "Ôn Sự Sống",
+        "emoji": "🌿"
+      },
+      "review_of": [
+        "J7",
+        "J8",
+        "J9"
+      ],
+      "games": [
+        "write",
+        "listen_pick",
+        "bubble_pop",
+        "karuta",
+        "word_builder"
+      ]
+    },
+    {
+      "id": "J10",
+      "order": 213,
+      "track": "kanji",
+      "chapter": "school_life",
+      "type": "new",
+      "title_vi": "Ga Cơ Thể: 目・耳・口・手・足",
+      "station": {
+        "name": "Cơ Thể",
+        "emoji": "👀"
+      },
+      "kana": [
+        "kj_me",
+        "kj_mimi",
+        "kj_kuchi",
+        "kj_te",
+        "kj_ashi"
+      ],
+      "intro_words": [],
+      "games": [
+        "meet",
+        "write",
+        "listen_pick",
+        "bubble_pop",
+        "karuta",
+        "word_builder"
+      ]
+    },
+    {
+      "id": "J11",
+      "order": 214,
+      "track": "kanji",
+      "chapter": "school_life",
+      "type": "new",
+      "title_vi": "Ga Chỉ Đường: 上・下・左・右・中",
+      "station": {
+        "name": "Phương Hướng",
+        "emoji": "🧭"
+      },
+      "kana": [
+        "kj_ue",
+        "kj_shita",
+        "kj_hidari",
+        "kj_migi",
+        "kj_naka"
+      ],
+      "intro_words": [],
+      "games": [
+        "meet",
+        "write",
+        "listen_pick",
+        "bubble_pop",
+        "karuta",
+        "word_builder"
+      ]
+    },
+    {
+      "id": "J12",
+      "order": 215,
+      "track": "kanji",
+      "chapter": "school_life",
+      "type": "new",
+      "title_vi": "Ga Sắc Màu: 大・小・白・赤・青",
+      "station": {
+        "name": "Màu & Cỡ",
+        "emoji": "🎨"
+      },
+      "kana": [
+        "kj_oo",
+        "kj_chii",
+        "kj_shiro",
+        "kj_aka",
+        "kj_ao"
+      ],
+      "intro_words": [],
+      "games": [
+        "meet",
+        "write",
+        "listen_pick",
+        "bubble_pop",
+        "karuta",
+        "word_builder"
+      ]
+    },
+    {
+      "id": "J13",
+      "order": 216,
+      "track": "kanji",
+      "chapter": "school_life",
+      "type": "new",
+      "title_vi": "Ga Lớp Một: 学・校・本・文・字",
+      "station": {
+        "name": "Trường Học",
+        "emoji": "🏫"
+      },
+      "kana": [
+        "kj_gaku",
+        "kj_kou",
+        "kj_hon",
+        "kj_bun",
+        "kj_ji"
+      ],
+      "intro_words": [],
+      "games": [
+        "meet",
+        "write",
+        "listen_pick",
+        "bubble_pop",
+        "karuta",
+        "word_builder"
+      ]
+    },
+    {
+      "id": "J14",
+      "order": 217,
+      "track": "kanji",
+      "chapter": "school_life",
+      "type": "new",
+      "title_vi": "Ga Đồ Vật: 車・糸・玉・金・音",
+      "station": {
+        "name": "Đồ Vật",
+        "emoji": "🚗"
+      },
+      "kana": [
+        "kj_kuruma",
+        "kj_ito",
+        "kj_tama",
+        "kj_kane",
+        "kj_oto"
+      ],
+      "intro_words": [],
+      "games": [
+        "meet",
+        "write",
+        "listen_pick",
+        "bubble_pop",
+        "karuta",
+        "word_builder"
+      ]
+    },
+    {
+      "id": "J15",
+      "order": 218,
+      "track": "kanji",
+      "chapter": "school_life",
+      "type": "new",
+      "title_vi": "Ga Vận Động: 見・立・入・出・力",
+      "station": {
+        "name": "Hành Động",
+        "emoji": "💪"
+      },
+      "kana": [
+        "kj_mi",
+        "kj_ta_stand",
+        "kj_hai",
+        "kj_de",
+        "kj_chikara"
+      ],
+      "intro_words": [],
+      "games": [
+        "meet",
+        "write",
+        "listen_pick",
+        "bubble_pop",
+        "karuta",
+        "word_builder"
+      ]
+    },
+    {
+      "id": "J16",
+      "order": 219,
+      "track": "kanji",
+      "chapter": "school_life",
+      "type": "new",
+      "title_vi": "Ga Quê Hương: 早・先・正・村・町",
+      "station": {
+        "name": "Đời Sống",
+        "emoji": "🏡"
+      },
+      "kana": [
+        "kj_haya",
+        "kj_saki",
+        "kj_tada",
+        "kj_mura",
+        "kj_machi"
+      ],
+      "intro_words": [],
+      "games": [
+        "meet",
+        "write",
+        "listen_pick",
+        "bubble_pop",
+        "karuta",
+        "word_builder"
+      ]
+    },
+    {
+      "id": "JR4",
+      "order": 220,
+      "track": "kanji",
+      "chapter": "school_life",
+      "type": "review",
+      "title_vi": "Ga Lễ Khai Giảng: Tốt nghiệp Lớp 1!",
+      "station": {
+        "name": "Vào Lớp 1!",
+        "emoji": "🎓"
+      },
+      "review_of": [
+        "J10",
+        "J11",
+        "J12",
+        "J13",
+        "J14",
+        "J15",
+        "J16"
+      ],
+      "games": [
+        "write",
         "listen_pick",
         "bubble_pop",
         "karuta",

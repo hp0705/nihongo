@@ -1,6 +1,6 @@
 /**
  * tests/data.test.mjs
- * Kiểm tra loadAll(), taughtKanaIds() và readableWords() với dữ liệu thực tế.
+ * Kiểm tra loadAll(), taughtKanaIds(), readableWords() và dữ liệu 3 tuyến với dữ liệu thực tế.
  */
 
 import assert from 'node:assert';
@@ -13,7 +13,6 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const rootDir = path.resolve(__dirname, '..');
 
-// Trình giả lập fetch đọc file từ ổ đĩa khi chạy trên Node.js
 async function mockFetch(url) {
   const cleanUrl = url.split('?')[0];
   const relativePath = cleanUrl.replace(/^\.\//, '');
@@ -32,45 +31,40 @@ async function run() {
   console.log('--- Kiểm tra data.js ---');
   const data = await loadAll('./data', mockFetch);
 
-  // 1. Kiểm tra cấu trúc tra cứu
   assert.strictEqual(typeof data.kanaById, 'object', 'kanaById phải là object');
   assert.strictEqual(typeof data.wordById, 'object', 'wordById phải là object');
   assert.strictEqual(Array.isArray(data.lessonsOrdered), true, 'lessonsOrdered phải là array');
-  assert.strictEqual(data.lessonsOrdered.length, 6, 'MVP phải có 6 bài học');
 
-  // 2. Kiểm tra taughtKanaIds
-  const kanaL1 = data.taughtKanaIds(1);
-  assert.strictEqual(kanaL1.length, 5, 'L1 (hàng A) phải dạy đúng 5 chữ');
-  assert.deepStrictEqual(kanaL1, ['h_a', 'h_i', 'h_u', 'h_e', 'h_o']);
+  // Kiểm tra số lượng 3 tuyến & dữ liệu nét
+  assert.strictEqual(data.hiraganaList.length, 71, 'Phải có 71 chữ Hiragana');
+  assert.strictEqual(data.katakanaList.length, 71, 'Phải có 71 chữ Katakana');
+  assert.strictEqual(data.kanjiList.length, 80, 'Phải có 80 chữ Kanji Lớp 1');
+  assert.strictEqual(data.lessonsOrdered.length, 60, 'Phải có 60 bài học chia 3 tuyến');
+  assert.strictEqual(Object.keys(data.strokesByChar).length, 222, 'Phải có dữ liệu nét cho đủ 222 ký tự');
 
-  const kanaL2 = data.taughtKanaIds(2);
-  assert.strictEqual(kanaL2.length, 10, 'Sau L2 phải dạy 10 chữ');
+  // Mọi bài học phải có trò tập viết 'write'
+  for (const lesson of data.lessonsOrdered) {
+    assert.strictEqual(lesson.games.includes('write'), true, `Bài ${lesson.id} phải có mục tập viết 'write'`);
+  }
 
-  const kanaR1 = data.taughtKanaIds(3); // R1 là bài ôn (order 3)
-  assert.strictEqual(kanaR1.length, 10, 'R1 là ôn tập nên tổng số chữ không tăng (10 chữ)');
+  // Kiểm tra taughtKanaIds theo tuyến
+  assert.deepStrictEqual(data.taughtKanaIds(1, 'hiragana'), ['h_a', 'h_i', 'h_u', 'h_e', 'h_o']);
+  assert.strictEqual(data.taughtKanaIds(2, 'hiragana').length, 10);
+  assert.strictEqual(data.taughtKanaIds(3, 'hiragana').length, 10);
+  assert.strictEqual(data.taughtKanaIds(4, 'hiragana').length, 15);
+  assert.strictEqual(data.taughtKanaIds(5, 'hiragana').length, 20);
+  assert.strictEqual(data.taughtKanaIds(20, 'hiragana').length, 71);
+  assert.strictEqual(data.taughtKanaIds(120, 'katakana').length, 71);
+  assert.strictEqual(data.taughtKanaIds(220, 'kanji').length, 80);
 
-  const kanaL3 = data.taughtKanaIds(4);
-  assert.strictEqual(kanaL3.length, 15, 'Sau L3 phải dạy 15 chữ');
-
-  const kanaL4 = data.taughtKanaIds(5);
-  assert.strictEqual(kanaL4.length, 20, 'Sau L4 phải dạy 20 chữ');
-
-  // 3. Kiểm tra readableWords theo tiêu chí nghiệm thu
-  // readableWords sau L1 = 5 từ, sau L2 = 13, sau L3 = 29, sau L4 = 43
-  const wordsL1 = data.readableWords(1);
-  assert.strictEqual(wordsL1.length, 5, `readableWords sau L1 phải = 5 từ (thực tế: ${wordsL1.length})`);
-
-  const wordsL2 = data.readableWords(2);
-  assert.strictEqual(wordsL2.length, 13, `readableWords sau L2 phải = 13 từ (thực tế: ${wordsL2.length})`);
-
-  const wordsR1 = data.readableWords(3);
-  assert.strictEqual(wordsR1.length, 13, `readableWords sau R1 phải = 13 từ (thực tế: ${wordsR1.length})`);
-
-  const wordsL3 = data.readableWords(4);
-  assert.strictEqual(wordsL3.length, 29, `readableWords sau L3 phải = 29 từ (thực tế: ${wordsL3.length})`);
-
-  const wordsL4 = data.readableWords(5);
-  assert.strictEqual(wordsL4.length, 43, `readableWords sau L4 phải = 43 từ (thực tế: ${wordsL4.length})`);
+  // Kiểm tra readableWords các mốc L1..L4 của tuyến hiragana
+  assert.strictEqual(data.readableWords(1, 'hiragana').length, 5);
+  assert.strictEqual(data.readableWords(2, 'hiragana').length, 13);
+  assert.strictEqual(data.readableWords(3, 'hiragana').length, 13);
+  assert.strictEqual(data.readableWords(4, 'hiragana').length, 29);
+  assert.strictEqual(data.readableWords(5, 'hiragana').length, 43);
+  assert.strictEqual(data.readableWords(20, 'hiragana').length, 123);
+  assert.strictEqual(data.readableWords(120, 'katakana').length, 95);
 
   console.log('✅ tests/data.test.mjs: ĐẠT TOÀN BỘ TIÊU CHÍ');
 }

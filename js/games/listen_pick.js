@@ -1,6 +1,6 @@
 /**
  * js/games/listen_pick.js
- * Trò 2: "Nghe và chọn" - rèn luyện phản xạ nối âm thanh với mặt chữ và từ vựng.
+ * Trò 2: "Nghe và chọn" - nối âm thanh với mặt chữ Hiragana, Katakana, Kanji Lớp 1 và từ vựng.
  */
 
 import { UI } from '../core/ui.js';
@@ -12,36 +12,35 @@ export default {
     const { data, audio, progress, srs, rng, root, lesson, level = 1, settings, onExit } = ctx;
     root.innerHTML = '';
 
+    const track = lesson.track || 'hiragana';
+    const isKanjiTrack = track === 'kanji';
     const questionsCount = data.config?.session?.questions_per_game || 8;
-    const isWordMode = level >= 3;
+    const isWordMode = !isKanjiTrack && level >= 3;
 
-    // Chuẩn bị pool câu hỏi
     let poolIds = [];
     let mustInclude = [];
     let kind = 'kana';
 
     if (isWordMode) {
       kind = 'word';
-      const readableWords = data.readableWords(lesson.order);
+      const readableWords = data.readableWords(lesson.order, track);
       poolIds = readableWords.map(w => w.id);
       mustInclude = lesson.intro_words?.filter(id => poolIds.includes(id)) || [];
-      if (poolIds.length === 0) {
-        // Fallback sang kana nếu chưa có từ đọc được
+      if (poolIds.length < 3) {
         kind = 'kana';
-        poolIds = data.taughtKanaIds(lesson.order);
-        mustInclude = lesson.kana || [];
+        poolIds = data.taughtKanaIds(lesson.order, track);
+        mustInclude = data.getLessonItems(lesson);
       }
     } else {
       kind = 'kana';
-      poolIds = data.taughtKanaIds(lesson.order);
-      mustInclude = lesson.kana || [];
+      poolIds = data.taughtKanaIds(lesson.order, track);
+      mustInclude = data.getLessonItems(lesson);
     }
 
     if (poolIds.length === 0) {
       return { stars: 3, correct: 0, wrong: 0, answers: [] };
     }
 
-    // Chọn n câu hỏi theo SRS
     const progressMap = kind === 'kana' ? progress.state.kana : progress.state.words;
     const questions = srs.pickItems(poolIds, progressMap, questionsCount, {
       mustInclude,
@@ -49,7 +48,7 @@ export default {
       rng
     });
 
-    const choicesCount = level === 1 ? 3 : 4;
+    const choicesCount = Math.min(poolIds.length, level === 1 ? 3 : 4);
     const answers = [];
     let totalCorrect = 0;
     let totalWrong = 0;
@@ -93,7 +92,6 @@ export default {
           e.preventDefault();
           startTime = Date.now();
           fill.style.width = '0%';
-
           function step() {
             const elapsed = Date.now() - startTime;
             const pct = Math.min(100, (elapsed / 1000) * 100);
@@ -122,7 +120,6 @@ export default {
       async function showQuestion(idx) {
         if (isExited) return;
         if (idx >= questions.length) {
-          // Xong toàn bộ câu hỏi
           let stars = 1;
           if (totalWrong <= 1) stars = 3;
           else if (totalWrong <= 3) stars = 2;
@@ -139,7 +136,6 @@ export default {
         const targetId = questions[idx];
         const targetItem = kind === 'kana' ? data.kanaById[targetId] : data.wordById[targetId];
 
-        // Tạo distractors
         const distractors = srs.makeDistractors(targetId, poolIds, choicesCount - 1, kind, rng, data);
         const choices = rng.shuffle([targetId, ...distractors]);
 
@@ -149,9 +145,9 @@ export default {
         root.innerHTML = `
           <div class="game-container listen-pick-game">
             ${renderHeader(idx, questions.length)}
-            
+
             <div class="question-instruction">
-              <span class="instruction-text">Bé nghe và chọn đáp án nhé:</span>
+              <span class="instruction-text">${isKanjiTrack ? 'Bé nghe và chọn chữ Kanji đúng:' : 'Bé nghe và chọn đáp án nhé:'}</span>
             </div>
 
             <div class="audio-prompt-center">
@@ -159,9 +155,15 @@ export default {
                 <span class="speaker-icon">🔊</span>
                 <span class="speaker-label">Nghe lại</span>
               </button>
+              ${isKanjiTrack ? `
+                <div class="kanji-prompt-hint-pill">
+                  <span>${targetItem.emoji || '✨'}</span>
+                  <span>${targetItem.meaning_vi}</span>
+                </div>
+              ` : ''}
             </div>
 
-            <div class="choices-grid ${choices.length === 3 ? 'choices-3' : 'choices-4'}">
+            <div class="choices-grid ${choices.length <= 3 ? 'choices-3' : 'choices-4'}">
               ${choices.map(id => {
                 const item = kind === 'kana' ? data.kanaById[id] : data.wordById[id];
                 if (kind === 'kana') {
@@ -170,15 +172,14 @@ export default {
                       <span class="choice-char">${item.char}</span>
                     </button>
                   `;
-                } else {
-                  return `
-                    <button class="choice-card choice-word-card" data-id="${id}">
-                      <span class="choice-emoji">${item.emoji || '✨'}</span>
-                      <span class="choice-word">${item.word}</span>
-                      ${settings.romaji ? `<span class="choice-romaji">${item.romaji}</span>` : ''}
-                    </button>
-                  `;
                 }
+                return `
+                  <button class="choice-card choice-word-card" data-id="${id}">
+                    <span class="choice-emoji">${item.emoji || '✨'}</span>
+                    <span class="choice-word">${item.word}</span>
+                    ${settings.romaji ? `<span class="choice-romaji">${item.romaji}</span>` : ''}
+                  </button>
+                `;
               }).join('')}
             </div>
           </div>
@@ -189,9 +190,9 @@ export default {
         const replayBtn = root.querySelector('#btn-replay-speaker');
         async function playVoice() {
           replayBtn.classList.add('pulse');
-          const audioPath = audio.audioFor(kind, targetItem, 'normal');
-          const fallbackText = kind === 'kana' ? targetItem.char : targetItem.word;
-          await audio.play(audioPath, { fallbackText });
+          const audioKind = (kind === 'kana' && isKanjiTrack) ? 'kanji' : kind;
+          const audioPath = audio.audioFor(audioKind, targetItem, 'normal');
+          await audio.play(audioPath, { fallbackText: audio.ttsTextFor(targetItem) });
           replayBtn.classList.remove('pulse');
         }
 
@@ -213,7 +214,6 @@ export default {
               answers.push({ kind, id: targetId, correct: isFirstTry });
               progress.recordAnswer(kind, targetId, isFirstTry, data.config.mastery);
 
-              // Hiện ngay bong bóng khen ngợi マイちゃん và phát âm thanh tiếng Nhật
               const phrase = audio.getPraisePhrase(data);
               let praisePromise = Promise.resolve();
               if (phrase) {
@@ -221,7 +221,6 @@ export default {
                 praisePromise = audio.play(audio.audioFor('ui', phrase), { fallbackText: phrase.text });
               }
 
-              // Đợi lời khen phát xong hoàn toàn + nghỉ nhẹ 400ms rồi mới chuyển sang câu hỏi tiếp theo
               praisePromise.then(() => {
                 setTimeout(() => {
                   if (!isExited) {
@@ -236,7 +235,6 @@ export default {
               btn.classList.add('shake', 'wrong');
               audio.playSfx('wrong');
 
-              // Hiện ngay bong bóng động viên マイちゃん và phát âm thanh tiếng Nhật
               const phrase = audio.getEncouragePhrase(data);
               if (phrase) {
                 UI.showCheerBubble(phrase.text, phrase.vi, 'yawn');
@@ -247,7 +245,6 @@ export default {
                 setTimeout(playVoice, 200);
               }
 
-              // Sau 2 lần sai tự động gợi ý đáp án đúng
               if (wrongCount >= 2) {
                 choiceCards.forEach(b => {
                   if (b.dataset.id === targetId) {

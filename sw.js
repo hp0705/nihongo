@@ -2,7 +2,7 @@
  * sw.js - Service Worker hỗ trợ học Offline (PWA)
  */
 
-const CACHE_VERSION = 'nihongo-adventure-v1.4.0';
+const CACHE_VERSION = 'nihongo-adventure-v2.0.0';
 const STATIC_ASSETS = [
   './',
   './index.html',
@@ -16,12 +16,14 @@ const STATIC_ASSETS = [
   './js/core/ui.js',
   './js/core/rng.js',
   './js/games/meet.js',
+  './js/games/write.js',
   './js/games/listen_pick.js',
   './js/games/bubble_pop.js',
   './js/games/karuta.js',
   './js/games/word_builder.js',
   './js/screens/home.js',
   './js/screens/station.js',
+  './js/screens/chart.js',
   './js/screens/result.js',
   './js/screens/stickers.js',
   './js/screens/parent.js'
@@ -50,7 +52,6 @@ self.addEventListener('activate', (e) => {
 self.addEventListener('fetch', (e) => {
   const url = new URL(e.request.url);
 
-  // 1. Với data/*.json: Chiến lược "Mạng trước, cache sau" (Network First)
   if (url.pathname.includes('/data/')) {
     e.respondWith(
       fetch(e.request)
@@ -66,7 +67,6 @@ self.addEventListener('fetch', (e) => {
     return;
   }
 
-  // 2. Với assets/audio: Chiến lược "Cache trước, bổ sung khi dùng" (Cache First)
   if (url.pathname.includes('/assets/audio/')) {
     e.respondWith(
       caches.match(e.request).then((cached) => {
@@ -83,7 +83,6 @@ self.addEventListener('fetch', (e) => {
     return;
   }
 
-  // 3. Với các file code JS, CSS, HTML: Dùng Network First khi online để luôn nhận code mới nhất
   if (url.pathname.endsWith('.js') || url.pathname.endsWith('.css') || url.pathname.endsWith('.html') || url.pathname.endsWith('/')) {
     e.respondWith(
       fetch(e.request)
@@ -99,7 +98,6 @@ self.addEventListener('fetch', (e) => {
     return;
   }
 
-  // 4. Với các tài nguyên khác: Cache first, fallback to network
   e.respondWith(
     caches.match(e.request).then((cached) => {
       return cached || fetch(e.request);

@@ -1,5 +1,5 @@
 {
-  "version": "0.1.0",
+  "version": "2.0.0",
   "session": {
     "target_minutes": 10,
     "questions_per_game": 8,
@@ -39,6 +39,12 @@
       "name_vi": "Rồng",
       "emoji": "🐉",
       "stars_needed": 140
+    },
+    {
+      "name_ja": "しんかんせん",
+      "name_vi": "Siêu tàu Shinkansen",
+      "emoji": "🚅",
+      "stars_needed": 240
     }
   ],
   "mastery": {
@@ -72,7 +78,17 @@
     "🍱",
     "🧧",
     "🎋",
-    "🐟"
+    "🐟",
+    "🎒",
+    "🖍️",
+    "🐶",
+    "🐱",
+    "🦁",
+    "🦄",
+    "🚀",
+    "🌈",
+    "🎓",
+    "🏆"
   ],
   "games": {
     "bubble_pop": {
@@ -118,6 +134,16 @@
         4,
         4
       ]
+    },
+    "write": {
+      "stroke_tolerance": 0.24,
+      "demo_stroke_ms": 650,
+      "colors": [
+        "#0f172a",
+        "#0284c7",
+        "#e11d48",
+        "#059669"
+      ]
     }
   },
   "parent": {
@@ -125,5 +151,89 @@
     "daily_limit_minutes_default": 20,
     "show_romaji_default": true,
     "show_vi_hint_default": true
-  }
+  },
+  "tracks": [
+    {
+      "id": "hiragana",
+      "name_vi": "Hiragana",
+      "name_ja": "ひらがな",
+      "subtitle": "46 chữ + 25 biến âm",
+      "emoji": "🌸",
+      "color": "#0284c7",
+      "chapters": [
+        {
+          "id": "all",
+          "label": "Tất cả (20 ga)"
+        },
+        {
+          "id": "basic1",
+          "label": "Chặng 1: A - TA"
+        },
+        {
+          "id": "basic2",
+          "label": "Chặng 2: NA - N"
+        },
+        {
+          "id": "dakuten",
+          "label": "Chặng 3: Biến âm"
+        }
+      ]
+    },
+    {
+      "id": "katakana",
+      "name_vi": "Katakana",
+      "name_ja": "カタカナ",
+      "subtitle": "46 chữ + 25 biến âm",
+      "emoji": "🚀",
+      "color": "#ea580c",
+      "chapters": [
+        {
+          "id": "all",
+          "label": "Tất cả (20 ga)"
+        },
+        {
+          "id": "basic1",
+          "label": "Chặng 1: ア - ト"
+        },
+        {
+          "id": "basic2",
+          "label": "Chặng 2: ナ - ン"
+        },
+        {
+          "id": "dakuten",
+          "label": "Chặng 3: Biến âm"
+        }
+      ]
+    },
+    {
+      "id": "kanji",
+      "name_vi": "Kanji Lớp 1",
+      "name_ja": "小学1年漢字",
+      "subtitle": "80 chữ cho bé vào lớp 1",
+      "emoji": "🏯",
+      "color": "#059669",
+      "chapters": [
+        {
+          "id": "all",
+          "label": "Tất cả (20 ga)"
+        },
+        {
+          "id": "numbers",
+          "label": "Số đếm & Tên"
+        },
+        {
+          "id": "nature",
+          "label": "Thiên nhiên"
+        },
+        {
+          "id": "living",
+          "label": "Cây cỏ & Người"
+        },
+        {
+          "id": "school_life",
+          "label": "Trường lớp & Đời sống"
+        }
+      ]
+    }
+  ]
 }

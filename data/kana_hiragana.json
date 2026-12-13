@@ -1,6 +1,6 @@
 {
-  "version": "0.1.0",
-  "note": "46 hiragana cơ bản. Chữ nào có trong lessons_ja.json thì app mới dạy. Thêm dakuten/yōon: thêm mục mới, char có thể gồm 2 ký tự (ví dụ きゃ), và các mục っ ー.",
+  "version": "2.0.0",
+  "note": "Đầy đủ 71 chữ Hiragana (46 cơ bản + 25 biến âm).",
   "kana": [
     {
       "id": "h_a",
@@ -14,7 +14,8 @@
       "audio": {
         "normal": "assets/audio/ja/kana/a.mp3"
       },
-      "lesson": "L1"
+      "lesson": "L1",
+      "script": "hiragana"
     },
     {
       "id": "h_i",
@@ -28,7 +29,8 @@
       "audio": {
         "normal": "assets/audio/ja/kana/i.mp3"
       },
-      "lesson": "L1"
+      "lesson": "L1",
+      "script": "hiragana"
     },
     {
       "id": "h_u",
@@ -42,7 +44,8 @@
       "audio": {
         "normal": "assets/audio/ja/kana/u.mp3"
       },
-      "lesson": "L1"
+      "lesson": "L1",
+      "script": "hiragana"
     },
     {
       "id": "h_e",
@@ -56,7 +59,8 @@
       "audio": {
         "normal": "assets/audio/ja/kana/e.mp3"
       },
-      "lesson": "L1"
+      "lesson": "L1",
+      "script": "hiragana"
     },
     {
       "id": "h_o",
@@ -70,7 +74,8 @@
       "audio": {
         "normal": "assets/audio/ja/kana/o.mp3"
       },
-      "lesson": "L1"
+      "lesson": "L1",
+      "script": "hiragana"
     },
     {
       "id": "h_ka",
@@ -84,7 +89,8 @@
       "audio": {
         "normal": "assets/audio/ja/kana/ka.mp3"
       },
-      "lesson": "L2"
+      "lesson": "L2",
+      "script": "hiragana"
     },
     {
       "id": "h_ki",
@@ -98,7 +104,8 @@
       "audio": {
         "normal": "assets/audio/ja/kana/ki.mp3"
       },
-      "lesson": "L2"
+      "lesson": "L2",
+      "script": "hiragana"
     },
     {
       "id": "h_ku",
@@ -112,7 +119,8 @@
       "audio": {
         "normal": "assets/audio/ja/kana/ku.mp3"
       },
-      "lesson": "L2"
+      "lesson": "L2",
+      "script": "hiragana"
     },
     {
       "id": "h_ke",
@@ -126,7 +134,8 @@
       "audio": {
         "normal": "assets/audio/ja/kana/ke.mp3"
       },
-      "lesson": "L2"
+      "lesson": "L2",
+      "script": "hiragana"
     },
     {
       "id": "h_ko",
@@ -140,7 +149,8 @@
       "audio": {
         "normal": "assets/audio/ja/kana/ko.mp3"
       },
-      "lesson": "L2"
+      "lesson": "L2",
+      "script": "hiragana"
     },
     {
       "id": "h_sa",
@@ -154,7 +164,8 @@
       "audio": {
         "normal": "assets/audio/ja/kana/sa.mp3"
       },
-      "lesson": "L3"
+      "lesson": "L3",
+      "script": "hiragana"
     },
     {
       "id": "h_shi",
@@ -168,7 +179,8 @@
       "audio": {
         "normal": "assets/audio/ja/kana/shi.mp3"
       },
-      "lesson": "L3"
+      "lesson": "L3",
+      "script": "hiragana"
     },
     {
       "id": "h_su",
@@ -182,7 +194,8 @@
       "audio": {
         "normal": "assets/audio/ja/kana/su.mp3"
       },
-      "lesson": "L3"
+      "lesson": "L3",
+      "script": "hiragana"
     },
     {
       "id": "h_se",
@@ -196,7 +209,8 @@
       "audio": {
         "normal": "assets/audio/ja/kana/se.mp3"
       },
-      "lesson": "L3"
+      "lesson": "L3",
+      "script": "hiragana"
     },
     {
       "id": "h_so",
@@ -210,7 +224,8 @@
       "audio": {
         "normal": "assets/audio/ja/kana/so.mp3"
       },
-      "lesson": "L3"
+      "lesson": "L3",
+      "script": "hiragana"
     },
     {
       "id": "h_ta",
@@ -224,7 +239,8 @@
       "audio": {
         "normal": "assets/audio/ja/kana/ta.mp3"
       },
-      "lesson": "L4"
+      "lesson": "L4",
+      "script": "hiragana"
     },
     {
       "id": "h_chi",
@@ -238,7 +254,8 @@
       "audio": {
         "normal": "assets/audio/ja/kana/chi.mp3"
       },
-      "lesson": "L4"
+      "lesson": "L4",
+      "script": "hiragana"
     },
     {
       "id": "h_tsu",
@@ -252,7 +269,8 @@
       "audio": {
         "normal": "assets/audio/ja/kana/tsu.mp3"
       },
-      "lesson": "L4"
+      "lesson": "L4",
+      "script": "hiragana"
     },
     {
       "id": "h_te",
@@ -266,7 +284,8 @@
       "audio": {
         "normal": "assets/audio/ja/kana/te.mp3"
       },
-      "lesson": "L4"
+      "lesson": "L4",
+      "script": "hiragana"
     },
     {
       "id": "h_to",
@@ -280,7 +299,8 @@
       "audio": {
         "normal": "assets/audio/ja/kana/to.mp3"
       },
-      "lesson": "L4"
+      "lesson": "L4",
+      "script": "hiragana"
     },
     {
       "id": "h_na",
@@ -290,11 +310,12 @@
       "stroke_count": 4,
       "vi_hint": "na",
       "phase": 2,
-      "anchor_word_id": null,
+      "anchor_word_id": "w_nashi",
       "audio": {
         "normal": "assets/audio/ja/kana/na.mp3"
       },
-      "lesson": null
+      "lesson": "L5",
+      "script": "hiragana"
     },
     {
       "id": "h_ni",
@@ -304,11 +325,12 @@
       "stroke_count": 3,
       "vi_hint": "ni",
       "phase": 2,
-      "anchor_word_id": null,
+      "anchor_word_id": "w_niji",
       "audio": {
         "normal": "assets/audio/ja/kana/ni.mp3"
       },
-      "lesson": null
+      "lesson": "L5",
+      "script": "hiragana"
     },
     {
       "id": "h_nu",
@@ -318,11 +340,12 @@
       "stroke_count": 2,
       "vi_hint": "nu",
       "phase": 2,
-      "anchor_word_id": null,
+      "anchor_word_id": "w_nuigurumi",
       "audio": {
         "normal": "assets/audio/ja/kana/nu.mp3"
       },
-      "lesson": null
+      "lesson": "L5",
+      "script": "hiragana"
     },
     {
       "id": "h_ne",
@@ -332,11 +355,12 @@
       "stroke_count": 2,
       "vi_hint": "nê",
       "phase": 2,
-      "anchor_word_id": null,
+      "anchor_word_id": "w_neko",
       "audio": {
         "normal": "assets/audio/ja/kana/ne.mp3"
       },
-      "lesson": null
+      "lesson": "L5",
+      "script": "hiragana"
     },
     {
       "id": "h_no",
@@ -346,11 +370,12 @@
       "stroke_count": 1,
       "vi_hint": "nô",
       "phase": 2,
-      "anchor_word_id": null,
+      "anchor_word_id": "w_nori",
       "audio": {
         "normal": "assets/audio/ja/kana/no.mp3"
       },
-      "lesson": null
+      "lesson": "L5",
+      "script": "hiragana"
     },
     {
       "id": "h_ha",
@@ -360,11 +385,12 @@
       "stroke_count": 3,
       "vi_hint": "ha (làm trợ từ thì đọc \"wa\")",
       "phase": 2,
-      "anchor_word_id": null,
+      "anchor_word_id": "w_hana",
       "audio": {
         "normal": "assets/audio/ja/kana/ha.mp3"
       },
-      "lesson": null
+      "lesson": "L6",
+      "script": "hiragana"
     },
     {
       "id": "h_hi",
@@ -374,11 +400,12 @@
       "stroke_count": 1,
       "vi_hint": "hi",
       "phase": 2,
-      "anchor_word_id": null,
+      "anchor_word_id": "w_hikouki",
       "audio": {
         "normal": "assets/audio/ja/kana/hi.mp3"
       },
-      "lesson": null
+      "lesson": "L6",
+      "script": "hiragana"
     },
     {
       "id": "h_fu",
@@ -388,11 +415,12 @@
       "stroke_count": 4,
       "vi_hint": "fu: thổi nhẹ giữa \"hu\" và \"phu\"",
       "phase": 2,
-      "anchor_word_id": null,
+      "anchor_word_id": "w_fune",
       "audio": {
         "normal": "assets/audio/ja/kana/fu.mp3"
       },
-      "lesson": null
+      "lesson": "L6",
+      "script": "hiragana"
     },
     {
       "id": "h_he",
@@ -402,11 +430,12 @@
       "stroke_count": 1,
       "vi_hint": "hê (làm trợ từ thì đọc \"ê\")",
       "phase": 2,
-      "anchor_word_id": null,
+      "anchor_word_id": "w_hebi",
       "audio": {
         "normal": "assets/audio/ja/kana/he.mp3"
       },
-      "lesson": null
+      "lesson": "L6",
+      "script": "hiragana"
     },
     {
       "id": "h_ho",
@@ -416,11 +445,12 @@
       "stroke_count": 4,
       "vi_hint": "hô",
       "phase": 2,
-      "anchor_word_id": null,
+      "anchor_word_id": "w_hoshi",
       "audio": {
         "normal": "assets/audio/ja/kana/ho.mp3"
       },
-      "lesson": null
+      "lesson": "L6",
+      "script": "hiragana"
     },
     {
       "id": "h_ma",
@@ -430,11 +460,12 @@
       "stroke_count": 3,
       "vi_hint": "ma",
       "phase": 2,
-      "anchor_word_id": null,
+      "anchor_word_id": "w_makura",
       "audio": {
         "normal": "assets/audio/ja/kana/ma.mp3"
       },
-      "lesson": null
+      "lesson": "L7",
+      "script": "hiragana"
     },
     {
       "id": "h_mi",
@@ -444,11 +475,12 @@
       "stroke_count": 2,
       "vi_hint": "mi",
       "phase": 2,
-      "anchor_word_id": null,
+      "anchor_word_id": "w_mikan",
       "audio": {
         "normal": "assets/audio/ja/kana/mi.mp3"
       },
-      "lesson": null
+      "lesson": "L7",
+      "script": "hiragana"
     },
     {
       "id": "h_mu",
@@ -458,11 +490,12 @@
       "stroke_count": 3,
       "vi_hint": "mu",
       "phase": 2,
-      "anchor_word_id": null,
+      "anchor_word_id": "w_mushi",
       "audio": {
         "normal": "assets/audio/ja/kana/mu.mp3"
       },
-      "lesson": null
+      "lesson": "L7",
+      "script": "hiragana"
     },
     {
       "id": "h_me",
@@ -472,11 +505,12 @@
       "stroke_count": 2,
       "vi_hint": "mê",
       "phase": 2,
-      "anchor_word_id": null,
+      "anchor_word_id": "w_me",
       "audio": {
         "normal": "assets/audio/ja/kana/me.mp3"
       },
-      "lesson": null
+      "lesson": "L7",
+      "script": "hiragana"
     },
     {
       "id": "h_mo",
@@ -486,11 +520,12 @@
       "stroke_count": 3,
       "vi_hint": "mô",
       "phase": 2,
-      "anchor_word_id": null,
+      "anchor_word_id": "w_momo",
       "audio": {
         "normal": "assets/audio/ja/kana/mo.mp3"
       },
-      "lesson": null
+      "lesson": "L7",
+      "script": "hiragana"
     },
     {
       "id": "h_ya",
@@ -500,11 +535,12 @@
       "stroke_count": 3,
       "vi_hint": "ya như \"ia\" trong \"gia\"",
       "phase": 2,
-      "anchor_word_id": null,
+      "anchor_word_id": "w_yama",
       "audio": {
         "normal": "assets/audio/ja/kana/ya.mp3"
       },
-      "lesson": null
+      "lesson": "L8",
+      "script": "hiragana"
     },
     {
       "id": "h_yu",
@@ -514,11 +550,12 @@
       "stroke_count": 2,
       "vi_hint": "yu",
       "phase": 2,
-      "anchor_word_id": null,
+      "anchor_word_id": "w_yuki",
       "audio": {
         "normal": "assets/audio/ja/kana/yu.mp3"
       },
-      "lesson": null
+      "lesson": "L8",
+      "script": "hiragana"
     },
     {
       "id": "h_yo",
@@ -528,11 +565,12 @@
       "stroke_count": 2,
       "vi_hint": "yô",
       "phase": 2,
-      "anchor_word_id": null,
+      "anchor_word_id": "w_yoru",
       "audio": {
         "normal": "assets/audio/ja/kana/yo.mp3"
       },
-      "lesson": null
+      "lesson": "L8",
+      "script": "hiragana"
     },
     {
       "id": "h_ra",
@@ -542,11 +580,12 @@
       "stroke_count": 2,
       "vi_hint": "ra: lưỡi chạm nhẹ, giữa \"r\" và \"l\"",
       "phase": 2,
-      "anchor_word_id": null,
+      "anchor_word_id": "w_rakuda",
       "audio": {
         "normal": "assets/audio/ja/kana/ra.mp3"
       },
-      "lesson": null
+      "lesson": "L9",
+      "script": "hiragana"
     },
     {
       "id": "h_ri",
@@ -556,11 +595,12 @@
       "stroke_count": 2,
       "vi_hint": "ri",
       "phase": 2,
-      "anchor_word_id": null,
+      "anchor_word_id": "w_ringo",
       "audio": {
         "normal": "assets/audio/ja/kana/ri.mp3"
       },
-      "lesson": null
+      "lesson": "L9",
+      "script": "hiragana"
     },
     {
       "id": "h_ru",
@@ -570,11 +610,12 @@
       "stroke_count": 1,
       "vi_hint": "ru",
       "phase": 2,
-      "anchor_word_id": null,
+      "anchor_word_id": "w_iruka",
       "audio": {
         "normal": "assets/audio/ja/kana/ru.mp3"
       },
-      "lesson": null
+      "lesson": "L9",
+      "script": "hiragana"
     },
     {
       "id": "h_re",
@@ -584,11 +625,12 @@
       "stroke_count": 2,
       "vi_hint": "rê",
       "phase": 2,
-      "anchor_word_id": null,
+      "anchor_word_id": "w_reizouko",
       "audio": {
         "normal": "assets/audio/ja/kana/re.mp3"
       },
-      "lesson": null
+      "lesson": "L9",
+      "script": "hiragana"
     },
     {
       "id": "h_ro",
@@ -598,11 +640,12 @@
       "stroke_count": 1,
       "vi_hint": "rô",
       "phase": 2,
-      "anchor_word_id": null,
+      "anchor_word_id": "w_rousoku",
       "audio": {
         "normal": "assets/audio/ja/kana/ro.mp3"
       },
-      "lesson": null
+      "lesson": "L9",
+      "script": "hiragana"
     },
     {
       "id": "h_wa",
@@ -612,11 +655,12 @@
       "stroke_count": 2,
       "vi_hint": "oa / wa",
       "phase": 2,
-      "anchor_word_id": null,
+      "anchor_word_id": "w_wani",
       "audio": {
         "normal": "assets/audio/ja/kana/wa.mp3"
       },
-      "lesson": null
+      "lesson": "L10",
+      "script": "hiragana"
     },
     {
       "id": "h_wo",
@@ -626,11 +670,12 @@
       "stroke_count": 3,
       "vi_hint": "ô (chỉ dùng làm trợ từ)",
       "phase": 2,
-      "anchor_word_id": null,
+      "anchor_word_id": "w_honwoyomu",
       "audio": {
         "normal": "assets/audio/ja/kana/wo.mp3"
       },
-      "lesson": null
+      "lesson": "L10",
+      "script": "hiragana"
     },
     {
       "id": "h_n",
@@ -640,11 +685,387 @@
       "stroke_count": 1,
       "vi_hint": "n/ng cuối âm, thở qua mũi",
       "phase": 2,
-      "anchor_word_id": null,
+      "anchor_word_id": "w_hon",
       "audio": {
         "normal": "assets/audio/ja/kana/n.mp3"
       },
-      "lesson": null
+      "lesson": "L10",
+      "script": "hiragana"
+    },
+    {
+      "id": "h_ga",
+      "char": "が",
+      "script": "hiragana",
+      "romaji": "ga",
+      "row": "ga",
+      "stroke_count": 5,
+      "vi_hint": "ga (g trong 'gà')",
+      "phase": 3,
+      "anchor_word_id": "w_gaka",
+      "audio": {
+        "normal": "assets/audio/ja/kana/ga.mp3"
+      },
+      "lesson": "L11"
+    },
+    {
+      "id": "h_gi",
+      "char": "ぎ",
+      "script": "hiragana",
+      "romaji": "gi",
+      "row": "ga",
+      "stroke_count": 6,
+      "vi_hint": "gi (g + i, giống 'ghi')",
+      "phase": 3,
+      "anchor_word_id": "w_usagi",
+      "audio": {
+        "normal": "assets/audio/ja/kana/gi.mp3"
+      },
+      "lesson": "L11"
+    },
+    {
+      "id": "h_gu",
+      "char": "ぐ",
+      "script": "hiragana",
+      "romaji": "gu",
+      "row": "ga",
+      "stroke_count": 3,
+      "vi_hint": "gu (g + u)",
+      "phase": 3,
+      "anchor_word_id": "w_gumi",
+      "audio": {
+        "normal": "assets/audio/ja/kana/gu.mp3"
+      },
+      "lesson": "L11"
+    },
+    {
+      "id": "h_ge",
+      "char": "げ",
+      "script": "hiragana",
+      "romaji": "ge",
+      "row": "ga",
+      "stroke_count": 5,
+      "vi_hint": "gê (g + ê, giống 'ghê')",
+      "phase": 3,
+      "anchor_word_id": "w_kage",
+      "audio": {
+        "normal": "assets/audio/ja/kana/ge.mp3"
+      },
+      "lesson": "L11"
+    },
+    {
+      "id": "h_go",
+      "char": "ご",
+      "script": "hiragana",
+      "romaji": "go",
+      "row": "ga",
+      "stroke_count": 4,
+      "vi_hint": "gô (g + ô)",
+      "phase": 3,
+      "anchor_word_id": "w_tamago",
+      "audio": {
+        "normal": "assets/audio/ja/kana/go.mp3"
+      },
+      "lesson": "L11"
+    },
+    {
+      "id": "h_za",
+      "char": "ざ",
+      "script": "hiragana",
+      "romaji": "za",
+      "row": "za",
+      "stroke_count": 5,
+      "vi_hint": "za (d + a)",
+      "phase": 3,
+      "anchor_word_id": "w_zarigani",
+      "audio": {
+        "normal": "assets/audio/ja/kana/za.mp3"
+      },
+      "lesson": "L12"
+    },
+    {
+      "id": "h_ji",
+      "char": "じ",
+      "script": "hiragana",
+      "romaji": "ji",
+      "row": "za",
+      "stroke_count": 3,
+      "vi_hint": "ji (giữa 'di' và 'gi')",
+      "phase": 3,
+      "anchor_word_id": "w_kujira",
+      "audio": {
+        "normal": "assets/audio/ja/kana/ji.mp3"
+      },
+      "lesson": "L12"
+    },
+    {
+      "id": "h_zu",
+      "char": "ず",
+      "script": "hiragana",
+      "romaji": "zu",
+      "row": "za",
+      "stroke_count": 4,
+      "vi_hint": "zu (dư/du, môi dẹt)",
+      "phase": 3,
+      "anchor_word_id": "w_nezumi",
+      "audio": {
+        "normal": "assets/audio/ja/kana/zu.mp3"
+      },
+      "lesson": "L12"
+    },
+    {
+      "id": "h_ze",
+      "char": "ぜ",
+      "script": "hiragana",
+      "romaji": "ze",
+      "row": "za",
+      "stroke_count": 5,
+      "vi_hint": "zê",
+      "phase": 3,
+      "anchor_word_id": "w_kaze",
+      "audio": {
+        "normal": "assets/audio/ja/kana/ze.mp3"
+      },
+      "lesson": "L12"
+    },
+    {
+      "id": "h_zo",
+      "char": "ぞ",
+      "script": "hiragana",
+      "romaji": "zo",
+      "row": "za",
+      "stroke_count": 3,
+      "vi_hint": "zô",
+      "phase": 3,
+      "anchor_word_id": "w_zou",
+      "audio": {
+        "normal": "assets/audio/ja/kana/zo.mp3"
+      },
+      "lesson": "L12"
+    },
+    {
+      "id": "h_da",
+      "char": "だ",
+      "script": "hiragana",
+      "romaji": "da",
+      "row": "da",
+      "stroke_count": 6,
+      "vi_hint": "da (như 'đa')",
+      "phase": 3,
+      "anchor_word_id": "w_kudamono",
+      "audio": {
+        "normal": "assets/audio/ja/kana/da.mp3"
+      },
+      "lesson": "L13"
+    },
+    {
+      "id": "h_di",
+      "char": "ぢ",
+      "script": "hiragana",
+      "romaji": "ji",
+      "row": "da",
+      "stroke_count": 4,
+      "vi_hint": "ji (đọc giống じ, viết bằng だ+゛)",
+      "phase": 3,
+      "anchor_word_id": "w_chijimi",
+      "audio": {
+        "normal": "assets/audio/ja/kana/ji.mp3"
+      },
+      "lesson": "L13"
+    },
+    {
+      "id": "h_du",
+      "char": "づ",
+      "script": "hiragana",
+      "romaji": "zu",
+      "row": "da",
+      "stroke_count": 3,
+      "vi_hint": "zu (đọc giống ず, viết bằng つ+゛)",
+      "phase": 3,
+      "anchor_word_id": "w_mikazuki",
+      "audio": {
+        "normal": "assets/audio/ja/kana/zu.mp3"
+      },
+      "lesson": "L13"
+    },
+    {
+      "id": "h_de",
+      "char": "で",
+      "script": "hiragana",
+      "romaji": "de",
+      "row": "da",
+      "stroke_count": 3,
+      "vi_hint": "đê",
+      "phase": 3,
+      "anchor_word_id": "w_denwa",
+      "audio": {
+        "normal": "assets/audio/ja/kana/de.mp3"
+      },
+      "lesson": "L13"
+    },
+    {
+      "id": "h_do",
+      "char": "ど",
+      "script": "hiragana",
+      "romaji": "do",
+      "row": "da",
+      "stroke_count": 4,
+      "vi_hint": "đô",
+      "phase": 3,
+      "anchor_word_id": "w_budou",
+      "audio": {
+        "normal": "assets/audio/ja/kana/do.mp3"
+      },
+      "lesson": "L13"
+    },
+    {
+      "id": "h_ba",
+      "char": "ば",
+      "script": "hiragana",
+      "romaji": "ba",
+      "row": "ba",
+      "stroke_count": 5,
+      "vi_hint": "ba",
+      "phase": 3,
+      "anchor_word_id": "w_kaban",
+      "audio": {
+        "normal": "assets/audio/ja/kana/ba.mp3"
+      },
+      "lesson": "L14"
+    },
+    {
+      "id": "h_bi",
+      "char": "び",
+      "script": "hiragana",
+      "romaji": "bi",
+      "row": "ba",
+      "stroke_count": 3,
+      "vi_hint": "bi",
+      "phase": 3,
+      "anchor_word_id": "w_ebi",
+      "audio": {
+        "normal": "assets/audio/ja/kana/bi.mp3"
+      },
+      "lesson": "L14"
+    },
+    {
+      "id": "h_bu",
+      "char": "ぶ",
+      "script": "hiragana",
+      "romaji": "bu",
+      "row": "ba",
+      "stroke_count": 6,
+      "vi_hint": "bu",
+      "phase": 3,
+      "anchor_word_id": "w_buta",
+      "audio": {
+        "normal": "assets/audio/ja/kana/bu.mp3"
+      },
+      "lesson": "L14"
+    },
+    {
+      "id": "h_be",
+      "char": "べ",
+      "script": "hiragana",
+      "romaji": "be",
+      "row": "ba",
+      "stroke_count": 3,
+      "vi_hint": "bê",
+      "phase": 3,
+      "anchor_word_id": "w_nabe",
+      "audio": {
+        "normal": "assets/audio/ja/kana/be.mp3"
+      },
+      "lesson": "L14"
+    },
+    {
+      "id": "h_bo",
+      "char": "ぼ",
+      "script": "hiragana",
+      "romaji": "bo",
+      "row": "ba",
+      "stroke_count": 6,
+      "vi_hint": "bô",
+      "phase": 3,
+      "anchor_word_id": "w_boushi",
+      "audio": {
+        "normal": "assets/audio/ja/kana/bo.mp3"
+      },
+      "lesson": "L14"
+    },
+    {
+      "id": "h_pa",
+      "char": "ぱ",
+      "script": "hiragana",
+      "romaji": "pa",
+      "row": "pa",
+      "stroke_count": 4,
+      "vi_hint": "pa (bật hơi nhẹ)",
+      "phase": 3,
+      "anchor_word_id": "w_papa",
+      "audio": {
+        "normal": "assets/audio/ja/kana/pa.mp3"
+      },
+      "lesson": "L15"
+    },
+    {
+      "id": "h_pi",
+      "char": "ぴ",
+      "script": "hiragana",
+      "romaji": "pi",
+      "row": "pa",
+      "stroke_count": 2,
+      "vi_hint": "pi",
+      "phase": 3,
+      "anchor_word_id": "w_enpitsu",
+      "audio": {
+        "normal": "assets/audio/ja/kana/pi.mp3"
+      },
+      "lesson": "L15"
+    },
+    {
+      "id": "h_pu",
+      "char": "ぷ",
+      "script": "hiragana",
+      "romaji": "pu",
+      "row": "pa",
+      "stroke_count": 5,
+      "vi_hint": "pu",
+      "phase": 3,
+      "anchor_word_id": "w_tenpura",
+      "audio": {
+        "normal": "assets/audio/ja/kana/pu.mp3"
+      },
+      "lesson": "L15"
+    },
+    {
+      "id": "h_pe",
+      "char": "ぺ",
+      "script": "hiragana",
+      "romaji": "pe",
+      "row": "pa",
+      "stroke_count": 2,
+      "vi_hint": "pê",
+      "phase": 3,
+      "anchor_word_id": "w_pen",
+      "audio": {
+        "normal": "assets/audio/ja/kana/pe.mp3"
+      },
+      "lesson": "L15"
+    },
+    {
+      "id": "h_po",
+      "char": "ぽ",
+      "script": "hiragana",
+      "romaji": "po",
+      "row": "pa",
+      "stroke_count": 5,
+      "vi_hint": "pô",
+      "phase": 3,
+      "anchor_word_id": "w_tanpopo",
+      "audio": {
+        "normal": "assets/audio/ja/kana/po.mp3"
+      },
+      "lesson": "L15"
     }
   ]
 }

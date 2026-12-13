@@ -1,7 +1,7 @@
 /**
  * js/core/audio.js
  * Quản lý phát âm thanh tiếng Nhật chuẩn (mp3) và hiệu ứng âm thanh (sfx).
- * Xử lý chính sách chặn âm thanh trên trình duyệt di động (iOS/Android).
+ * Hỗ trợ fallback giọng Web Speech tiếng Nhật khi thiếu file MP3 hoặc ngoại tuyến.
  */
 
 export class AudioManager {
@@ -11,14 +11,11 @@ export class AudioManager {
     this.currentAudio = null;
     this.warnedFiles = new Set();
     this.missingFiles = new Set();
-    this.audioCache = new Map(); // path -> AudioBuffer or Audio
-    this.speechFallbackEnabled = options.speechFallbackEnabled ?? false;
+    this.audioCache = new Map();
+    this.speechFallbackEnabled = options.speechFallbackEnabled ?? true;
     this.sfxEnabled = options.sfxEnabled ?? true;
   }
 
-  /**
-   * Mở khoá AudioContext sau tương tác đầu tiên của người dùng
-   */
   async unlock() {
     if (this.isUnlocked) return;
 
@@ -31,7 +28,6 @@ export class AudioManager {
         await this.audioContext.resume();
       }
 
-      // Phát 1 frame im lặng nhỏ để mở khoá iOS Safari
       if (this.audioContext) {
         const buffer = this.audioContext.createBuffer(1, 1, 22050);
         const source = this.audioContext.createBufferSource();
@@ -42,13 +38,10 @@ export class AudioManager {
       this.isUnlocked = true;
     } catch (e) {
       console.warn('Lỗi khi mở khoá AudioContext:', e);
-      this.isUnlocked = true; // Vẫn tiếp tục với HTML5 Audio
+      this.isUnlocked = true;
     }
   }
 
-  /**
-   * Tải trước các file âm thanh để sẵn sàng phát không trễ
-   */
   async preload(paths = []) {
     if (!Array.isArray(paths)) return;
     for (const p of paths) {
@@ -69,6 +62,9 @@ export class AudioManager {
    */
   audioFor(kind, item, speed = 'normal') {
     if (!item) return null;
+    if (kind === 'kanji' || item.script === 'kanji') {
+      return item.audio?.normal || `assets/audio/ja/kanji/${item.id}.mp3`;
+    }
     if (kind === 'kana') {
       return item.audio?.normal || `assets/audio/ja/kana/${item.romaji}.mp3`;
     }
@@ -85,11 +81,23 @@ export class AudioManager {
   }
 
   /**
+   * Lấy text tiếng Nhật phù hợp nhất cho Web Speech fallback
+   */
+  ttsTextFor(item) {
+    if (!item) return '';
+    return item.tts_text || item.reading_kana || item.word || item.char || item.text || '';
+  }
+
+  /**
    * Phát 1 file âm thanh, trả về Promise hoàn thành khi âm thanh dứt.
-   * Nếu thiếu file: ghi console.warn một lần, không bao giờ crash hay treo game.
    */
   play(path, options = {}) {
-    if (!path) return Promise.resolve();
+    if (!path) {
+      if (this.speechFallbackEnabled && options.fallbackText && 'speechSynthesis' in window) {
+        return this.speakWebSpeech(options.fallbackText, options.rate || 0.9);
+      }
+      return Promise.resolve();
+    }
 
     return new Promise((resolve) => {
       this.stopCurrentVoice();
@@ -101,6 +109,7 @@ export class AudioManager {
       if (options.volume !== undefined) audio.volume = options.volume;
 
       let resolved = false;
+      let fellBack = false;
       const done = () => {
         if (!resolved) {
           resolved = true;
@@ -112,20 +121,24 @@ export class AudioManager {
         }
       };
 
+      const triggerFallback = () => {
+        if (fellBack) return;
+        fellBack = true;
+        if (this.speechFallbackEnabled && options.fallbackText && 'speechSynthesis' in window) {
+          this.speakWebSpeech(options.fallbackText, options.rate || 0.9).then(done);
+        } else {
+          done();
+        }
+      };
+
       audio.onended = done;
-      audio.onerror = (e) => {
+      audio.onerror = () => {
         if (!this.warnedFiles.has(path)) {
           console.warn(`[AudioManager] Không tìm thấy hoặc không phát được file: ${path}`);
           this.warnedFiles.add(path);
           this.missingFiles.add(path);
         }
-
-        // Nếu bật dự phòng Web Speech và có chuỗi fallbackText
-        if (this.speechFallbackEnabled && options.fallbackText && 'speechSynthesis' in window) {
-          this.speakWebSpeech(options.fallbackText, options.rate || 1.0).then(done);
-        } else {
-          done();
-        }
+        triggerFallback();
       };
 
       const playPromise = audio.play();
@@ -135,15 +148,12 @@ export class AudioManager {
             console.warn(`[AudioManager] Lỗi play() cho ${path}:`, err.message);
             this.warnedFiles.add(path);
           }
-          done();
+          triggerFallback();
         });
       }
     });
   }
 
-  /**
-   * Phát lần lượt danh sách đường dẫn
-   */
   async playSequence(paths = []) {
     for (const p of paths) {
       if (p) {
@@ -176,27 +186,42 @@ export class AudioManager {
   }
 
   /**
-   * Dự phòng bằng giọng Web Speech khi thiếu file và phụ huynh bật cấu hình
+   * Dự phòng bằng giọng Web Speech khi thiếu file
    */
   speakWebSpeech(text, rate = 0.9) {
     return new Promise((resolve) => {
+      if (!text || !('speechSynthesis' in window)) {
+        resolve();
+        return;
+      }
+      let settled = false;
+      const finish = () => {
+        if (!settled) {
+          settled = true;
+          clearTimeout(safetyTimer);
+          resolve();
+        }
+      };
+      const safetyTimer = setTimeout(finish, 3500);
+
       try {
+        window.speechSynthesis.cancel();
         const u = new SpeechSynthesisUtterance(text);
         u.lang = 'ja-JP';
         u.rate = rate;
-        u.onend = () => resolve();
-        u.onerror = () => resolve();
+        const voices = window.speechSynthesis.getVoices?.() || [];
+        const jaVoice = voices.find(v => v.lang?.startsWith('ja') && /nanami|haruka|google/i.test(v.name))
+          || voices.find(v => v.lang?.startsWith('ja'));
+        if (jaVoice) u.voice = jaVoice;
+        u.onend = finish;
+        u.onerror = finish;
         window.speechSynthesis.speak(u);
       } catch {
-        resolve();
+        finish();
       }
     });
   }
 
-  /**
-   * Tạo hiệu ứng âm thanh (SFX) sinh động bằng Web Audio API
-   * (Đảm bảo luôn có tiếng ding, pop, đúng, vỗ tay ngay cả khi chưa có sfx mp3 ngoài)
-   */
   playSfx(type) {
     if (!this.sfxEnabled) return;
     try {
@@ -221,7 +246,6 @@ export class AudioManager {
         osc.start(now);
         osc.stop(now + 0.05);
       } else if (type === 'pop') {
-        // Tiếng bóng bay nổ
         const osc = ctx.createOscillator();
         const gain = ctx.createGain();
         osc.type = 'triangle';
@@ -234,15 +258,14 @@ export class AudioManager {
         osc.start(now);
         osc.stop(now + 0.08);
       } else if (type === 'correct') {
-        // Tiếng chuông đúng 2 nốt Đô - Sol
         const osc1 = ctx.createOscillator();
         const osc2 = ctx.createOscillator();
         const gain = ctx.createGain();
         osc1.type = 'sine';
         osc2.type = 'sine';
-        osc1.frequency.setValueAtTime(523.25, now); // C5
-        osc1.frequency.setValueAtTime(659.25, now + 0.1); // E5
-        osc2.frequency.setValueAtTime(783.99, now + 0.2); // G5
+        osc1.frequency.setValueAtTime(523.25, now);
+        osc1.frequency.setValueAtTime(659.25, now + 0.1);
+        osc2.frequency.setValueAtTime(783.99, now + 0.2);
         gain.gain.setValueAtTime(0.2, now);
         gain.gain.exponentialRampToValueAtTime(0.01, now + 0.45);
         osc1.connect(gain);
@@ -253,7 +276,6 @@ export class AudioManager {
         osc2.start(now + 0.2);
         osc2.stop(now + 0.45);
       } else if (type === 'wrong') {
-        // Âm nhẹ rung không phạt nặng
         const osc = ctx.createOscillator();
         const gain = ctx.createGain();
         osc.type = 'sine';
@@ -266,7 +288,6 @@ export class AudioManager {
         osc.start(now);
         osc.stop(now + 0.2);
       } else if (type === 'stamp') {
-        // Tiếng đóng con dấu ga
         const osc = ctx.createOscillator();
         const gain = ctx.createGain();
         osc.type = 'sine';
@@ -279,7 +300,6 @@ export class AudioManager {
         osc.start(now);
         osc.stop(now + 0.12);
       } else if (type === 'fanfare') {
-        // Nốt nhạc chúc mừng
         const notes = [523.25, 659.25, 783.99, 1046.5];
         notes.forEach((freq, idx) => {
           const osc = ctx.createOscillator();
@@ -295,7 +315,7 @@ export class AudioManager {
         });
       }
     } catch {
-      // bỏ qua lỗi sinh âm thanh Web Audio
+      // bỏ qua
     }
   }
 
@@ -327,9 +347,6 @@ export class AudioManager {
     return data?.uiPhraseById?.[phraseId] || null;
   }
 
-  /**
-   * Phát lời khen tiếng Nhật ngẫu nhiên (nhắc tên マイちゃん)
-   */
   async playPraise(data, onEnd) {
     const phrase = this.getPraisePhrase(data);
     if (phrase) {
@@ -340,9 +357,6 @@ export class AudioManager {
     return null;
   }
 
-  /**
-   * Phát lời động viên tiếng Nhật khi sai (nhẹ nhàng nhắc マイちゃん thử lại)
-   */
   async playEncouragement(data, onEnd) {
     const phrase = this.getEncouragePhrase(data);
     if (phrase) {

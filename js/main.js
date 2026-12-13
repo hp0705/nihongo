@@ -1,7 +1,7 @@
 /**
  * js/main.js
  * Điểm khởi chạy chính của Nihongo Adventure.
- * Quản lý khởi động, nạp dữ liệu, router hash, phiên âm thanh và giới hạn thời gian.
+ * Quản lý khởi động, nạp dữ liệu 3 tuyến, router hash (bao gồm Bảng chữ cái & Tập viết), âm thanh và giới hạn thời gian.
  */
 
 import { loadAll } from './core/data.js';
@@ -17,9 +17,11 @@ import stationScreen from './screens/station.js';
 import resultScreen from './screens/result.js';
 import stickersScreen from './screens/stickers.js';
 import parentScreen from './screens/parent.js';
+import chartScreen from './screens/chart.js';
 
 // Games
 import meetGame from './games/meet.js';
+import writeGame from './games/write.js';
 import listenPickGame from './games/listen_pick.js';
 import bubblePopGame from './games/bubble_pop.js';
 import karutaGame from './games/karuta.js';
@@ -27,6 +29,7 @@ import wordBuilderGame from './games/word_builder.js';
 
 const gamesMap = {
   meet: meetGame,
+  write: writeGame,
   listen_pick: listenPickGame,
   bubble_pop: bubblePopGame,
   karuta: karutaGame,
@@ -45,8 +48,6 @@ class App {
     this.lastResult = null;
     this.sessionStartTime = Date.now();
     this.hasUnlockedAudio = false;
-
-    // Giới hạn thời gian chơi
     this.timeWarningShown = false;
   }
 
@@ -54,29 +55,21 @@ class App {
     this.showLoading();
 
     try {
-      // Nạp toàn bộ dữ liệu từ các file JSON trong ./data/
       this.data = await loadAll('./data');
 
-      // Đồng bộ thiết lập âm thanh
       const settings = this.progress.getSettings();
-      this.audio.speechFallbackEnabled = !!settings.speech_fallback;
+      this.audio.speechFallbackEnabled = settings.speech_fallback !== false;
 
-      // Khởi động router
       window.addEventListener('hashchange', () => this.handleRoute());
-
-      // Khởi động bộ đếm giới hạn thời gian mỗi ngày
       this.startTimerCheck();
 
-      // Nếu chưa có hash hoặc hash là rỗng -> vào màn khởi động
       if (!window.location.hash || window.location.hash === '#/') {
         this.navigate('#/start');
       } else {
         this.handleRoute();
       }
 
-      // Đăng ký Service Worker cho PWA (khi chạy https hoặc localhost)
       this.registerServiceWorker();
-
     } catch (err) {
       console.error('Lỗi nạp dữ liệu:', err);
       this.showErrorScreen(err);
@@ -126,11 +119,11 @@ class App {
           <h1 class="start-title">
             <span class="train-badge">🚅</span> Nihongo Adventure
           </h1>
-          <p class="start-subtitle">Chuyến tàu Shinkansen của Bé Mây</p>
+          <p class="start-subtitle">Hiragana · Katakana · Kanji Lớp 1 · Tập Viết</p>
 
           <button class="btn-start-huge glow" id="btn-start-game" aria-label="Bắt đầu học">
             <span class="start-btn-ja">はじめよう!</span>
-            <span class="start-btn-vi">Bắt đầu nào!</span>
+            <span class="start-btn-vi">Lên tàu thôi nào!</span>
           </button>
 
           <p class="start-hint">Chạm vào nút để bật âm thanh tiếng Nhật chuẩn nhé!</p>
@@ -146,19 +139,16 @@ class App {
       startBtn.classList.add('pulse');
       startBtn.style.pointerEvents = 'none';
 
-      // Mở khoá âm thanh AudioContext
       await this.audio.unlock();
       this.hasUnlockedAudio = true;
       this.audio.playSfx('fanfare');
 
-      // Phát lời chào "はじめよう!" và CHỜ phát hết 100% âm thanh
       const hajimeyou = this.data.uiPhraseById['ui_hajimeyou'];
       if (hajimeyou) {
         const path = this.audio.audioFor('ui', hajimeyou);
         await this.audio.play(path, { fallbackText: 'はじめよう' });
       }
 
-      // Nghỉ nhẹ 300ms sau khi âm thanh dứt rồi mới chuyển sang màn hình chính
       setTimeout(() => {
         this.navigate('#/home');
       }, 300);
@@ -176,7 +166,6 @@ class App {
     const parts = rawHash.replace(/^#\/?/, '').split('/');
     const route = parts[0] || 'start';
 
-    // Dừng mọi âm thanh cũ khi chuyển màn hình
     this.audio.stopAll();
 
     if (route === 'start') {
@@ -199,6 +188,24 @@ class App {
         navigate: (h) => this.navigate(h),
         lessonId
       });
+    } else if (route === 'chart') {
+      const track = parts[1] || this.progress.getSettings().active_track || 'hiragana';
+      chartScreen.render({
+        root: this.root,
+        data: this.data,
+        audio: this.audio,
+        progress: this.progress,
+        navigate: (h) => this.navigate(h),
+        track
+      });
+    } else if (route === 'write') {
+      const charId = parts[1];
+      await this.runStandaloneWrite(charId ? [charId] : null);
+    } else if (route === 'write-quick') {
+      const track = parts[1] || this.progress.getSettings().active_track || 'hiragana';
+      const pool = this.data.taughtKanaIds(999, track);
+      const picked = srs.pickItems(pool, this.progress.state.kana, Math.min(5, pool.length), { rng: this.rng });
+      await this.runStandaloneWrite(picked, track);
     } else if (route === 'play') {
       const lessonId = parts[1] || 'L1';
       const gameId = parts[2] || 'meet';
@@ -234,6 +241,41 @@ class App {
       });
     } else {
       this.navigate('#/home');
+    }
+  }
+
+  async runStandaloneWrite(charIds, trackHint = null) {
+    if (!charIds || charIds.length === 0) {
+      this.navigate('#/chart');
+      return;
+    }
+    const firstItem = this.data.kanaById[charIds[0]];
+    const track = trackHint || firstItem?.script || 'hiragana';
+    const settings = this.progress.getSettings();
+    const ctx = {
+      data: this.data,
+      audio: this.audio,
+      progress: this.progress,
+      srs,
+      rng: this.rng,
+      root: this.root,
+      lesson: { id: 'free', track, type: 'new', kana: charIds },
+      level: 1,
+      settings,
+      onExit: () => {
+        this.navigate(`#/chart/${track}`);
+      }
+    };
+
+    try {
+      const result = await writeGame.start(ctx, { charIds });
+      if (result) {
+        this.lastResult = result;
+        this.navigate('#/result/free/write');
+      }
+    } catch (err) {
+      console.error('Lỗi tập viết:', err);
+      this.navigate(`#/chart/${track}`);
     }
   }
 
@@ -326,7 +368,7 @@ class App {
       const passed = await UI.askParentMathGate();
       if (passed) {
         this.timeWarningShown = false;
-        this.sessionStartTime = Date.now(); // Gia hạn thêm 1 phiên
+        this.sessionStartTime = Date.now();
       }
     };
   }
@@ -340,7 +382,6 @@ class App {
   }
 }
 
-// Khởi chạy app khi trang tải xong
 window.addEventListener('DOMContentLoaded', () => {
   const app = new App();
   app.init();

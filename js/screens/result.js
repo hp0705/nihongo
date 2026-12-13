@@ -10,44 +10,47 @@ export default {
     root.innerHTML = '';
 
     const stars = result?.stars || 1;
-    const lesson = data.lessonById[lessonId] || data.lessonsOrdered[0];
+    const isStandaloneWrite = lessonId === 'free';
+    const lesson = !isStandaloneWrite ? (data.lessonById[lessonId] || data.lessonsOrdered[0]) : null;
+    const track = lesson?.track || progress.getSettings().active_track || 'hiragana';
 
-    // Ghi nhận sao và kết quả trò chơi
     progress.addStars(stars);
-    progress.recordGameResult(lessonId, gameId, stars);
-    progress.markMissionGameDone(lessonId, gameId);
 
-    // Kiểm tra xem đã hoàn thành toàn bộ trò chơi của ga để đóng dấu chưa
-    const availableGames = (lesson.games || []).filter(g => {
-      if (g === 'karuta' && data.readableWords(lesson.order).length < 6) return false;
-      return true;
-    });
-
-    const isAllGamesPlayed = availableGames.every(g => progress.getLessonStars(lesson.id, g) > 0);
-    const wasAlreadyStamped = progress.hasStamp(lesson.id);
     let newlyStamped = false;
-    if (isAllGamesPlayed && !wasAlreadyStamped) {
-      progress.setStamp(lesson.id);
-      newlyStamped = true;
-    }
-
-    // Kiểm tra xem có nhận được sticker từ nhiệm vụ hôm nay không
-    const mission = progress.getTodayMission(data.lessonsOrdered);
     let newlyUnlockedSticker = null;
-    if (mission.completed && !mission.claimed_sticker) {
-      // Chọn 1 sticker chưa có
-      const currentStickers = progress.getStickers();
-      const allStickers = data.config.stickers || [];
-      const unowned = allStickers.filter(s => !currentStickers.includes(s));
-      if (unowned.length > 0) {
-        newlyUnlockedSticker = unowned[Math.floor(Math.random() * unowned.length)];
-        progress.unlockSticker(newlyUnlockedSticker);
+
+    if (lesson) {
+      progress.recordGameResult(lessonId, gameId, stars);
+      progress.markMissionGameDone(lessonId, gameId);
+
+      const readableWords = data.readableWords(lesson.order, track);
+      const isKanjiTrack = track === 'kanji';
+      const availableGames = (lesson.games || []).filter(g => {
+        if (g === 'karuta' && !isKanjiTrack && readableWords.length < 4) return false;
+        return true;
+      });
+
+      const isAllGamesPlayed = availableGames.every(g => progress.getLessonStars(lesson.id, g) > 0);
+      const wasAlreadyStamped = progress.hasStamp(lesson.id);
+      if (isAllGamesPlayed && !wasAlreadyStamped) {
+        progress.setStamp(lesson.id);
+        newlyStamped = true;
       }
-      mission.claimed_sticker = true;
-      progress.save();
+
+      const mission = progress.getTodayMission(data.lessonsOrdered, false, track);
+      if (mission.completed && !mission.claimed_sticker) {
+        const currentStickers = progress.getStickers();
+        const allStickers = data.config.stickers || [];
+        const unowned = allStickers.filter(s => !currentStickers.includes(s));
+        if (unowned.length > 0) {
+          newlyUnlockedSticker = unowned[Math.floor(Math.random() * unowned.length)];
+          progress.unlockSticker(newlyUnlockedSticker);
+        }
+        mission.claimed_sticker = true;
+        progress.save();
+      }
     }
 
-    // Chọn lời khen tiếng Nhật ngẫu nhiên (ưu tiên khen マイちゃん)
     const praisePhrases = [
       'ui_mai_jouzu',
       'ui_mai_sugoi',
@@ -71,7 +74,6 @@ export default {
             <p class="praise-vi">${praiseItem?.vi || 'Bé làm tốt lắm!'}</p>
           </div>
 
-          <!-- Hiển thị các ngôi sao đạt được -->
           <div class="result-stars-row">
             ${[1, 2, 3].map(i => `
               <div class="star-burst ${i <= stars ? 'active' : ''}" style="animation-delay: ${i * 0.25}s">
@@ -80,8 +82,7 @@ export default {
             `).join('')}
           </div>
 
-          <!-- Thông báo phần thưởng con dấu ga mới -->
-          ${newlyStamped ? `
+          ${newlyStamped && lesson ? `
             <div class="reward-banner stamp-banner">
               <span class="stamp-giant">💮</span>
               <div class="reward-text">
@@ -91,7 +92,6 @@ export default {
             </div>
           ` : ''}
 
-          <!-- Thông báo mở khoá sticker từ nhiệm vụ hôm nay -->
           ${newlyUnlockedSticker ? `
             <div class="reward-banner sticker-banner">
               <span class="gift-box-anim">🎁 ➔ ${newlyUnlockedSticker}</span>
@@ -102,10 +102,9 @@ export default {
             </div>
           ` : ''}
 
-          <!-- Các nút hành động -->
           <div class="result-actions">
             <button class="btn-primary btn-action-large" id="btn-result-continue">
-              ▶ Chơi tiếp
+              ${lesson ? '▶ Chơi tiếp' : '📖 Về bảng chữ'}
             </button>
             <button class="btn-secondary btn-action-large" id="btn-result-home">
               🏠 Về bản đồ ga
@@ -115,7 +114,6 @@ export default {
       </div>
     `;
 
-    // Hiệu ứng pháo hoa & âm thanh khen ngợi
     setTimeout(() => {
       audio.playSfx('fanfare');
       UI.triggerConfetti();
@@ -128,13 +126,15 @@ export default {
       }
     }, 200);
 
-    // Chơi tiếp
     root.querySelector('#btn-result-continue').onclick = () => {
       audio.playSfx('click');
-      navigate(`#/station/${lesson.id}`);
+      if (lesson) {
+        navigate(`#/station/${lesson.id}`);
+      } else {
+        navigate(`#/chart/${track}`);
+      }
     };
 
-    // Về trang chủ
     root.querySelector('#btn-result-home').onclick = () => {
       audio.playSfx('click');
       navigate('#/home');

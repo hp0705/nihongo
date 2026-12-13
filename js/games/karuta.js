@@ -1,6 +1,7 @@
 /**
  * js/games/karuta.js
  * Trò 4: "Karuta" - đấu thẻ bài truyền thống Nhật Bản với Bé Mây.
+ * Hỗ trợ từ vựng Hiragana/Katakana và thẻ chữ Kanji Lớp 1.
  */
 
 import { UI } from '../core/ui.js';
@@ -12,20 +13,31 @@ export default {
     const { data, audio, progress, srs, rng, root, lesson, level = 1, settings, onExit } = ctx;
     root.innerHTML = '';
 
-    const readableWords = data.readableWords(lesson.order);
-    if (readableWords.length < 4) {
+    const track = lesson.track || 'hiragana';
+    const isKanjiTrack = track === 'kanji';
+    const readableWords = !isKanjiTrack ? data.readableWords(lesson.order, track) : [];
+
+    // Nếu tuyến Kanji hoặc chưa đủ 4 từ thì đấu Karuta bằng các chữ đã học cùng tuyến
+    const useWordCards = !isKanjiTrack && readableWords.length >= 4;
+    const kind = useWordCards ? 'word' : 'kana';
+    const poolIds = useWordCards
+      ? readableWords.map(w => w.id)
+      : data.taughtKanaIds(lesson.order, track);
+
+    if (poolIds.length < 3) {
       return { stars: 3, correct: 0, wrong: 0, answers: [] };
     }
 
     const karutaConfig = data.config?.games?.karuta || {};
-    const cardsOnBoardCount = karutaConfig.cards_on_board?.[Math.min(level - 1, 2)] || 4;
+    const cardsOnBoardCount = Math.min(poolIds.length, karutaConfig.cards_on_board?.[Math.min(level - 1, 2)] || 4);
     const botReactionSeconds = karutaConfig.bot_reaction_seconds?.[Math.min(level - 1, 2)] || 5;
-    const botName = karutaConfig.bot_name || 'Bé Mây';
 
-    const questionsCount = Math.min(readableWords.length, data.config?.session?.questions_per_game || 8);
-    const poolIds = readableWords.map(w => w.id);
-
-    const questions = srs.pickItems(poolIds, progress.state.words, questionsCount, { rng });
+    const questionsCount = Math.min(poolIds.length, data.config?.session?.questions_per_game || 8);
+    const progressMap = kind === 'word' ? progress.state.words : progress.state.kana;
+    const questions = srs.pickItems(poolIds, progressMap, questionsCount, {
+      mustInclude: useWordCards ? [] : data.getLessonItems(lesson),
+      rng
+    });
 
     const answers = [];
     let childScore = 0;
@@ -50,7 +62,7 @@ export default {
         resolve(null);
       }
 
-      function renderHeader(currentStep, totalSteps) {
+      function renderHeader() {
         return `
           <div class="game-header">
             <button class="btn-exit-hold" id="btn-game-exit" aria-label="Thoát">
@@ -85,7 +97,6 @@ export default {
           e.preventDefault();
           startTime = Date.now();
           fill.style.width = '0%';
-
           function step() {
             const elapsed = Date.now() - startTime;
             const pct = Math.min(100, (elapsed / 1000) * 100);
@@ -116,7 +127,6 @@ export default {
         cleanup();
 
         if (idx >= questions.length) {
-          // Kết thúc ván Karuta
           let stars = 1;
           if (totalWrong <= 1) stars = 3;
           else if (totalWrong <= 3) stars = 2;
@@ -131,10 +141,9 @@ export default {
         }
 
         const targetId = questions[idx];
-        const targetWord = data.wordById[targetId];
+        const targetItem = kind === 'word' ? data.wordById[targetId] : data.kanaById[targetId];
 
-        // Lấy các thẻ nhiễu trên chiếu tatami
-        const distractors = srs.makeDistractors(targetId, poolIds, cardsOnBoardCount - 1, 'word', rng, data);
+        const distractors = srs.makeDistractors(targetId, poolIds, cardsOnBoardCount - 1, kind, rng, data);
         const boardCardIds = rng.shuffle([targetId, ...distractors]);
 
         let isRoundOver = false;
@@ -142,17 +151,34 @@ export default {
 
         root.innerHTML = `
           <div class="game-container karuta-game">
-            ${renderHeader(idx, questions.length)}
-            
+            ${renderHeader()}
+
+            ${isKanjiTrack ? `
+              <div class="bubble-kanji-hint">
+                <span>Tranh thẻ Kanji:</span>
+                <strong>${targetItem.emoji || '✨'} ${targetItem.meaning_vi}</strong>
+              </div>
+            ` : ''}
+
             <div class="karuta-tatami-board">
               <div class="tatami-grid cards-${boardCardIds.length}">
                 ${boardCardIds.map(id => {
-                  const w = data.wordById[id];
+                  if (kind === 'word') {
+                    const w = data.wordById[id];
+                    return `
+                      <div class="karuta-card" data-id="${id}">
+                        <div class="karuta-emoji">${w.emoji || '✨'}</div>
+                        <div class="karuta-word">${w.word}</div>
+                        ${settings.romaji ? `<div class="karuta-romaji">${w.romaji}</div>` : ''}
+                      </div>
+                    `;
+                  }
+                  const k = data.kanaById[id];
                   return `
                     <div class="karuta-card" data-id="${id}">
-                      <div class="karuta-emoji">${w.emoji || '✨'}</div>
-                      <div class="karuta-word">${w.word}</div>
-                      ${settings.romaji ? `<div class="karuta-romaji">${w.romaji}</div>` : ''}
+                      <div class="karuta-emoji">${k.emoji || '🎴'}</div>
+                      <div class="karuta-word karuta-char-big">${k.char}</div>
+                      ${isKanjiTrack ? `<div class="karuta-romaji">${k.meaning_vi}</div>` : (settings.romaji ? `<div class="karuta-romaji">${k.romaji}</div>` : '')}
                     </div>
                   `;
                 }).join('')}
@@ -164,31 +190,28 @@ export default {
         bindExitButton();
 
         const replayBtn = root.querySelector('#btn-replay-header');
-        async function playWordAudio() {
+        async function playTargetAudio() {
           if (replayBtn) replayBtn.classList.add('pulse');
-          const path = audio.audioFor('word', targetWord, 'normal');
-          await audio.play(path, { fallbackText: targetWord.word });
+          const audioKind = kind === 'word' ? 'word' : (isKanjiTrack ? 'kanji' : 'kana');
+          const path = audio.audioFor(audioKind, targetItem, 'normal');
+          await audio.play(path, { fallbackText: audio.ttsTextFor(targetItem) });
           if (replayBtn) replayBtn.classList.remove('pulse');
         }
 
         if (replayBtn) {
           replayBtn.onclick = () => {
             audio.playSfx('click');
-            playWordAudio();
+            playTargetAudio();
           };
         }
 
-        // Tự động đọc từ
-        setTimeout(playWordAudio, 200);
+        setTimeout(playTargetAudio, 200);
 
-        // Tính thời gian phản ứng của Bé Mây
         let reactionTime = (botReactionSeconds + (rng.random() * 1.5 - 0.75)) * 1000;
         if (consecutiveMistakes >= 2) {
-          // Giãn thêm 2 giây cho Bé Mây nếu bé liên tiếp sai
           reactionTime += 2000;
         }
 
-        // Bé Mây tự động lấy thẻ nếu bé không bấm kịp
         botTimer = setTimeout(() => {
           if (isRoundOver || isExited) return;
           isRoundOver = true;
@@ -202,10 +225,9 @@ export default {
           }
 
           audio.playSfx('wrong');
-          answers.push({ kind: 'word', id: targetId, correct: false });
-          progress.recordAnswer('word', targetId, false, data.config.mastery);
+          answers.push({ kind, id: targetId, correct: false });
+          progress.recordAnswer(kind, targetId, false, data.config.mastery);
 
-          // Hiện ngay bong bóng động viên nhẹ nhàng cho マイちゃん
           const botEncouragePhrase = audio.getEncouragePhrase(data);
           if (botEncouragePhrase) {
             UI.showCheerBubble(botEncouragePhrase.text, botEncouragePhrase.vi, 'yawn');
@@ -218,7 +240,6 @@ export default {
           }, 1400);
         }, Math.max(2500, reactionTime));
 
-        // Bé chạm thẻ
         const cards = root.querySelectorAll('.karuta-card');
         cards.forEach(card => {
           card.onclick = () => {
@@ -236,10 +257,9 @@ export default {
               audio.playSfx('correct');
 
               const isFirstTry = roundWrong === 0;
-              answers.push({ kind: 'word', id: targetId, correct: isFirstTry });
-              progress.recordAnswer('word', targetId, isFirstTry, data.config.mastery);
+              answers.push({ kind, id: targetId, correct: isFirstTry });
+              progress.recordAnswer(kind, targetId, isFirstTry, data.config.mastery);
 
-              // Hiện ngay bong bóng khen ngợi マイちゃん và phát âm thanh tiếng Nhật
               const phrase = audio.getPraisePhrase(data);
               let praisePromise = Promise.resolve();
               if (phrase) {
@@ -247,7 +267,6 @@ export default {
                 praisePromise = audio.play(audio.audioFor('ui', phrase), { fallbackText: phrase.text });
               }
 
-              // Đợi lời khen phát xong hoàn toàn + nghỉ nhẹ 400ms rồi mới chuyển sang câu hỏi tiếp theo
               praisePromise.then(() => {
                 setTimeout(() => {
                   if (!isExited) {
@@ -262,18 +281,16 @@ export default {
               card.classList.add('shake', 'wrong');
               audio.playSfx('wrong');
 
-              // Hiện ngay bong bóng động viên マイちゃん và phát âm thanh tiếng Nhật
               const phrase = audio.getEncouragePhrase(data);
               if (phrase) {
                 UI.showCheerBubble(phrase.text, phrase.vi, 'yawn');
                 audio.play(audio.audioFor('ui', phrase), { fallbackText: phrase.text }).then(() => {
-                  setTimeout(playWordAudio, 200);
+                  setTimeout(playTargetAudio, 200);
                 });
               } else {
-                setTimeout(playWordAudio, 200);
+                setTimeout(playTargetAudio, 200);
               }
 
-              // Sau 2 lần bấm sai: tự động làm thẻ đúng phát sáng
               if (roundWrong >= 2) {
                 const correctCard = root.querySelector(`.karuta-card[data-id="${targetId}"]`);
                 if (correctCard) correctCard.classList.add('hint-highlight');
