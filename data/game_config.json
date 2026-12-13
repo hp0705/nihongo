@@ -136,7 +136,8 @@
       ]
     },
     "write": {
-      "stroke_tolerance": 0.24,
+      "min_overlap": 0.7,
+      "overlap_radius": 15,
       "demo_stroke_ms": 650,
       "colors": [
         "#0f172a",

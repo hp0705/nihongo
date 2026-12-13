@@ -12,6 +12,18 @@ function dist(a, b) {
   return Math.hypot(dx, dy);
 }
 
+function unitVec(a, b) {
+  const dx = b.x - a.x;
+  const dy = b.y - a.y;
+  const len = Math.hypot(dx, dy);
+  if (len < 0.001) return null;
+  return { x: dx / len, y: dy / len };
+}
+
+function dot(u, v) {
+  return u.x * v.x + u.y * v.y;
+}
+
 function polylineLength(pts) {
   let len = 0;
   for (let i = 1; i < pts.length; i++) {
@@ -72,6 +84,8 @@ export default {
     const writeCfg = data.config?.games?.write || {};
     const colors = writeCfg.colors || ['#0f172a', '#0284c7', '#e11d48', '#059669'];
     const demoStrokeMs = writeCfg.demo_stroke_ms || 600;
+    const minOverlap = writeCfg.min_overlap ?? 0.70;
+    const overlapRadius = writeCfg.overlap_radius ?? 15;
 
     const answers = [];
     let totalCorrect = 0;
@@ -235,6 +249,7 @@ export default {
         let wrongOnChar = 0;
         let wrongOnStroke = 0;
         let isCompleted = false;
+        let completedGuidedStrokes = []; // Giữ nguyên nét thật của bé ở chế độ tập theo nét [{ points, color }]
         let freehandStrokes = []; // Mảng các nét vẽ tự do [{ points, color }]
         let activeStrokePts = null;
 
@@ -269,7 +284,7 @@ export default {
                   <button class="btn-write-tool" id="btn-toggle-ghost">
                     ${showGhost ? '🙈 Ẩn mẫu' : '👁️ Hiện mẫu'}
                   </button>
-                  <button class="btn-write-tool" id="btn-undo-stroke" style="${mode === 'freehand' ? '' : 'display:none'}">↩️ Hoàn tác</button>
+                  <button class="btn-write-tool" id="btn-undo-stroke">↩️ Hoàn tác</button>
                   <button class="btn-write-tool" id="btn-clear-board">🗑️ Xoá</button>
                 </div>
 
@@ -403,10 +418,24 @@ export default {
           ctx2d.clearRect(0, 0, rect.width, rect.height);
           if (mode === 'freehand') {
             drawStrokeListOnCanvas(freehandStrokes);
+          } else {
+            drawStrokeListOnCanvas(completedGuidedStrokes);
           }
           if (activeStrokePts && activeStrokePts.length > 0) {
             drawStrokeListOnCanvas([{ points: activeStrokePts, color: activeColor }]);
           }
+        }
+
+        function buildArrowHeadSvg(d) {
+          measurePath.setAttribute('d', d);
+          const totalLen = measurePath.getTotalLength();
+          if (totalLen < 6) return '';
+          const tipPos = Math.min(totalLen, totalLen * 0.92);
+          const prevPos = Math.max(0, tipPos - 4);
+          const tip = measurePath.getPointAtLength(tipPos);
+          const prev = measurePath.getPointAtLength(prevPos);
+          const angle = Math.atan2(tip.y - prev.y, tip.x - prev.x) * (180 / Math.PI);
+          return `<polygon points="-4,-3.2 4,0 -4,3.2" fill="#e11d48" transform="translate(${tip.x.toFixed(1)}, ${tip.y.toFixed(1)}) rotate(${angle.toFixed(1)})" />`;
         }
 
         function renderSvgLayers() {
@@ -416,33 +445,27 @@ export default {
             return;
           }
 
-          // Ghost layer
+          // Ghost layer (chữ mẫu mờ)
           ghostLayer.innerHTML = showGhost
             ? strokePaths.map(d => `
                 <path d="${d}" fill="none" stroke="#cbd5e1" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" />
               `).join('')
             : '';
 
-          if (mode === 'guided') {
-            // Các nét đã hoàn thành
-            doneLayer.innerHTML = strokePaths.slice(0, currentStrokeIdx).map(d => `
-              <path d="${d}" fill="none" stroke="${activeColor}" stroke-width="7.2" stroke-linecap="round" stroke-linejoin="round" />
-            `).join('');
+          // Giữ nguyên nét viết thật của bé trên <canvas>, không vẽ đè SVG chuẩn vào doneLayer
+          doneLayer.innerHTML = '';
 
-            // Nét hiện tại cần viết + số thứ tự nét
-            if (!isCompleted && currentStrokeIdx < strokePaths.length) {
-              const curD = strokePaths[currentStrokeIdx];
-              const startPt = strokeStarts[currentStrokeIdx] || [54.5, 54.5];
-              guideLayer.innerHTML = `
-                <path class="guide-active-stroke" d="${curD}" fill="none" stroke="#fb7185" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 5" opacity="0.85" />
-                <circle cx="${startPt[0]}" cy="${startPt[1]}" r="6.8" fill="#e11d48" stroke="#ffffff" stroke-width="1.5" class="guide-start-badge" />
-                <text x="${startPt[0]}" y="${startPt[1] + 2.4}" text-anchor="middle" font-size="6.8" font-weight="900" fill="#ffffff">${currentStrokeIdx + 1}</text>
-              `;
-            } else {
-              guideLayer.innerHTML = '';
-            }
+          if (mode === 'guided' && !isCompleted && currentStrokeIdx < strokePaths.length) {
+            const curD = strokePaths[currentStrokeIdx];
+            const startPt = strokeStarts[currentStrokeIdx] || [54.5, 54.5];
+            const arrowHtml = buildArrowHeadSvg(curD);
+            guideLayer.innerHTML = `
+              <path class="guide-active-stroke" d="${curD}" fill="none" stroke="#fb7185" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 5" opacity="0.85" />
+              ${arrowHtml}
+              <circle cx="${startPt[0]}" cy="${startPt[1]}" r="6.8" fill="#e11d48" stroke="#ffffff" stroke-width="1.5" class="guide-start-badge" />
+              <text x="${startPt[0]}" y="${startPt[1] + 2.4}" text-anchor="middle" font-size="6.8" font-weight="900" fill="#ffffff">${currentStrokeIdx + 1}</text>
+            `;
           } else {
-            doneLayer.innerHTML = '';
             guideLayer.innerHTML = '';
           }
         }
@@ -501,49 +524,120 @@ export default {
           return { pts, totalLen };
         }
 
-        function checkGuidedStroke(drawnPts) {
-          if (drawnPts.length < 2) return false;
+        function evaluateGuidedStroke(drawnPts) {
+          if (drawnPts.length < 2) {
+            return { ok: false, overlapPct: 0, reason: 'too_short' };
+          }
+          const SAMPLE_COUNT = 24;
           const d = strokePaths[currentStrokeIdx];
-          const { pts: targetPts, totalLen: targetLen } = sampleTargetStroke(d, 16);
+          const { pts: targetPts, totalLen: targetLen } = sampleTargetStroke(d, SAMPLE_COUNT);
           const drawnLen = polylineLength(drawnPts);
+          const sampledDrawn = samplePolyline(drawnPts, SAMPLE_COUNT);
 
-          const isShortDot = targetLen < 16;
-          if (isShortDot) {
-            if (drawnLen < 1.5 || drawnLen > 55) return false;
-            const dStart = dist(drawnPts[0], targetPts[0]);
-            const dEnd = dist(drawnPts[drawnPts.length - 1], targetPts[targetPts.length - 1]);
-            return dStart <= 32 && dEnd <= 34;
-          }
-
-          if (drawnLen < targetLen * 0.42 || drawnLen > targetLen * 2.5) return false;
-
-          const startDist = dist(drawnPts[0], targetPts[0]);
-          const endDist = dist(drawnPts[drawnPts.length - 1], targetPts[targetPts.length - 1]);
-          if (startDist > 30 || endDist > 33) return false;
-
-          const sampledDrawn = samplePolyline(drawnPts, 16);
-          let sumDist = 0;
-          for (const dp of sampledDrawn) {
-            let minD = Infinity;
-            for (const tp of targetPts) {
-              const dd = dist(dp, tp);
-              if (dd < minD) minD = dd;
-            }
-            sumDist += minD;
-          }
-          const avgDist = sumDist / sampledDrawn.length;
-          if (avgDist > 22) return false;
-
-          let covered = 0;
+          // Tính độ trùng nét 2 chiều (tỷ lệ phủ nét chuẩn & tỷ lệ điểm vẽ bám sát nét chuẩn)
+          let coveredTarget = 0;
           for (const tp of targetPts) {
             let minD = Infinity;
             for (const dp of sampledDrawn) {
               const dd = dist(tp, dp);
               if (dd < minD) minD = dd;
             }
-            if (minD <= 26) covered++;
+            if (minD <= overlapRadius) coveredTarget++;
           }
-          return (covered / targetPts.length) >= 0.6;
+
+          let onTrackDrawn = 0;
+          for (const dp of sampledDrawn) {
+            let minD = Infinity;
+            for (const tp of targetPts) {
+              const dd = dist(dp, tp);
+              if (dd < minD) minD = dd;
+            }
+            if (minD <= overlapRadius) onTrackDrawn++;
+          }
+
+          const targetRatio = coveredTarget / targetPts.length;
+          const drawnRatio = onTrackDrawn / sampledDrawn.length;
+          const overlapRatio = Math.min(targetRatio, drawnRatio);
+          const overlapPct = Math.round(overlapRatio * 100);
+
+          const drawnStart = drawnPts[0];
+          const drawnEnd = drawnPts[drawnPts.length - 1];
+          const targetStart = targetPts[0];
+          const targetEnd = targetPts[targetPts.length - 1];
+          const startDist = dist(drawnStart, targetStart);
+          const endDist = dist(drawnEnd, targetEnd);
+          const isClosed = dist(targetStart, targetEnd) <= 15;
+
+          // Nét ngắn / nét chấm
+          if (targetLen < 18) {
+            if (drawnLen < Math.max(2, targetLen * 0.45)) {
+              return { ok: false, overlapPct, reason: 'too_short' };
+            }
+            const vDrawn = unitVec(drawnStart, drawnEnd);
+            const vTarget = unitVec(targetStart, targetEnd);
+            if (vDrawn && vTarget) {
+              if (dot(vDrawn, vTarget) < 0.50) {
+                return { ok: false, overlapPct, reason: 'direction' };
+              }
+            }
+            if (!isClosed && dist(targetStart, targetEnd) > 6) {
+              if (startDist >= dist(drawnStart, targetEnd) || endDist >= dist(drawnEnd, targetStart)) {
+                return { ok: false, overlapPct, reason: 'direction' };
+              }
+            }
+            if (drawnLen > Math.max(36, targetLen * 2.2) || startDist > 20 || endDist > 22 || overlapRatio < minOverlap) {
+              return { ok: false, overlapPct, reason: 'overlap' };
+            }
+            return { ok: true, overlapPct, reason: 'ok' };
+          }
+
+          if (drawnLen < targetLen * 0.40) {
+            return { ok: false, overlapPct, reason: 'too_short' };
+          }
+
+          // Kiểm tra đầu-cuối chống viết ngược với nét không khép kín
+          if (!isClosed) {
+            if (startDist >= dist(drawnStart, targetEnd) || endDist >= dist(drawnEnd, targetStart)) {
+              return { ok: false, overlapPct, reason: 'direction' };
+            }
+          }
+
+          // Kiểm tra hướng viết liên tục theo từng đoạn trên toàn bộ nét
+          let minSegCos = Infinity;
+          let sumSegCos = 0;
+          let segCount = 0;
+          for (let k = 0; k < SAMPLE_COUNT - 1; k++) {
+            const vD = unitVec(sampledDrawn[k], sampledDrawn[k + 1]);
+            if (!vD) continue;
+            let bestCos = -1;
+            const jMin = Math.max(0, k - 2);
+            const jMax = Math.min(SAMPLE_COUNT - 2, k + 2);
+            for (let j = jMin; j <= jMax; j++) {
+              const vT = unitVec(targetPts[j], targetPts[j + 1]);
+              if (vT) {
+                const c = dot(vD, vT);
+                if (c > bestCos) bestCos = c;
+              }
+            }
+            if (bestCos < minSegCos) minSegCos = bestCos;
+            sumSegCos += bestCos;
+            segCount++;
+          }
+          const avgSegCos = segCount > 0 ? sumSegCos / segCount : 0;
+
+          if (minSegCos < 0.10 || avgSegCos < 0.70) {
+            return { ok: false, overlapPct, reason: 'direction' };
+          }
+
+          if (startDist > 22 || endDist > 24 || drawnLen < targetLen * 0.65 || drawnLen > targetLen * 1.65) {
+            return { ok: false, overlapPct, reason: 'overlap' };
+          }
+
+          if (overlapRatio < minOverlap) {
+            return { ok: false, overlapPct, reason: 'overlap' };
+          }
+
+          return { ok: true, overlapPct, reason: 'ok' };
         }
 
         function completeCurrentCharacter() {
@@ -609,9 +703,11 @@ export default {
             return;
           }
 
-          // Guided mode
-          if (checkGuidedStroke(drawn)) {
+          // Guided mode: lưu nguyên nét thật của bé khi đạt >= 70% trùng nét & đúng hướng hoàn toàn
+          const evalRes = evaluateGuidedStroke(drawn);
+          if (evalRes.ok) {
             audio.playSfx('correct');
+            completedGuidedStrokes.push({ points: drawn, color: activeColor });
             currentStrokeIdx++;
             wrongOnStroke = 0;
             redrawCanvas();
@@ -620,10 +716,9 @@ export default {
             if (currentStrokeIdx >= strokePaths.length) {
               completeCurrentCharacter();
             } else {
-              statusBar.innerHTML = `<span>Nét <strong id="stroke-num-cur">${currentStrokeIdx + 1}</strong> / <strong>${strokePaths.length}</strong> — Giỏi lắm, viết nét tiếp theo!</span>`;
+              statusBar.innerHTML = `<span>🌟 Đạt <strong>${evalRes.overlapPct}%</strong> & đúng hướng! Viết nét <strong id="stroke-num-cur">${currentStrokeIdx + 1}</strong> / <strong>${strokePaths.length}</strong> nhé!</span>`;
             }
           } else {
-            // Chưa khớp nét -> rung nhẹ, xoá nét thử và gợi ý
             if (polylineLength(drawn) >= 2) {
               wrongOnChar++;
               wrongOnStroke++;
@@ -632,11 +727,16 @@ export default {
               genkouBox.classList.add('shake');
               setTimeout(() => genkouBox.classList.remove('shake'), 450);
 
-              if (wrongOnStroke >= 2) {
-                statusBar.innerHTML = `<span>👀 Xem lại hướng dẫn nét <strong>${currentStrokeIdx + 1}</strong> nhé!</span>`;
-                playDemoAnimation();
+              if (evalRes.reason === 'direction') {
+                statusBar.innerHTML = `<span style="color:#e11d48">🔄 Sai hướng viết rồi! Bé viết theo chiều mũi tên từ chấm đỏ ① nhé!</span>`;
+              } else if (evalRes.reason === 'overlap') {
+                statusBar.innerHTML = `<span style="color:#d97706">✏️ Mới trùng <strong>${evalRes.overlapPct}%</strong> nét (cần ≥ 70%). Bé viết bám sát nét mẫu hơn nhé!</span>`;
               } else {
-                statusBar.innerHTML = `<span>Thử lại nét <strong>${currentStrokeIdx + 1}</strong> từ chấm tròn đỏ ① nhé!</span>`;
+                statusBar.innerHTML = `<span>Thử lại nét <strong>${currentStrokeIdx + 1}</strong> dài và rõ hơn từ chấm đỏ ① nhé!</span>`;
+              }
+
+              if (wrongOnStroke >= 2) {
+                playDemoAnimation();
               }
             }
             redrawCanvas();
@@ -680,10 +780,20 @@ export default {
         };
 
         undoBtn.onclick = () => {
-          if (mode !== 'freehand' || freehandStrokes.length === 0) return;
-          audio.playSfx('click');
-          freehandStrokes.pop();
-          redrawCanvas();
+          if (mode === 'freehand') {
+            if (freehandStrokes.length === 0) return;
+            audio.playSfx('click');
+            freehandStrokes.pop();
+            redrawCanvas();
+          } else {
+            if (completedGuidedStrokes.length === 0 || isCompleted) return;
+            audio.playSfx('click');
+            completedGuidedStrokes.pop();
+            currentStrokeIdx = Math.max(0, currentStrokeIdx - 1);
+            renderSvgLayers();
+            redrawCanvas();
+            statusBar.innerHTML = `<span>Nét <strong id="stroke-num-cur">${currentStrokeIdx + 1}</strong> / <strong>${strokePaths.length}</strong> — Viết theo số ① nhé!</span>`;
+          }
         };
 
         root.querySelector('#btn-clear-board').onclick = () => {
@@ -693,8 +803,14 @@ export default {
           if (mode === 'freehand') {
             freehandStrokes = [];
             redrawCanvas();
-          } else if (!isCompleted) {
+          } else {
+            completedGuidedStrokes = [];
             currentStrokeIdx = 0;
+            isCompleted = false;
+            doneBtn.disabled = true;
+            doneBtn.classList.add('disabled');
+            doneBtn.classList.remove('glow');
+            genkouBox.classList.remove('write-success-flash');
             renderSvgLayers();
             redrawCanvas();
             statusBar.innerHTML = `<span>Nét <strong id="stroke-num-cur">1</strong> / <strong>${strokePaths.length}</strong> — Viết theo số ① nhé!</span>`;
