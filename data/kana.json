@@ -1,0 +1,465 @@
+{
+  "version": "1.0.0",
+  "kana": [
+    {
+      "id": "a",
+      "char": "あ",
+      "romaji": "a",
+      "row": "A",
+      "image_vi": "quả táo",
+      "hint_vi": "a như \"a\" tiếng Việt",
+      "audio": "audio/a.mp3",
+      "art": "art/a.svg"
+    },
+    {
+      "id": "i",
+      "char": "い",
+      "romaji": "i",
+      "row": "A",
+      "image_vi": "chữ i",
+      "hint_vi": "i như \"i\"",
+      "audio": "audio/i.mp3",
+      "art": "art/i.svg"
+    },
+    {
+      "id": "u",
+      "char": "う",
+      "romaji": "u",
+      "row": "A",
+      "image_vi": "cái tai",
+      "hint_vi": "u nhưng môi dẹt, không chu tròn",
+      "audio": "audio/u.mp3",
+      "art": "art/u.svg"
+    },
+    {
+      "id": "e",
+      "char": "え",
+      "romaji": "e",
+      "row": "A",
+      "image_vi": "con vịt ngồi",
+      "hint_vi": "ê",
+      "audio": "audio/e.mp3",
+      "art": "art/e.svg"
+    },
+    {
+      "id": "o",
+      "char": "お",
+      "romaji": "o",
+      "row": "A",
+      "image_vi": "bé đá bóng",
+      "hint_vi": "ô",
+      "audio": "audio/o.mp3",
+      "art": "art/o.svg"
+    },
+    {
+      "id": "ka",
+      "char": "か",
+      "romaji": "ka",
+      "row": "KA",
+      "image_vi": "cái kéo",
+      "hint_vi": "ka như \"ca\"",
+      "audio": "audio/ka.mp3",
+      "art": "art/ka.svg"
+    },
+    {
+      "id": "ki",
+      "char": "き",
+      "romaji": "ki",
+      "row": "KA",
+      "image_vi": "chìa khóa",
+      "hint_vi": "ki như \"ki\"",
+      "audio": "audio/ki.mp3",
+      "art": "art/ki.svg"
+    },
+    {
+      "id": "ku",
+      "char": "く",
+      "romaji": "ku",
+      "row": "KA",
+      "image_vi": "mỏ chim",
+      "hint_vi": "ku như \"cu\", môi dẹt",
+      "audio": "audio/ku.mp3",
+      "art": "art/ku.svg"
+    },
+    {
+      "id": "ke",
+      "char": "け",
+      "romaji": "ke",
+      "row": "KA",
+      "image_vi": "hai người đứng",
+      "hint_vi": "kê",
+      "audio": "audio/ke.mp3",
+      "art": "art/ke.svg"
+    },
+    {
+      "id": "ko",
+      "char": "こ",
+      "romaji": "ko",
+      "row": "KA",
+      "image_vi": "cái miệng",
+      "hint_vi": "kô như \"cô\"",
+      "audio": "audio/ko.mp3",
+      "art": "art/ko.svg"
+    },
+    {
+      "id": "sa",
+      "char": "さ",
+      "romaji": "sa",
+      "row": "SA",
+      "image_vi": "xích đu",
+      "hint_vi": "sa",
+      "audio": "audio/sa.mp3",
+      "art": "art/sa.svg"
+    },
+    {
+      "id": "shi",
+      "char": "し",
+      "romaji": "shi",
+      "row": "SA",
+      "image_vi": "cái muôi",
+      "hint_vi": "shi: âm giữa \"xi\" và \"si\", lưỡi hơi lùi",
+      "audio": "audio/shi.mp3",
+      "art": "art/shi.svg"
+    },
+    {
+      "id": "su",
+      "char": "す",
+      "romaji": "su",
+      "row": "SA",
+      "image_vi": "dây thắt nút",
+      "hint_vi": "su, môi dẹt",
+      "audio": "audio/su.mp3",
+      "art": "art/su.svg"
+    },
+    {
+      "id": "se",
+      "char": "せ",
+      "romaji": "se",
+      "row": "SA",
+      "image_vi": "xe đẩy",
+      "hint_vi": "sê",
+      "audio": "audio/se.mp3",
+      "art": "art/se.svg"
+    },
+    {
+      "id": "so",
+      "char": "そ",
+      "romaji": "so",
+      "row": "SA",
+      "image_vi": "con rắn",
+      "hint_vi": "sô",
+      "audio": "audio/so.mp3",
+      "art": "art/so.svg"
+    },
+    {
+      "id": "ta",
+      "char": "た",
+      "romaji": "ta",
+      "row": "TA",
+      "image_vi": "cột và hai quả chuối",
+      "hint_vi": "ta",
+      "audio": "audio/ta.mp3",
+      "art": "art/ta.svg"
+    },
+    {
+      "id": "chi",
+      "char": "ち",
+      "romaji": "chi",
+      "row": "TA",
+      "image_vi": "số 5",
+      "hint_vi": "chi như \"chi\"",
+      "audio": "audio/chi.mp3",
+      "art": "art/chi.svg"
+    },
+    {
+      "id": "tsu",
+      "char": "つ",
+      "romaji": "tsu",
+      "row": "TA",
+      "image_vi": "con sóng",
+      "hint_vi": "tsu: \"t\" + \"su\", môi dẹt, không đọc \"tu\"",
+      "audio": "audio/tsu.mp3",
+      "art": "art/tsu.svg"
+    },
+    {
+      "id": "te",
+      "char": "て",
+      "romaji": "te",
+      "row": "TA",
+      "image_vi": "cánh tay",
+      "hint_vi": "tê",
+      "audio": "audio/te.mp3",
+      "art": "art/te.svg"
+    },
+    {
+      "id": "to",
+      "char": "と",
+      "romaji": "to",
+      "row": "TA",
+      "image_vi": "ngón chân dẫm gai",
+      "hint_vi": "tô",
+      "audio": "audio/to.mp3",
+      "art": "art/to.svg"
+    },
+    {
+      "id": "na",
+      "char": "な",
+      "romaji": "na",
+      "row": "NA",
+      "image_vi": "cành cây có quả",
+      "hint_vi": "na",
+      "audio": "audio/na.mp3",
+      "art": "art/na.svg"
+    },
+    {
+      "id": "ni",
+      "char": "に",
+      "romaji": "ni",
+      "row": "NA",
+      "image_vi": "cửa và hai bậc thềm",
+      "hint_vi": "ni",
+      "audio": "audio/ni.mp3",
+      "art": "art/ni.svg"
+    },
+    {
+      "id": "nu",
+      "char": "ぬ",
+      "romaji": "nu",
+      "row": "NA",
+      "image_vi": "đũa gắp mì",
+      "hint_vi": "nu",
+      "audio": "audio/nu.mp3",
+      "art": "art/nu.svg"
+    },
+    {
+      "id": "ne",
+      "char": "ね",
+      "romaji": "ne",
+      "row": "NA",
+      "image_vi": "mèo cuộn đuôi",
+      "hint_vi": "nê",
+      "audio": "audio/ne.mp3",
+      "art": "art/ne.svg"
+    },
+    {
+      "id": "no",
+      "char": "の",
+      "romaji": "no",
+      "row": "NA",
+      "image_vi": "kẹo mút xoáy",
+      "hint_vi": "nô",
+      "audio": "audio/no.mp3",
+      "art": "art/no.svg"
+    },
+    {
+      "id": "ha",
+      "char": "は",
+      "romaji": "ha",
+      "row": "HA",
+      "image_vi": "cây và con cá",
+      "hint_vi": "ha (làm trợ từ thì đọc \"wa\")",
+      "audio": "audio/ha.mp3",
+      "art": "art/ha.svg"
+    },
+    {
+      "id": "hi",
+      "char": "ひ",
+      "romaji": "hi",
+      "row": "HA",
+      "image_vi": "miệng cười",
+      "hint_vi": "hi",
+      "audio": "audio/hi.mp3",
+      "art": "art/hi.svg"
+    },
+    {
+      "id": "fu",
+      "char": "ふ",
+      "romaji": "fu",
+      "row": "HA",
+      "image_vi": "núi Phú Sĩ",
+      "hint_vi": "fu: thổi nhẹ giữa \"hu\" và \"phu\"",
+      "audio": "audio/fu.mp3",
+      "art": "art/fu.svg"
+    },
+    {
+      "id": "he",
+      "char": "へ",
+      "romaji": "he",
+      "row": "HA",
+      "image_vi": "cầu trượt",
+      "hint_vi": "hê (làm trợ từ thì đọc \"ê\")",
+      "audio": "audio/he.mp3",
+      "art": "art/he.svg"
+    },
+    {
+      "id": "ho",
+      "char": "ほ",
+      "romaji": "ho",
+      "row": "HA",
+      "image_vi": "người đội mũ",
+      "hint_vi": "hô",
+      "audio": "audio/ho.mp3",
+      "art": "art/ho.svg"
+    },
+    {
+      "id": "ma",
+      "char": "ま",
+      "romaji": "ma",
+      "row": "MA",
+      "image_vi": "người dang tay",
+      "hint_vi": "ma",
+      "audio": "audio/ma.mp3",
+      "art": "art/ma.svg"
+    },
+    {
+      "id": "mi",
+      "char": "み",
+      "romaji": "mi",
+      "row": "MA",
+      "image_vi": "dòng nước",
+      "hint_vi": "mi",
+      "audio": "audio/mi.mp3",
+      "art": "art/mi.svg"
+    },
+    {
+      "id": "mu",
+      "char": "む",
+      "romaji": "mu",
+      "row": "MA",
+      "image_vi": "đầu bò",
+      "hint_vi": "mu",
+      "audio": "audio/mu.mp3",
+      "art": "art/mu.svg"
+    },
+    {
+      "id": "me",
+      "char": "め",
+      "romaji": "me",
+      "row": "MA",
+      "image_vi": "con mắt",
+      "hint_vi": "mê",
+      "audio": "audio/me.mp3",
+      "art": "art/me.svg"
+    },
+    {
+      "id": "mo",
+      "char": "も",
+      "romaji": "mo",
+      "row": "MA",
+      "image_vi": "lưỡi câu có hai con giun",
+      "hint_vi": "mô",
+      "audio": "audio/mo.mp3",
+      "art": "art/mo.svg"
+    },
+    {
+      "id": "ya",
+      "char": "や",
+      "romaji": "ya",
+      "row": "YA",
+      "image_vi": "ốc sên",
+      "hint_vi": "ya như \"ia\" trong \"gia\"",
+      "audio": "audio/ya.mp3",
+      "art": "art/ya.svg"
+    },
+    {
+      "id": "yu",
+      "char": "ゆ",
+      "romaji": "yu",
+      "row": "YA",
+      "image_vi": "con cá",
+      "hint_vi": "yu",
+      "audio": "audio/yu.mp3",
+      "art": "art/yu.svg"
+    },
+    {
+      "id": "yo",
+      "char": "よ",
+      "romaji": "yo",
+      "row": "YA",
+      "image_vi": "yo-yo",
+      "hint_vi": "yô",
+      "audio": "audio/yo.mp3",
+      "art": "art/yo.svg"
+    },
+    {
+      "id": "ra",
+      "char": "ら",
+      "romaji": "ra",
+      "row": "RA",
+      "image_vi": "con thỏ",
+      "hint_vi": "ra: lưỡi chạm nhẹ, giữa \"r\" và \"l\"",
+      "audio": "audio/ra.mp3",
+      "art": "art/ra.svg"
+    },
+    {
+      "id": "ri",
+      "char": "り",
+      "romaji": "ri",
+      "row": "RA",
+      "image_vi": "hai ngọn cỏ",
+      "hint_vi": "ri",
+      "audio": "audio/ri.mp3",
+      "art": "art/ri.svg"
+    },
+    {
+      "id": "ru",
+      "char": "る",
+      "romaji": "ru",
+      "row": "RA",
+      "image_vi": "số 3 có viên bi",
+      "hint_vi": "ru",
+      "audio": "audio/ru.mp3",
+      "art": "art/ru.svg"
+    },
+    {
+      "id": "re",
+      "char": "れ",
+      "romaji": "re",
+      "row": "RA",
+      "image_vi": "người đá chân",
+      "hint_vi": "rê",
+      "audio": "audio/re.mp3",
+      "art": "art/re.svg"
+    },
+    {
+      "id": "ro",
+      "char": "ろ",
+      "romaji": "ro",
+      "row": "RA",
+      "image_vi": "số 3",
+      "hint_vi": "rô",
+      "audio": "audio/ro.mp3",
+      "art": "art/ro.svg"
+    },
+    {
+      "id": "wa",
+      "char": "わ",
+      "romaji": "wa",
+      "row": "WA",
+      "image_vi": "bụng tròn",
+      "hint_vi": "oa / wa",
+      "audio": "audio/wa.mp3",
+      "art": "art/wa.svg"
+    },
+    {
+      "id": "wo",
+      "char": "を",
+      "romaji": "wo",
+      "row": "WA",
+      "image_vi": "người chạy",
+      "hint_vi": "ô (chỉ dùng làm trợ từ)",
+      "audio": "audio/wo.mp3",
+      "art": "art/wo.svg"
+    },
+    {
+      "id": "n",
+      "char": "ん",
+      "romaji": "n",
+      "row": "N",
+      "image_vi": "chữ n",
+      "hint_vi": "n/ng cuối âm, thở qua mũi",
+      "audio": "audio/n.mp3",
+      "art": "art/n.svg"
+    }
+  ]
+}

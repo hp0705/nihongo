@@ -1,0 +1,83 @@
+{
+  "version": "1.0.0",
+  "praise": [
+    {
+      "id": "ui_mai_jouzu",
+      "text": "マイちゃん、じょうず！",
+      "vi": "Mai-chan giỏi quá!",
+      "audio": "audio/ui/mai_jouzu.mp3"
+    },
+    {
+      "id": "ui_mai_sugoi",
+      "text": "マイちゃん、すごい！",
+      "vi": "Mai-chan tuyệt vời!",
+      "audio": "audio/ui/mai_sugoi.mp3"
+    },
+    {
+      "id": "ui_mai_yatta",
+      "text": "マイちゃん、やったー！",
+      "vi": "Mai-chan hoan hô!",
+      "audio": "audio/ui/mai_yatta.mp3"
+    },
+    {
+      "id": "ui_mai_seikai",
+      "text": "マイちゃん、せいかい！",
+      "vi": "Mai-chan đúng rồi!",
+      "audio": "audio/ui/mai_seikai.mp3"
+    },
+    {
+      "id": "ui_mai_kakkoii",
+      "text": "マイちゃん、かっこいい！",
+      "vi": "Mai-chan đỉnh quá!",
+      "audio": "audio/ui/mai_kakkoii.mp3"
+    },
+    {
+      "id": "ui_mai_sono_choushi",
+      "text": "マイちゃん、そのちょうし！",
+      "vi": "Mai-chan, cứ thế phát huy nhé!",
+      "audio": "audio/ui/mai_sono_choushi.mp3"
+    },
+    {
+      "id": "ui_yoku_dekimashita",
+      "text": "よくできました",
+      "vi": "Con làm tốt lắm!",
+      "audio": "audio/ui/yoku_dekimashita.mp3"
+    }
+  ],
+  "encourage": [
+    {
+      "id": "ui_mai_mouikkai",
+      "text": "おしい！マイちゃん、もういっかい！",
+      "vi": "Tiếc quá! Mai-chan thử lại lần nữa nhé!",
+      "audio": "audio/ui/mai_mouikkai.mp3"
+    },
+    {
+      "id": "ui_mai_daijoubu",
+      "text": "だいじょうぶ！マイちゃん、がんばって！",
+      "vi": "Không sao đâu! Mai-chan cố lên nhé!",
+      "audio": "audio/ui/mai_daijoubu.mp3"
+    },
+    {
+      "id": "ui_mai_mouchotto",
+      "text": "もうちょっと！マイちゃん、つぎはいけるよ！",
+      "vi": "Suýt chút nữa thôi! Lần tới Mai-chan làm được ngay!",
+      "audio": "audio/ui/mai_mouchotto.mp3"
+    },
+    {
+      "id": "ui_mai_yukkuri",
+      "text": "マイちゃん、ゆっくりでいいよ！",
+      "vi": "Mai-chan cứ từ từ làm nhé!",
+      "audio": "audio/ui/mai_yukkuri.mp3"
+    }
+  ],
+  "hello": {
+    "text": "こんにちは！",
+    "vi": "Xin chào bé Mây!",
+    "audio": "audio/ui/konnichiwa.mp3"
+  },
+  "start": {
+    "text": "はじめよう！",
+    "vi": "Bắt đầu nào!",
+    "audio": "audio/ui/hajimeyou.mp3"
+  }
+}

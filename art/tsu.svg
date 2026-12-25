@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 109 109" role="img" aria-label="つ - con sóng">
+  <rect width="109" height="109" rx="18" fill="#eff6ff" />
+  <g class="decor">
+  <path d="M12 52 C40 16 96 34 86 68 C78 86 60 92 48 88 L98 88 L98 98 L12 98 Z" fill="#7dd3fc" opacity="0.75" />
+  <circle cx="30" cy="28" r="5" fill="#bae6fd" />
+  <circle cx="78" cy="26" r="6" fill="#bae6fd" />
+  <circle cx="88" cy="42" r="4" fill="#ffffff" />
+  </g>
+  <g class="kana-strokes">
+  <path d="M14,44.8c1.9,1.6,4.7,2.1,8.1,0.6c17.9-7.6,30-11.1,44.9-10.9c12.6,0.2,23,7.2,22.9,19.2c-0.2,18.8-24.8,28.7-45,32.1" fill="none" stroke="#1e293b" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" />
+  </g>
+</svg>

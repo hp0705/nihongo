@@ -1,106 +1,46 @@
-/**
- * sw.js - Service Worker hỗ trợ học Offline (PWA)
- */
-
-const CACHE_VERSION = 'nihongo-adventure-v2.1.0';
-const STATIC_ASSETS = [
+const CACHE = 'may-hiragana-v3.0.0';
+const CORE = [
   './',
   './index.html',
-  './manifest.webmanifest',
-  './css/style.css',
-  './js/main.js',
-  './js/core/data.js',
-  './js/core/audio.js',
-  './js/core/progress.js',
-  './js/core/srs.js',
-  './js/core/ui.js',
-  './js/core/rng.js',
-  './js/games/meet.js',
-  './js/games/write.js',
-  './js/games/listen_pick.js',
-  './js/games/bubble_pop.js',
-  './js/games/karuta.js',
-  './js/games/word_builder.js',
+  './css/app.css',
+  './js/app.js',
+  './js/storage.js',
+  './js/audio.js',
+  './js/lesson.js',
   './js/screens/home.js',
-  './js/screens/station.js',
-  './js/screens/chart.js',
-  './js/screens/result.js',
-  './js/screens/stickers.js',
-  './js/screens/parent.js'
+  './js/screens/learn.js',
+  './js/games/listen.js',
+  './js/games/bubble.js',
+  './js/games/match.js',
+  './js/writing/score.js',
+  './js/writing/guides.js',
+  './js/writing/write.js',
+  './data/kana.json',
+  './data/schedule.json',
+  './data/strokes.json',
+  './data/praise.json'
 ];
 
 self.addEventListener('install', (e) => {
-  e.waitUntil(
-    caches.open(CACHE_VERSION).then((cache) => {
-      return cache.addAll(STATIC_ASSETS);
-    })
-  );
+  e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)));
   self.skipWaiting();
 });
 
 self.addEventListener('activate', (e) => {
-  e.waitUntil(
-    caches.keys().then((keys) => {
-      return Promise.all(
-        keys.filter((key) => key !== CACHE_VERSION).map((key) => caches.delete(key))
-      );
-    })
-  );
+  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))));
   self.clients.claim();
 });
 
 self.addEventListener('fetch', (e) => {
-  const url = new URL(e.request.url);
-
-  if (url.pathname.includes('/data/')) {
-    e.respondWith(
-      fetch(e.request)
-        .then((res) => {
-          if (res.ok) {
-            const clone = res.clone();
-            caches.open(CACHE_VERSION).then((cache) => cache.put(e.request, clone));
-          }
-          return res;
-        })
-        .catch(() => caches.match(e.request))
-    );
-    return;
-  }
-
-  if (url.pathname.includes('/assets/audio/')) {
-    e.respondWith(
-      caches.match(e.request).then((cached) => {
-        if (cached) return cached;
-        return fetch(e.request).then((res) => {
-          if (res.ok) {
-            const clone = res.clone();
-            caches.open(CACHE_VERSION).then((cache) => cache.put(e.request, clone));
-          }
-          return res;
-        });
-      })
-    );
-    return;
-  }
-
-  if (url.pathname.endsWith('.js') || url.pathname.endsWith('.css') || url.pathname.endsWith('.html') || url.pathname.endsWith('/')) {
-    e.respondWith(
-      fetch(e.request)
-        .then((res) => {
-          if (res.ok) {
-            const clone = res.clone();
-            caches.open(CACHE_VERSION).then((cache) => cache.put(e.request, clone));
-          }
-          return res;
-        })
-        .catch(() => caches.match(e.request))
-    );
-    return;
-  }
-
   e.respondWith(
-    caches.match(e.request).then((cached) => {
-      return cached || fetch(e.request);
-    })
+    fetch(e.request)
+      .then((res) => {
+        if (res.ok && e.request.method === 'GET') {
+          const clone = res.clone();
+          caches.open(CACHE).then(c => c.put(e.request, clone));
+        }
+        return res;
+      })
+      .catch(() => caches.match(e.request))
   );
 });

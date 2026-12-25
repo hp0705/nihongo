@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 109 109" role="img" aria-label="い - chữ i">
+  <rect width="109" height="109" rx="18" fill="#f0f9ff" />
+  <g class="decor">
+  <circle cx="25" cy="20" r="9" fill="#7dd3fc" />
+  <circle cx="74" cy="23" r="6" fill="#fde047" />
+  <ellipse cx="52" cy="92" rx="34" ry="7" fill="#bae6fd" opacity="0.7" />
+  </g>
+  <g class="kana-strokes">
+  <path d="M21.5,29.7c2,2.2,2.6,4.7,2.2,7.4c-3.1,19.2-1,32,7.9,41.5c6.1,6.5,6.3,3.1,7-5.2" fill="none" stroke="#1e293b" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M73,36.5c9.4,8.1,17.8,18.8,18.4,33.8" fill="none" stroke="#1e293b" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" />
+  </g>
+</svg>

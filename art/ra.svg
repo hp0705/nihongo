@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 109 109" role="img" aria-label="ら - con thỏ">
+  <rect width="109" height="109" rx="18" fill="#fdf2f8" />
+  <g class="decor">
+  <ellipse cx="38" cy="20" rx="9" ry="17" fill="#fbcfe8" transform="rotate(-15 38 20)" />
+  <ellipse cx="56" cy="24" rx="8" ry="15" fill="#f9a8d4" transform="rotate(18 56 24)" />
+  <circle cx="52" cy="64" r="26" fill="#fce7f3" />
+  <circle cx="42" cy="58" r="3" fill="#1e293b" />
+  <circle cx="62" cy="58" r="3" fill="#1e293b" />
+  </g>
+  <g class="kana-strokes">
+  <path d="M35.3,15c3.8,3,9.2,4.4,16.5,4.2c11.1-0.2-0.2,2.4-1.2,3.5" fill="none" stroke="#1e293b" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M35.8,35.8c-2.1,4.3-2.8,8.7-3.1,13.2c-0.4,5.8-0.3,12.1-2.1,19.1c-3.2,12.3,1.5,4.8,3,3.5c11.9-10,21.7-12.7,32.6-12.5c9.2,0.1,16.9,5.2,16.8,13.9c-0.1,13.6-14.2,21.5-32.5,22.5" fill="none" stroke="#1e293b" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" />
+  </g>
+</svg>

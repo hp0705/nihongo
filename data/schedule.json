@@ -1,0 +1,312 @@
+{
+  "version": "1.0.0",
+  "note": "20 ngày học (2-3 chữ/ngày) + 10 ngày ôn (chỉ dùng chữ của 2 ngày học liền trước).",
+  "days": [
+    {
+      "day": 1,
+      "type": "learn",
+      "title": "Hàng A (1)",
+      "kana_ids": [
+        "a",
+        "i"
+      ],
+      "play_game": "bubble"
+    },
+    {
+      "day": 2,
+      "type": "learn",
+      "title": "Hàng A (2)",
+      "kana_ids": [
+        "u",
+        "e",
+        "o"
+      ],
+      "play_game": "match"
+    },
+    {
+      "day": 3,
+      "type": "review",
+      "title": "Ôn tập Hàng A",
+      "review_of": [
+        1,
+        2
+      ],
+      "play_game": "match"
+    },
+    {
+      "day": 4,
+      "type": "learn",
+      "title": "Hàng KA (1)",
+      "kana_ids": [
+        "ka",
+        "ki"
+      ],
+      "play_game": "bubble"
+    },
+    {
+      "day": 5,
+      "type": "learn",
+      "title": "Hàng KA (2)",
+      "kana_ids": [
+        "ku",
+        "ke",
+        "ko"
+      ],
+      "play_game": "match"
+    },
+    {
+      "day": 6,
+      "type": "review",
+      "title": "Ôn tập Hàng KA",
+      "review_of": [
+        4,
+        5
+      ],
+      "play_game": "bubble"
+    },
+    {
+      "day": 7,
+      "type": "learn",
+      "title": "Hàng SA (1)",
+      "kana_ids": [
+        "sa",
+        "shi"
+      ],
+      "play_game": "bubble"
+    },
+    {
+      "day": 8,
+      "type": "learn",
+      "title": "Hàng SA (2)",
+      "kana_ids": [
+        "su",
+        "se",
+        "so"
+      ],
+      "play_game": "match"
+    },
+    {
+      "day": 9,
+      "type": "review",
+      "title": "Ôn tập Hàng SA",
+      "review_of": [
+        7,
+        8
+      ],
+      "play_game": "match"
+    },
+    {
+      "day": 10,
+      "type": "learn",
+      "title": "Hàng TA (1)",
+      "kana_ids": [
+        "ta",
+        "chi"
+      ],
+      "play_game": "bubble"
+    },
+    {
+      "day": 11,
+      "type": "learn",
+      "title": "Hàng TA (2)",
+      "kana_ids": [
+        "tsu",
+        "te",
+        "to"
+      ],
+      "play_game": "match"
+    },
+    {
+      "day": 12,
+      "type": "review",
+      "title": "Ôn tập Hàng TA",
+      "review_of": [
+        10,
+        11
+      ],
+      "play_game": "bubble"
+    },
+    {
+      "day": 13,
+      "type": "learn",
+      "title": "Hàng NA (1)",
+      "kana_ids": [
+        "na",
+        "ni"
+      ],
+      "play_game": "bubble"
+    },
+    {
+      "day": 14,
+      "type": "learn",
+      "title": "Hàng NA (2)",
+      "kana_ids": [
+        "nu",
+        "ne",
+        "no"
+      ],
+      "play_game": "match"
+    },
+    {
+      "day": 15,
+      "type": "review",
+      "title": "Ôn tập Hàng NA",
+      "review_of": [
+        13,
+        14
+      ],
+      "play_game": "match"
+    },
+    {
+      "day": 16,
+      "type": "learn",
+      "title": "Hàng HA (1)",
+      "kana_ids": [
+        "ha",
+        "hi"
+      ],
+      "play_game": "bubble"
+    },
+    {
+      "day": 17,
+      "type": "learn",
+      "title": "Hàng HA (2)",
+      "kana_ids": [
+        "fu",
+        "he",
+        "ho"
+      ],
+      "play_game": "match"
+    },
+    {
+      "day": 18,
+      "type": "review",
+      "title": "Ôn tập Hàng HA",
+      "review_of": [
+        16,
+        17
+      ],
+      "play_game": "bubble"
+    },
+    {
+      "day": 19,
+      "type": "learn",
+      "title": "Hàng MA (1)",
+      "kana_ids": [
+        "ma",
+        "mi"
+      ],
+      "play_game": "bubble"
+    },
+    {
+      "day": 20,
+      "type": "learn",
+      "title": "Hàng MA (2)",
+      "kana_ids": [
+        "mu",
+        "me"
+      ],
+      "play_game": "match"
+    },
+    {
+      "day": 21,
+      "type": "review",
+      "title": "Ôn tập Hàng MA",
+      "review_of": [
+        19,
+        20
+      ],
+      "play_game": "match"
+    },
+    {
+      "day": 22,
+      "type": "learn",
+      "title": "Hàng MO & YA (1)",
+      "kana_ids": [
+        "mo",
+        "ya"
+      ],
+      "play_game": "bubble"
+    },
+    {
+      "day": 23,
+      "type": "learn",
+      "title": "Hàng MO & YA (2)",
+      "kana_ids": [
+        "yu",
+        "yo"
+      ],
+      "play_game": "match"
+    },
+    {
+      "day": 24,
+      "type": "review",
+      "title": "Ôn tập Hàng MO & YA",
+      "review_of": [
+        22,
+        23
+      ],
+      "play_game": "bubble"
+    },
+    {
+      "day": 25,
+      "type": "learn",
+      "title": "Hàng RA (1)",
+      "kana_ids": [
+        "ra",
+        "ri"
+      ],
+      "play_game": "bubble"
+    },
+    {
+      "day": 26,
+      "type": "learn",
+      "title": "Hàng RA (2)",
+      "kana_ids": [
+        "ru",
+        "re"
+      ],
+      "play_game": "match"
+    },
+    {
+      "day": 27,
+      "type": "review",
+      "title": "Ôn tập Hàng RA",
+      "review_of": [
+        25,
+        26
+      ],
+      "play_game": "match"
+    },
+    {
+      "day": 28,
+      "type": "learn",
+      "title": "Hàng RO, WA & N (1)",
+      "kana_ids": [
+        "ro",
+        "wa"
+      ],
+      "play_game": "bubble"
+    },
+    {
+      "day": 29,
+      "type": "learn",
+      "title": "Hàng RO, WA & N (2)",
+      "kana_ids": [
+        "wo",
+        "n"
+      ],
+      "play_game": "match"
+    },
+    {
+      "day": 30,
+      "type": "review",
+      "title": "Ôn tập Hàng RO, WA & N",
+      "review_of": [
+        28,
+        29
+      ],
+      "play_game": "bubble"
+    }
+  ]
+}
