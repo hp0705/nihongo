@@ -50,6 +50,8 @@ def main():
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@600;700;800&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet" />
 <style>
+  * {{ -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; }}
+  img {{ -webkit-user-drag: none; pointer-events: none; }}
   body {{ font-family: 'Be Vietnam Pro', system-ui, sans-serif; background: #f8fafc; color: #1e293b; margin: 0; padding: 20px; }}
   header {{ max-width: 1080px; margin: 0 auto 16px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }}
   a.back {{ background: #0284c7; color: #fff; text-decoration: none; padding: 8px 16px; border-radius: 99px; font-weight: 700; }}

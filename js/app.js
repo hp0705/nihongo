@@ -15,6 +15,10 @@ async function loadJson(path) {
 }
 
 async function init() {
+  document.addEventListener('contextmenu', (e) => e.preventDefault());
+  document.addEventListener('dragstart', (e) => e.preventDefault());
+  document.addEventListener('selectstart', (e) => e.preventDefault());
+
   const root = document.getElementById('app');
   const storage = new Storage();
 
