@@ -1,16 +1,20 @@
 /**
  * js/writing/score.js — Hàm thuần chấm điểm tập viết Hiragana (không phụ thuộc DOM).
- * Tất cả ngưỡng chấm đặt chung tại THRESHOLDS để dễ chỉnh sau khi bé viết thử.
+ * Nới lỏng hợp lý cho nét nhỏ/ngắn để bé 4 tuổi dễ viết đúng mà vẫn chặn viết ngược / tô bừa.
  */
 
 export const THRESHOLDS = {
   samplePoints: 32,
-  nearGuided: 10,
-  nearFree: 14,
+  nearGuided: 12,
+  nearFree: 16,
+  shortStrokeLen: 36,
+  shortNearBoost: 6,
+  shortMinOverlap: 0.60,
   minCoverage: 0.70,
   minPrecision: 0.70,
   minDirDot: 0.15,
-  minAvgDirDot: 0.65,
+  minDirRatio: 0.85,
+  minAvgDirDot: 0.58,
   startDistFactor: 2.2,
   maxWrongBeforeDemo: 3
 };
@@ -70,7 +74,13 @@ export function scoreStroke(drawnPts, targetPts, near = THRESHOLDS.nearGuided) {
   }
   const tLen = polylineLength(targetPts);
   const dLen = polylineLength(drawnPts);
-  if (dLen < Math.max(2, tLen * 0.25)) {
+  const isShort = tLen < THRESHOLDS.shortStrokeLen;
+  const effNear = isShort ? Math.max(near + THRESHOLDS.shortNearBoost, 18) : near;
+  const minRatio = isShort ? THRESHOLDS.shortMinOverlap : THRESHOLDS.minCoverage;
+  const minPrec = isShort ? THRESHOLDS.shortMinOverlap : THRESHOLDS.minPrecision;
+
+  const minLen = isShort ? Math.max(1.5, tLen * 0.22) : Math.max(2, tLen * 0.25);
+  if (dLen < minLen) {
     return { ok: false, coverage: 0, precision: 0, directionOk: false, startDist: dist(drawnPts[0], targetPts[0]), reason: 'too_short' };
   }
 
@@ -79,9 +89,9 @@ export function scoreStroke(drawnPts, targetPts, near = THRESHOLDS.nearGuided) {
   const D = samplePolyline(drawnPts, N);
 
   let covHit = 0;
-  for (const tp of T) if (minDistToSet(tp, D) <= near) covHit++;
+  for (const tp of T) if (minDistToSet(tp, D) <= effNear) covHit++;
   let preHit = 0;
-  for (const dp of D) if (minDistToSet(dp, T) <= near) preHit++;
+  for (const dp of D) if (minDistToSet(dp, T) <= effNear) preHit++;
 
   const coverage = covHit / N;
   const precision = preHit / N;
@@ -89,52 +99,55 @@ export function scoreStroke(drawnPts, targetPts, near = THRESHOLDS.nearGuided) {
   const endDist = dist(D[N - 1], T[N - 1]);
   const isClosed = dist(T[0], T[N - 1]) <= 15;
 
-  let directionOk = startDist <= near * THRESHOLDS.startDistFactor;
-  if (directionOk && !isClosed && dist(T[0], T[N - 1]) > 8) {
-    if (startDist >= dist(D[0], T[N - 1]) && endDist >= dist(D[N - 1], T[0])) {
+  let directionOk = true;
+  if (isShort) {
+    directionOk = startDist <= effNear * 1.9;
+    const tipIdx = Math.round((N - 1) * 0.75);
+    const vt = unitVec(T[0], T[tipIdx]) || unitVec(T[0], T[N - 1]);
+    const vd = unitVec(D[0], D[N - 1]);
+    if (directionOk && vt && vd && (vd.x * vt.x + vd.y * vt.y) < 0.20) {
       directionOk = false;
     }
-  }
-
-  if (directionOk) {
-    if (tLen < 18) {
-      const vd = unitVec(D[0], D[N - 1]);
-      const vt = unitVec(T[0], T[N - 1]);
-      if (vd && vt && (vd.x * vt.x + vd.y * vt.y) < 0.45) directionOk = false;
-    } else {
-      let minCos = 1;
-      let sumCos = 0;
-      let count = 0;
-      for (let k = 0; k < N - 1; k++) {
-        const vd = unitVec(D[k], D[k + 1]);
+    if (directionOk && dLen > Math.max(52, tLen * 2.6)) {
+      return { ok: false, coverage, precision: 0, directionOk: true, startDist, reason: 'precision' };
+    }
+  } else {
+    directionOk = startDist <= effNear * THRESHOLDS.startDistFactor;
+    if (directionOk && !isClosed && dist(T[0], T[N - 1]) > 8) {
+      if (startDist >= dist(D[0], T[N - 1]) && endDist >= dist(D[N - 1], T[0])) {
+        directionOk = false;
+      }
+    }
+    if (directionOk) {
+      const step = 4;
+      const limit = Math.max(1, Math.floor((N - 1) * 0.90) - step);
+      let good = 0, sumCos = 0, count = 0;
+      for (let k = 0; k <= limit; k++) {
+        const vd = unitVec(D[k], D[k + step]);
         if (!vd) continue;
         let best = -1;
-        for (let j = Math.max(0, k - 3); j <= Math.min(N - 2, k + 3); j++) {
-          const vt = unitVec(T[j], T[j + 1]);
+        for (let j = Math.max(0, k - 4); j <= Math.min(N - 1 - step, k + 4); j++) {
+          const vt = unitVec(T[j], T[j + step]);
           if (vt) best = Math.max(best, vd.x * vt.x + vd.y * vt.y);
         }
-        minCos = Math.min(minCos, best);
+        if (best >= THRESHOLDS.minDirDot) good++;
         sumCos += best;
         count++;
       }
       const avgCos = count ? sumCos / count : 0;
-      if (minCos < THRESHOLDS.minDirDot || avgCos < THRESHOLDS.minAvgDirDot) directionOk = false;
+      const okRatio = count ? good / count : 0;
+      if (avgCos < THRESHOLDS.minAvgDirDot || okRatio < THRESHOLDS.minDirRatio) {
+        directionOk = false;
+      }
     }
   }
 
   let reason = 'ok';
   if (!directionOk) reason = 'direction';
-  else if (coverage < THRESHOLDS.minCoverage) reason = 'coverage';
-  else if (precision < THRESHOLDS.minPrecision) reason = 'precision';
+  else if (coverage < minRatio) reason = 'coverage';
+  else if (precision < minPrec) reason = 'precision';
 
-  return {
-    ok: reason === 'ok',
-    coverage,
-    precision,
-    directionOk,
-    startDist,
-    reason
-  };
+  return { ok: reason === 'ok', coverage, precision, directionOk, startDist, reason };
 }
 
 function getBounds(strokes) {

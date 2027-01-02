@@ -52,43 +52,64 @@ def sample_polyline(pts, n=32):
     return out
 
 
-def score_stroke(drawn, target, near=10, min_cov=0.70, min_pre=0.70):
+def score_stroke(drawn, target, near=12, min_cov=0.70, min_pre=0.70):
     N = 32
     t_len = polyline_len(target)
-    if polyline_len(drawn) < max(2, t_len * 0.25):
+    d_len = polyline_len(drawn)
+    is_short = t_len < 36
+    eff_near = max(near + 6, 18) if is_short else near
+    min_r = 0.60 if is_short else min_cov
+    min_p = 0.60 if is_short else min_pre
+    if d_len < (max(1.5, t_len * 0.22) if is_short else max(2, t_len * 0.25)):
         return False, "too_short"
     T = sample_polyline(target, N)
     D = sample_polyline(drawn, N)
-    cov = sum(1 for tp in T if min(dist(tp, dp) for dp in D) <= near) / N
-    pre = sum(1 for dp in D if min(dist(dp, tp) for tp in T) <= near) / N
+    cov = sum(1 for tp in T if min(dist(tp, dp) for dp in D) <= eff_near) / N
+    pre = sum(1 for dp in D if min(dist(dp, tp) for tp in T) <= eff_near) / N
     sd, ed = dist(D[0], T[0]), dist(D[-1], T[-1])
-    dir_ok = sd <= near * 2.2
-    if dir_ok and dist(T[0], T[-1]) > 15:
-        if sd >= dist(D[0], T[-1]) and ed >= dist(D[-1], T[0]):
-            dir_ok = False
-    if dir_ok:
-        min_cos, sum_cos, cnt = 1.0, 0.0, 0
-        for k in range(N - 1):
-            dl = dist(D[k], D[k + 1])
-            if dl < 1e-4:
-                continue
-            vd = ((D[k + 1][0] - D[k][0]) / dl, (D[k + 1][1] - D[k][1]) / dl)
-            best = -1.0
-            for j in range(max(0, k - 3), min(N - 1, k + 4)):
-                tl = dist(T[j], T[j + 1])
-                if tl >= 1e-4:
-                    vt = ((T[j + 1][0] - T[j][0]) / tl, (T[j + 1][1] - T[j][1]) / tl)
-                    best = max(best, vd[0] * vt[0] + vd[1] * vt[1])
-            min_cos = min(min_cos, best)
-            sum_cos += best
-            cnt += 1
-        if min_cos < 0.15 or (cnt and sum_cos / cnt < 0.65):
-            dir_ok = False
+    dir_ok = True
+    if is_short:
+        dir_ok = sd <= eff_near * 1.9
+        tip = T[round((N - 1) * 0.75)]
+        tl, dl = dist(T[0], tip), dist(D[0], D[-1])
+        if dir_ok and tl > 1e-4 and dl > 1e-4:
+            vt = ((tip[0] - T[0][0]) / tl, (tip[1] - T[0][1]) / tl)
+            vd = ((D[-1][0] - D[0][0]) / dl, (D[-1][1] - D[0][1]) / dl)
+            if vd[0] * vt[0] + vd[1] * vt[1] < 0.20:
+                dir_ok = False
+        if dir_ok and d_len > max(52, t_len * 2.6):
+            return False, "precision"
+    else:
+        dir_ok = sd <= eff_near * 2.2
+        if dir_ok and dist(T[0], T[-1]) > 15:
+            if sd >= dist(D[0], T[-1]) and ed >= dist(D[-1], T[0]):
+                dir_ok = False
+        if dir_ok:
+            step = 4
+            limit = max(1, int((N - 1) * 0.90) - step)
+            good, sum_cos, cnt = 0, 0.0, 0
+            for k in range(limit + 1):
+                dl = dist(D[k], D[k + step])
+                if dl < 1e-4:
+                    continue
+                vd = ((D[k + step][0] - D[k][0]) / dl, (D[k + step][1] - D[k][1]) / dl)
+                best = -1.0
+                for j in range(max(0, k - 4), min(N - step, k + 5)):
+                    tl = dist(T[j], T[j + step])
+                    if tl >= 1e-4:
+                        vt = ((T[j + step][0] - T[j][0]) / tl, (T[j + step][1] - T[j][1]) / tl)
+                        best = max(best, vd[0] * vt[0] + vd[1] * vt[1])
+                if best >= 0.15:
+                    good += 1
+                sum_cos += best
+                cnt += 1
+            if not cnt or sum_cos / cnt < 0.58 or good / cnt < 0.85:
+                dir_ok = False
     if not dir_ok:
         return False, "direction"
-    if cov < min_cov:
+    if cov < min_r:
         return False, "coverage"
-    if pre < min_pre:
+    if pre < min_p:
         return False, "precision"
     return True, "ok"
 
@@ -96,26 +117,33 @@ def score_stroke(drawn, target, near=10, min_cov=0.70, min_pre=0.70):
 def test_scoring_logic():
     # Kiểm tra thresholds thực tế trong js/writing/score.js
     js_src = open("js/writing/score.js", encoding="utf-8").read()
-    for token in ("samplePoints: 32", "nearGuided: 10", "nearFree: 14", "minCoverage: 0.70", "minPrecision: 0.70"):
+    for token in ("samplePoints: 32", "nearGuided: 12", "nearFree: 16", "shortStrokeLen: 36", "minCoverage: 0.70", "minPrecision: 0.70"):
         if token not in js_src:
             err(f"[score.js] thiếu cấu hình '{token}'")
 
     # Test nét mẫu ngang (15, 50) -> (90, 50)
     target = [(15, 50), (90, 50)]
-    ok, r = score_stroke([(17, 52), (88, 49)], target, near=10)
+    ok, r = score_stroke([(17, 52), (88, 49)], target, near=12)
     assert ok and r == "ok", f"Test viết đúng lỗi: {(ok, r)}"
 
-    ok, r = score_stroke([(88, 50), (17, 50)], target, near=10)
+    ok, r = score_stroke([(88, 50), (17, 50)], target, near=12)
     assert not ok and r == "direction", f"Test ngược hướng lỗi: {(ok, r)}"
 
-    ok, r = score_stroke([(15, 50), (50, 50)], target, near=10)
+    ok, r = score_stroke([(15, 50), (50, 50)], target, near=12)
     assert not ok and r == "coverage", f"Test viết thiếu lỗi: {(ok, r)}"
 
     scribble = [(15, 50), (50, 50), (50, 15), (90, 15), (90, 90), (20, 90), (90, 50)]
-    ok, r = score_stroke(scribble, target, near=10)
+    ok, r = score_stroke(scribble, target, near=12)
     assert not ok, f"Test tô nguệch ngoạc phải fail: {(ok, r)}"
 
-    # Test chế độ không mẫu: lệch nhỏ hơn nhưng co giãn khớp khung với ngưỡng 14
+    # Test nét nhỏ có móc ngược kiểu KanjiVG (như う nét 1 / え nét 1)
+    u_stroke1 = [(42, 15.5), (50, 17.5), (56, 18.5), (61, 19), (55, 24)]
+    ok, r = score_stroke([(42, 16), (60, 19)], u_stroke1, near=12)
+    assert ok and r == "ok", f"Test nét nhỏ thẳng (う1) phải đạt: {(ok, r)}"
+    ok, r = score_stroke([(60, 19), (42, 16)], u_stroke1, near=12)
+    assert not ok and r == "direction", f"Test nét nhỏ ngược hướng (う1) phải rớt: {(ok, r)}"
+
+    # Test chế độ không mẫu: lệch nhỏ hơn nhưng co giãn khớp khung với ngưỡng 16
     def norm(strokes_u, strokes_t):
         def b(ss):
             xs = [p[0] for s in ss for p in s]
@@ -131,7 +159,7 @@ def test_scoring_logic():
     small_user = [[(20, 20), (50, 20)], [(20, 40), (50, 40)]]
     target_two = [[(15, 30), (90, 30)], [(15, 75), (90, 75)]]
     scaled = norm(small_user, target_two)
-    ok_free = all(score_stroke(scaled[i], target_two[i], near=14)[0] for i in range(2))
+    ok_free = all(score_stroke(scaled[i], target_two[i], near=16)[0] for i in range(2))
     assert ok_free, "Test không mẫu co giãn phải pass!"
 
 
@@ -196,7 +224,14 @@ def main():
     if set(learned) != kana_ids or len(learned) != 46:
         err(f"[schedule] lộ trình phải phủ đúng 46 chữ duy nhất (thực tế: {len(learned)}/{len(set(learned))})")
 
-    # 5. Kiểm tra thuật toán chấm nét
+    # 5. Kiểm tra dữ liệu Bước 2 (từ vựng Hiragana trong old/) & thuật toán chấm nét
+    vocab_path = os.path.join("old", "data", "vocabulary_ja.json")
+    if not os.path.exists(vocab_path):
+        err(f"[step2] thiếu {vocab_path}")
+    else:
+        hw = [w for w in json.load(open(vocab_path, encoding="utf-8")).get("words", []) if w.get("script", "hiragana") == "hiragana"]
+        if len(hw) < 100:
+            err(f"[step2] số từ Hiragana quá ít: {len(hw)}")
     test_scoring_logic()
 
     # 6. Cảnh báo file JS dài hơn ~220 dòng (mỗi file một việc, tiết kiệm token)

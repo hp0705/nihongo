@@ -124,7 +124,7 @@ export function runWrite({ root, kanaList, strokes, audio, storage, onDone, onBa
         if (!drawing || !activePts) return;
         e.preventDefault();
         const pt = toVg(e.clientX, e.clientY);
-        if (dist(pt, activePts[activePts.length - 1]) >= 1.2) { activePts.push(pt); redraw(); }
+        if (dist(pt, activePts[activePts.length - 1]) >= 0.8) { activePts.push(pt); redraw(); }
       });
 
       const endStroke = () => {

@@ -29,11 +29,11 @@ Mở `http://localhost:8000` (hoặc `http://localhost:8000/art/preview.html` đ
 - `data/art_decor.json` — khối trang trí SVG (`≤ 8` khối/chữ), sửa lẻ rồi chạy `build_art.py <chữ>`.
 - `data/schedule.json` — 30 ngày: 20 ngày học (2–3 chữ) xen kẽ 10 ngày ôn (2 ngày học trước).
 - `data/praise.json` — lời khen / động viên của Bé Mây (`audio/ui/*.mp3`).
-- `js/writing/score.js` — hàm thuần chấm điểm (`THRESHOLDS`: 32 điểm, `nearGuided: 10`, `nearFree: 14`, phủ/bám ≥ 70%).
+- `js/writing/score.js` — hàm thuần chấm điểm (`THRESHOLDS`: 32 điểm, `nearGuided: 12`, `nearFree: 16`, nới lỏng cho nét nhỏ `< 36` đơn vị không bắt móc bút, phủ/bám ≥ 70%).
 - `js/writing/write.js` — màn tập viết tối giản: ô viết lớn + 3 nút (`Xóa`, `Có mẫu / Không mẫu`, `Nghe`).
-- `js/games/` — 3 trò chơi: `listen.js`, `bubble.js`, `match.js`.
-- `js/screens/` — `home.js` (bài hôm nay, đổi ảnh nền), `learn.js` (học chữ).
-- `js/lesson.js` — luồng buổi học: Học → Nghe chọn → Bong bóng/Ghép hình → Tập viết → Khen.
+- `js/games/` — **6 game ôn Bước 1**: `listen.js`, `bubble.js`, `match.js`, `memory.js` (Lật thẻ), `karuta.js` (Đấu Karuta), `quiz_art.js` (Nhìn hình đoán chữ) + **2 game Bước 2**: `vocab_quiz.js`, `word_builder.js`.
+- `js/screens/` — `home.js` (Bước 1: bài hôm nay, 6 game ôn, đổi ảnh nền), `learn.js`, `step2.js` (Bước 2: 123 từ vựng Hiragana từ `old/` + lối vào Katakana & Kanji Lớp 1).
+- `js/lesson.js` — luồng học mới (Học → Nghe → Bóng/Ghép → Viết → Khen) và ngày ôn (chạy 3 game ôn liên tiếp).
 - `old/` — bản app cũ (Katakana/Kanji 60 ga), chỉ để tham khảo.
 
 ## 📜 Nguồn dữ liệu nét chữ
@@ -46,9 +46,11 @@ Mở `http://localhost:8000` (hoặc `http://localhost:8000/art/preview.html` đ
 - 46 hình tượng SVG (`art/*.svg`) theo bảng thiết kế + trang duyệt `art/preview.html`.
 - 46 file âm thanh chữ + 13 file lời khen (`audio/`, `audio/ui/`).
 - Đủ 4 màn hình, 3 trò chơi, tập viết 3 nút (giữ nét thật, chấm 32 điểm, phủ/bám ≥ 70%, đúng hướng, sai 3 lần hiện mẫu), đổi ảnh nền nén lưu trên thiết bị, bỏ khóa thời gian.
+- Bổ sung 3 game ôn tập mới (**Lật thẻ trí nhớ**, **Karuta**, **Nhìn hình đoán chữ** — tổng **6 game ôn**) và ngày ôn tự chạy 3 game liên tiếp.
+- Khôi phục **Bước 2: Học & Ghép 123 từ vựng Hiragana** (`old/data/vocabulary_ja.json`) cùng lối vào Katakana (71 chữ), Kanji Lớp 1 (80 chữ) và Bản đồ Shinkansen cũ.
+- Nới lỏng thuật toán chấm nét nhỏ trong `js/writing/score.js` (không bắt móc ngược cuối nét KanjiVG ngắn).
 - Script kiểm tra tổng `scripts/check.py` và GitHub Actions `.github/workflows/validate.yml`.
 
 ## 🔜 Việc còn lại
 - Chỉnh lẻ hình tượng SVG trong `data/art_decor.json` nếu bé Mây đoán ra hình khác hoặc cần căn đẹp hơn (sửa xong chạy `python scripts/build_art.py <chữ>` và `python scripts/preview_art.py`).
-- Tinh chỉnh ngưỡng `nearGuided` (10) / `nearFree` (14) trong `js/writing/score.js` sau khi bé viết thử trên iPad/điện thoại.
-- Tùy chọn sau: ghép chữ thành từ có nghĩa.
+- Tiếp tục tinh chỉnh `THRESHOLDS` trong `js/writing/score.js` nếu cần sau khi bé viết thử thêm.

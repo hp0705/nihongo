@@ -1,11 +1,12 @@
 /**
- * js/app.js — Khởi động app Hiragana cho bé Mây (4 màn hình: trang chủ, học chữ, chơi, tập viết).
+ * js/app.js — Khởi động app Hiragana cho bé Mây (Bước 1: 46 Hiragana + 6 game ôn, Bước 2: Từ vựng & Mở rộng).
  */
 
 import { Storage } from './storage.js';
 import { AudioPlayer } from './audio.js';
 import { renderHome } from './screens/home.js';
-import { runLesson } from './lesson.js';
+import { renderStep2 } from './screens/step2.js';
+import { runLesson, GAMES_MAP } from './lesson.js';
 import { runWrite } from './writing/write.js';
 
 async function loadJson(path) {
@@ -50,46 +51,40 @@ async function init() {
       const ids = [];
       for (const prevDayNum of (day.review_of || [])) {
         const pd = schedule.find(d => d.day === prevDayNum);
-        for (const kid of (pd?.kana_ids || [])) {
-          if (!ids.includes(kid)) ids.push(kid);
-        }
+        for (const kid of (pd?.kana_ids || [])) if (!ids.includes(kid)) ids.push(kid);
       }
-      return ids
-        .map(id => kanaById[id])
-        .filter(Boolean)
+      return ids.map(id => kanaById[id]).filter(Boolean)
         .sort((a, b) => storage.getWrongRate(b.id) - storage.getWrongRate(a.id));
+    };
+
+    const getGroupItems = (day) => {
+      if (day.type === 'review') return getDayItems(day);
+      const rev = schedule.find(d => d.type === 'review' && (d.review_of || []).includes(day.day));
+      return rev ? getDayItems(rev) : getDayItems(day);
     };
 
     const goHome = () => {
       audio.stop();
       renderHome({
-        root,
-        schedule,
-        kanaById,
-        getDayItems,
-        storage,
-        audio,
+        root, schedule, kanaById, getDayItems, getGroupItems, storage, audio,
         onStartDay: (day) => runLesson({
-          root,
-          day,
-          items: getDayItems(day),
-          allKana,
-          strokes,
-          scheduleLen: schedule.length,
-          audio,
-          storage,
-          onHome: goHome
+          root, day, items: getDayItems(day), allKana, strokes,
+          scheduleLen: schedule.length, audio, storage, onHome: goHome
         }),
         onOpenWrite: (items) => runWrite({
-          root,
-          kanaList: items,
-          strokes,
-          audio,
-          storage,
-          standalone: true,
-          onDone: goHome,
-          onBack: goHome
+          root, kanaList: items, strokes, audio, storage,
+          onDone: goHome, onBack: goHome
         }),
+        onPlayGame: async (gameId, items) => {
+          const fn = GAMES_MAP[gameId];
+          if (!fn) return;
+          const ok = await fn({ root, targets: items, allKana, audio, storage, onBack: goHome });
+          if (ok) { audio.playPraise(); goHome(); }
+        },
+        onOpenStep2: () => {
+          audio.stop();
+          renderStep2({ root, allKana, audio, onGoStep1: goHome });
+        },
         onBgChange: applyBg
       });
     };
@@ -98,10 +93,7 @@ async function init() {
       const hadController = !!navigator.serviceWorker.controller;
       let reloaded = false;
       navigator.serviceWorker.addEventListener('controllerchange', () => {
-        if (hadController && !reloaded) {
-          reloaded = true;
-          window.location.reload();
-        }
+        if (hadController && !reloaded) { reloaded = true; window.location.reload(); }
       });
       navigator.serviceWorker.register('./sw.js').catch(() => {});
     }

@@ -1,18 +1,34 @@
 /**
- * js/screens/home.js — Màn hình 1: Trang chủ (Bài hôm nay, chọn ngày học/ôn, mở Tập viết, đổi ảnh nền).
+ * js/screens/home.js — Màn hình 1: Trang chủ Bước 1 (46 Hiragana, 6 game ôn tập, lộ trình 30 ngày, ảnh nền)
+ * và tab chuyển sang Bước 2 (Từ vựng & Mở rộng).
  */
 
 import { compressImageFile } from '../storage.js';
 
-export function renderHome({ root, schedule, kanaById, getDayItems, storage, audio, onStartDay, onOpenWrite, onBgChange }) {
+const REVIEW_GAMES = [
+  { id: 'listen', label: '👂 Nghe chọn' },
+  { id: 'bubble', label: '🎈 Bong bóng' },
+  { id: 'match', label: '🧩 Ghép hình' },
+  { id: 'memory', label: '🃏 Lật thẻ' },
+  { id: 'karuta', label: '🎴 Karuta' },
+  { id: 'quiz_art', label: '🎨 Đoán hình' }
+];
+
+export function renderHome({ root, schedule, kanaById, getDayItems, getGroupItems, storage, audio, onStartDay, onOpenWrite, onPlayGame, onOpenStep2, onBgChange }) {
   const curDayNum = storage.state.currentDay || 1;
   const day = schedule.find(d => d.day === curDayNum) || schedule[0];
   const dayItems = getDayItems(day);
+  const groupItems = getGroupItems(day);
   const doneCount = storage.state.completedDays.length;
   const hasBg = !!storage.getBgImage();
 
   root.innerHTML = `
     <div class="screen home-screen">
+      <div class="step-tabs">
+        <button class="step-tab active" id="tab-step1">🌸 Bước 1: 46 Hiragana</button>
+        <button class="step-tab" id="tab-step2">📚 Bước 2: Từ vựng & Mở rộng</button>
+      </div>
+
       <header class="card home-header">
         <div>
           <h1>🌸 Hiragana của Bé Mây</h1>
@@ -27,7 +43,7 @@ export function renderHome({ root, schedule, kanaById, getDayItems, storage, aud
 
       <section class="card today-card">
         <span class="day-badge ${day.type === 'review' ? 'is-review' : ''}">
-          ${day.type === 'review' ? '🔄 Ngày ôn tập' : '✨ Ngày học mới'} · Ngày ${day.day}
+          ${day.type === 'review' ? '🔄 Ngày ôn tập (3 trò)' : '✨ Ngày học mới'} · Ngày ${day.day}
         </span>
         <h2>${day.title}</h2>
         <div class="today-chars">
@@ -42,6 +58,13 @@ export function renderHome({ root, schedule, kanaById, getDayItems, storage, aud
         <div class="quick-row">
           <button class="soft-btn" id="btn-go-write">✍️ Tập viết</button>
           <a class="soft-btn" href="art/preview.html">🎨 46 hình</a>
+        </div>
+
+        <div class="games-shelf">
+          <div class="shelf-label">🎮 Chơi ôn nhóm ${groupItems.map(k => k.char).join(' ')} (${groupItems.length} chữ)</div>
+          <div class="games-grid-6">
+            ${REVIEW_GAMES.map(g => `<button class="game-chip" data-game="${g.id}">${g.label}</button>`).join('')}
+          </div>
         </div>
       </section>
 
@@ -59,6 +82,12 @@ export function renderHome({ root, schedule, kanaById, getDayItems, storage, aud
       </section>
     </div>
   `;
+
+  root.querySelector('#tab-step2').onclick = () => {
+    audio.unlock();
+    audio.playSfx('click');
+    onOpenStep2();
+  };
 
   root.querySelectorAll('.mini-kana').forEach(btn => {
     btn.onclick = () => {
@@ -80,11 +109,19 @@ export function renderHome({ root, schedule, kanaById, getDayItems, storage, aud
     onOpenWrite(dayItems);
   };
 
+  root.querySelectorAll('.game-chip').forEach(btn => {
+    btn.onclick = () => {
+      audio.unlock();
+      audio.playSfx('click');
+      onPlayGame(btn.dataset.game, groupItems);
+    };
+  });
+
   root.querySelectorAll('.day-pill').forEach(btn => {
     btn.onclick = () => {
       audio.playSfx('click');
       storage.setCurrentDay(Number(btn.dataset.day));
-      renderHome({ root, schedule, kanaById, getDayItems, storage, audio, onStartDay, onOpenWrite, onBgChange });
+      renderHome({ root, schedule, kanaById, getDayItems, getGroupItems, storage, audio, onStartDay, onOpenWrite, onPlayGame, onOpenStep2, onBgChange });
     };
   });
 
@@ -95,7 +132,7 @@ export function renderHome({ root, schedule, kanaById, getDayItems, storage, aud
       const dataUrl = await compressImageFile(file);
       storage.setBgImage(dataUrl);
       onBgChange();
-      renderHome({ root, schedule, kanaById, getDayItems, storage, audio, onStartDay, onOpenWrite, onBgChange });
+      renderHome({ root, schedule, kanaById, getDayItems, getGroupItems, storage, audio, onStartDay, onOpenWrite, onPlayGame, onOpenStep2, onBgChange });
     } catch { /* bỏ qua ảnh lỗi */ }
   };
 
@@ -104,7 +141,7 @@ export function renderHome({ root, schedule, kanaById, getDayItems, storage, aud
     resetBtn.onclick = () => {
       storage.setBgImage(null);
       onBgChange();
-      renderHome({ root, schedule, kanaById, getDayItems, storage, audio, onStartDay, onOpenWrite, onBgChange });
+      renderHome({ root, schedule, kanaById, getDayItems, getGroupItems, storage, audio, onStartDay, onOpenWrite, onPlayGame, onOpenStep2, onBgChange });
     };
   }
 }
