@@ -61,7 +61,7 @@ export class AudioPlayer {
   }
 
   playKana(item) {
-    return this.playFile(item?.audio, item?.char || '');
+    return this.playFile(item?.audio, item?.reading_kana || item?.char || '');
   }
 
   async playPraise() {

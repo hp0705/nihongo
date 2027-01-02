@@ -4,6 +4,7 @@
  */
 
 import { compressImageFile } from '../storage.js';
+import { renderTabsHtml, bindTabs } from './tabs.js';
 
 const REVIEW_GAMES = [
   { id: 'listen', label: '👂 Nghe chọn' },
@@ -14,7 +15,7 @@ const REVIEW_GAMES = [
   { id: 'quiz_art', label: '🎨 Đoán hình' }
 ];
 
-export function renderHome({ root, schedule, kanaById, getDayItems, getGroupItems, storage, audio, onStartDay, onOpenWrite, onPlayGame, onOpenStep2, onBgChange }) {
+export function renderHome({ root, schedule, kanaById, getDayItems, getGroupItems, storage, audio, onStartDay, onOpenWrite, onPlayGame, onSwitchTab, onBgChange }) {
   const curDayNum = storage.state.currentDay || 1;
   const day = schedule.find(d => d.day === curDayNum) || schedule[0];
   const dayItems = getDayItems(day);
@@ -24,10 +25,7 @@ export function renderHome({ root, schedule, kanaById, getDayItems, getGroupItem
 
   root.innerHTML = `
     <div class="screen home-screen">
-      <div class="step-tabs">
-        <button class="step-tab active" id="tab-step1">🌸 Bước 1: 46 Hiragana</button>
-        <button class="step-tab" id="tab-step2">📚 Bước 2: Từ vựng & Mở rộng</button>
-      </div>
+      ${renderTabsHtml('hiragana')}
 
       <header class="card home-header">
         <div>
@@ -83,11 +81,7 @@ export function renderHome({ root, schedule, kanaById, getDayItems, getGroupItem
     </div>
   `;
 
-  root.querySelector('#tab-step2').onclick = () => {
-    audio.unlock();
-    audio.playSfx('click');
-    onOpenStep2();
-  };
+  bindTabs(root, 'hiragana', audio, onSwitchTab);
 
   root.querySelectorAll('.mini-kana').forEach(btn => {
     btn.onclick = () => {
@@ -121,7 +115,7 @@ export function renderHome({ root, schedule, kanaById, getDayItems, getGroupItem
     btn.onclick = () => {
       audio.playSfx('click');
       storage.setCurrentDay(Number(btn.dataset.day));
-      renderHome({ root, schedule, kanaById, getDayItems, getGroupItems, storage, audio, onStartDay, onOpenWrite, onPlayGame, onOpenStep2, onBgChange });
+      renderHome({ root, schedule, kanaById, getDayItems, getGroupItems, storage, audio, onStartDay, onOpenWrite, onPlayGame, onSwitchTab, onBgChange });
     };
   });
 
@@ -132,7 +126,7 @@ export function renderHome({ root, schedule, kanaById, getDayItems, getGroupItem
       const dataUrl = await compressImageFile(file);
       storage.setBgImage(dataUrl);
       onBgChange();
-      renderHome({ root, schedule, kanaById, getDayItems, getGroupItems, storage, audio, onStartDay, onOpenWrite, onPlayGame, onOpenStep2, onBgChange });
+      renderHome({ root, schedule, kanaById, getDayItems, getGroupItems, storage, audio, onStartDay, onOpenWrite, onPlayGame, onSwitchTab, onBgChange });
     } catch { /* bỏ qua ảnh lỗi */ }
   };
 
@@ -141,7 +135,7 @@ export function renderHome({ root, schedule, kanaById, getDayItems, getGroupItem
     resetBtn.onclick = () => {
       storage.setBgImage(null);
       onBgChange();
-      renderHome({ root, schedule, kanaById, getDayItems, getGroupItems, storage, audio, onStartDay, onOpenWrite, onPlayGame, onOpenStep2, onBgChange });
+      renderHome({ root, schedule, kanaById, getDayItems, getGroupItems, storage, audio, onStartDay, onOpenWrite, onPlayGame, onSwitchTab, onBgChange });
     };
   }
 }

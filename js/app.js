@@ -6,6 +6,8 @@ import { Storage } from './storage.js';
 import { AudioPlayer } from './audio.js';
 import { renderHome } from './screens/home.js';
 import { renderStep2 } from './screens/step2.js';
+import { renderKatakana } from './screens/katakana.js';
+import { renderKanji } from './screens/kanji.js';
 import { runLesson, GAMES_MAP } from './lesson.js';
 import { runWrite } from './writing/write.js';
 
@@ -63,6 +65,19 @@ async function init() {
       return rev ? getDayItems(rev) : getDayItems(day);
     };
 
+    const switchTab = (tabId) => {
+      audio.stop();
+      if (tabId === 'vocab') {
+        renderStep2({ root, allKana, audio, onSwitchTab: switchTab });
+      } else if (tabId === 'katakana') {
+        renderKatakana({ root, audio, storage, onSwitchTab: switchTab });
+      } else if (tabId === 'kanji') {
+        renderKanji({ root, audio, storage, onSwitchTab: switchTab });
+      } else {
+        goHome();
+      }
+    };
+
     const goHome = () => {
       audio.stop();
       renderHome({
@@ -81,10 +96,7 @@ async function init() {
           const ok = await fn({ root, targets: items, allKana, audio, storage, onBack: goHome });
           if (ok) { audio.playPraise(); goHome(); }
         },
-        onOpenStep2: () => {
-          audio.stop();
-          renderStep2({ root, allKana, audio, onGoStep1: goHome });
-        },
+        onSwitchTab: switchTab,
         onBgChange: applyBg
       });
     };

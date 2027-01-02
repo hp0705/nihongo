@@ -34,6 +34,7 @@ export function runKaruta({ root, targets, allKana, audio, storage, onBack }) {
           </div>
           <div class="card karuta-board">
             <p class="prompt">Chạm nhanh thẻ chữ vừa nghe trước Bé Mây nhé!</p>
+            ${target.meaning_vi ? `<div class="meaning-pill">${target.emoji || ''} ${target.meaning_vi}</div>` : ''}
             <div class="karuta-grid">
               ${board.map(k => `
                 <button class="karuta-card" data-id="${k.id}">

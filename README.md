@@ -32,7 +32,8 @@ Mở `http://localhost:8000` (hoặc `http://localhost:8000/art/preview.html` đ
 - `js/writing/score.js` — hàm thuần chấm điểm (`THRESHOLDS`: 32 điểm, `nearGuided: 12`, `nearFree: 16`, nới lỏng cho nét nhỏ `< 36` đơn vị không bắt móc bút, phủ/bám ≥ 70%).
 - `js/writing/write.js` — màn tập viết tối giản: ô viết lớn + 3 nút (`Xóa`, `Có mẫu / Không mẫu`, `Nghe`).
 - `js/games/` — **6 game ôn Bước 1**: `listen.js`, `bubble.js`, `match.js`, `memory.js` (Lật thẻ), `karuta.js` (Đấu Karuta), `quiz_art.js` (Nhìn hình đoán chữ) + **2 game Bước 2**: `vocab_quiz.js`, `word_builder.js`.
-- `js/screens/` — `home.js` (Bước 1: bài hôm nay, 6 game ôn, đổi ảnh nền), `learn.js`, `step2.js` (Bước 2: 123 từ vựng Hiragana từ `old/` + lối vào Katakana & Kanji Lớp 1).
+- `js/screens/` — `tabs.js` (thanh 4 tab), `home.js` (Hiragana: bài hôm nay, 6 game ôn, đổi ảnh nền), `learn.js`, `step2.js` (Từ vựng: 123 từ Hiragana từ `old/`), `katakana.js` (Katakana: 71 chữ, 15 nhóm), `kanji.js` (Kanji Lớp 1: 80 chữ, 16 bài).
+- `js/data_extra.js` — nạp & cache dữ liệu Katakana, Kanji Lớp 1, từ vựng neo và nét KanjiVG từ `old/data/`.
 - `js/lesson.js` — luồng học mới (Học → Nghe → Bóng/Ghép → Viết → Khen) và ngày ôn (chạy 3 game ôn liên tiếp).
 - `old/` — bản app cũ (Katakana/Kanji 60 ga), chỉ để tham khảo.
 
@@ -47,7 +48,8 @@ Mở `http://localhost:8000` (hoặc `http://localhost:8000/art/preview.html` đ
 - 46 file âm thanh chữ + 13 file lời khen (`audio/`, `audio/ui/`).
 - Đủ 4 màn hình, 3 trò chơi, tập viết 3 nút (giữ nét thật, chấm 32 điểm, phủ/bám ≥ 70%, đúng hướng, sai 3 lần hiện mẫu), đổi ảnh nền nén lưu trên thiết bị, bỏ khóa thời gian.
 - Bổ sung 3 game ôn tập mới (**Lật thẻ trí nhớ**, **Karuta**, **Nhìn hình đoán chữ** — tổng **6 game ôn**) và ngày ôn tự chạy 3 game liên tiếp.
-- Khôi phục **Bước 2: Học & Ghép 123 từ vựng Hiragana** (`old/data/vocabulary_ja.json`) cùng lối vào Katakana (71 chữ), Kanji Lớp 1 (80 chữ) và Bản đồ Shinkansen cũ.
+- Khôi phục **Từ vựng**: Học & Ghép 123 từ vựng Hiragana (`old/data/vocabulary_ja.json`).
+- Tích hợp **4 tab native** (`Hiragana`, `Từ vựng`, `Katakana` 71 chữ, `Kanji` Lớp 1 80 chữ) dùng chung game & màn tập viết KanjiVG, đã bỏ phần liên kết Shinkansen cũ.
 - Nới lỏng thuật toán chấm nét nhỏ trong `js/writing/score.js` (không bắt móc ngược cuối nét KanjiVG ngắn).
 - Script kiểm tra tổng `scripts/check.py` và GitHub Actions `.github/workflows/validate.yml`.
 

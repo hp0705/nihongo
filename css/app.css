@@ -165,9 +165,10 @@ button:active { transform: scale(0.96); }
 @keyframes popOut { to{transform:scale(1.5);opacity:0} }
 .shake { animation: shake 0.35s ease; }
 
-/* Step 1 / Step 2 tabs & 6 review games shelf */
-.step-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-.step-tab { background: rgba(255,255,255,0.85); color: #475569; border: 2px solid #e2e8f0; border-radius: 16px; padding: 12px 10px; font-weight: 800; font-size: 0.95rem; box-shadow: var(--shadow); }
+/* 4-tab bar & 6 review games shelf */
+.step-tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+@media (max-width: 520px) { .step-tabs { grid-template-columns: repeat(2, 1fr); } }
+.step-tab { background: rgba(255,255,255,0.85); color: #475569; border: 2px solid #e2e8f0; border-radius: 16px; padding: 10px 6px; font-weight: 800; font-size: 0.88rem; box-shadow: var(--shadow); }
 .step-tab.active { background: var(--blue); color: #fff; border-color: var(--blue); }
 
 .games-shelf { margin-top: 4px; padding-top: 12px; border-top: 2px dashed #e2e8f0; }
@@ -219,7 +220,25 @@ button:active { transform: scale(0.96); }
 .vs-actions { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
 .vs-btn { padding: 8px 6px; font-size: 0.86rem; }
 .vs-btn.vs-primary { background: #fef3c7; border-color: #fbbf24; color: #b45309; }
-.ext-links { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; margin-top: 10px; }
+
+/* Katakana & Kanji tabs */
+.char-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.char-chip { flex-direction: column; min-width: 56px; padding: 6px 8px; background: #fff; border: 2px solid #e2e8f0; border-radius: 12px; gap: 1px; }
+.char-chip strong { font-family: var(--font-ja); font-size: 1.45rem; line-height: 1.1; color: var(--text); }
+.char-chip small { font-size: 0.7rem; font-weight: 700; color: var(--muted); white-space: nowrap; }
+.char-chip.kanji-chip { min-width: 74px; }
+.group-actions-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+@media (max-width: 520px) { .group-actions-4 { grid-template-columns: repeat(2, 1fr); } }
+.meaning-pill { background: #fef3c7; border: 2px solid #fbbf24; color: #92400e; padding: 6px 14px; border-radius: 99px; font-weight: 800; font-size: 0.98rem; display: inline-flex; align-items: center; gap: 6px; }
+.kata-pair { background: #e0f2fe; color: var(--blue-dark); padding: 6px 14px; border-radius: 99px; font-size: 0.95rem; font-weight: 700; }
+.kata-pair strong { font-family: var(--font-ja); font-size: 1.2rem; }
+.anchor-pill { background: #f0fdf4; border: 2px solid #86efac; color: #166534; padding: 8px 16px; border-radius: 99px; font-weight: 700; font-size: 0.95rem; }
+.anchor-emoji { font-size: 1.3rem; }
+.kanji-meta { display: flex; flex-direction: column; gap: 2px; font-size: 0.9rem; color: var(--muted); font-weight: 700; }
+.kanji-story { background: #fffbeb; border: 2px solid #fde68a; border-radius: 14px; padding: 10px 14px; font-size: 0.92rem; color: #78350f; font-weight: 600; max-width: 420px; }
+.kanji-example { background: #f8fafc; border: 2px solid #e2e8f0; border-radius: 12px; padding: 8px 14px; font-size: 0.9rem; color: var(--text); }
+.card-nav-row { display: grid; grid-template-columns: auto 1fr; gap: 10px; width: 100%; margin-top: 6px; }
+.soft-btn:disabled { opacity: 0.45; cursor: default; }
 
 .vocab-emoji-big { font-size: 4rem; line-height: 1.1; }
 .vocab-word-big { font-size: 2.8rem; }

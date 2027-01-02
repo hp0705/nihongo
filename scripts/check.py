@@ -224,7 +224,7 @@ def main():
     if set(learned) != kana_ids or len(learned) != 46:
         err(f"[schedule] lộ trình phải phủ đúng 46 chữ duy nhất (thực tế: {len(learned)}/{len(set(learned))})")
 
-    # 5. Kiểm tra dữ liệu Bước 2 (từ vựng Hiragana trong old/) & thuật toán chấm nét
+    # 5. Kiểm tra dữ liệu Bước 2 (từ vựng), Katakana (71), Kanji Lớp 1 (80) & thuật toán chấm nét
     vocab_path = os.path.join("old", "data", "vocabulary_ja.json")
     if not os.path.exists(vocab_path):
         err(f"[step2] thiếu {vocab_path}")
@@ -232,16 +232,37 @@ def main():
         hw = [w for w in json.load(open(vocab_path, encoding="utf-8")).get("words", []) if w.get("script", "hiragana") == "hiragana"]
         if len(hw) < 100:
             err(f"[step2] số từ Hiragana quá ít: {len(hw)}")
+
+    kata_path = os.path.join("old", "data", "kana_katakana.json")
+    kanji_path = os.path.join("old", "data", "kanji_grade1.json")
+    old_strokes_path = os.path.join("old", "data", "strokes_ja.json")
+    if not (os.path.exists(kata_path) and os.path.exists(kanji_path) and os.path.exists(old_strokes_path)):
+        err("[extra] thiếu dữ liệu Katakana/Kanji/strokes trong old/data/")
+    else:
+        kata_list = json.load(open(kata_path, encoding="utf-8")).get("kana", [])
+        kanji_list = json.load(open(kanji_path, encoding="utf-8")).get("kanji", [])
+        old_strokes = json.load(open(old_strokes_path, encoding="utf-8")).get("strokes", {})
+        if len(kata_list) != 71:
+            err(f"[katakana] cần 71 chữ, có {len(kata_list)}")
+        if len(kanji_list) != 80:
+            err(f"[kanji] cần 80 chữ, có {len(kanji_list)}")
+        missing_k = [x["char"] for x in kata_list + kanji_list if x["char"] not in old_strokes]
+        if missing_k:
+            err(f"[strokes_ja] thiếu nét cho {missing_k[:5]}")
+
     test_scoring_logic()
 
-    # 6. Cảnh báo file JS dài hơn ~220 dòng (mỗi file một việc, tiết kiệm token)
+    # 6. Cảnh báo file JS dài hơn ~220 dòng & cấm liên kết Shinkansen cũ
     for root_dir, _, files in os.walk("js"):
         for fn in files:
             if fn.endswith(".js"):
                 path = os.path.join(root_dir, fn)
-                lines = sum(1 for _ in open(path, encoding="utf-8"))
+                src = open(path, encoding="utf-8").read()
+                lines = src.count("\n") + (1 if src and not src.endswith("\n") else 0)
                 if lines > 220:
                     warn(f"[size] {path}: {lines} dòng (nên tách nhỏ ≤ 220 dòng)")
+                if "old/index.html" in src or "Shinkansen" in src:
+                    err(f"[cleanup] {path} còn liên kết cũ (old/index.html / Shinkansen)")
 
     print(f"Chữ: {len(kana)}/46 | Nét: {len(strokes)}/46 | Ngày lộ trình: {len(schedule)}")
     for w in WARNINGS:

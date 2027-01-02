@@ -36,6 +36,7 @@ export function runListen({ root, targets, allKana, audio, storage, onBack }) {
           <div class="card game-card">
             <p class="prompt">Bé nghe và chạm đúng chữ nhé!</p>
             <button class="speaker-big" id="btn-g-hear2" aria-label="Nghe âm">🔊 Nghe</button>
+            ${target.meaning_vi ? `<div class="meaning-pill">${target.emoji || ''} ${target.meaning_vi}</div>` : ''}
             <div class="listen-grid">
               ${choices.map(c => `<button class="choice-tile" data-id="${c.id}">${c.char}</button>`).join('')}
             </div>

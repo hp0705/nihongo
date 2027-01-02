@@ -1,15 +1,19 @@
-const CACHE = 'may-hiragana-v3.1.0';
+const CACHE = 'may-hiragana-v3.2.0';
 const CORE = [
   './',
   './index.html',
   './css/app.css',
   './js/app.js',
   './js/storage.js',
+  './js/data_extra.js',
   './js/audio.js',
   './js/lesson.js',
+  './js/screens/tabs.js',
   './js/screens/home.js',
   './js/screens/learn.js',
   './js/screens/step2.js',
+  './js/screens/katakana.js',
+  './js/screens/kanji.js',
   './js/games/listen.js',
   './js/games/bubble.js',
   './js/games/match.js',
